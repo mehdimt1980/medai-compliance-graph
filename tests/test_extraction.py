@@ -157,3 +157,10 @@ def test_requirement_uid_ignores_whitespace_and_case_of_quote() -> None:
     a = requirement_uid("u", "Shall  be relevant", "provider", "shall")
     assert a == requirement_uid("u", "shall be relevant", "provider", "shall")
     assert a != requirement_uid("u", "shall be relevant", "deployer", "shall")
+
+
+def test_runs_started_in_the_same_second_get_distinct_ids(version, tmp_path) -> None:
+    provider = FakeProvider(respond=lambda s, m: answer())
+    first = run_extraction(version, SPEC, provider, tmp_path, only=["art_9.par_1"])
+    second = run_extraction(version, SPEC, provider, tmp_path, only=["art_9.par_1"])
+    assert first.run_id != second.run_id

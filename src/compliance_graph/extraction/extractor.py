@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import json
 import subprocess
+import uuid
 from collections.abc import Callable, Iterable
 from datetime import UTC, datetime
 from pathlib import Path
@@ -204,7 +205,7 @@ def run_extraction(
     prompt_sha = prompts.fingerprint(*PROMPT_NAMES)
     started = datetime.now(UTC)
     record = ExtractionRunRecord(
-        run_id=f"{started:%Y%m%dT%H%M%SZ}-{spec.key}-{prompt_sha[:6]}",
+        run_id=f"{started:%Y%m%dT%H%M%SZ}-{spec.key}-{prompt_sha[:6]}-{uuid.uuid4().hex[:6]}",
         regulation_key=spec.key,
         celex=version.celex,
         provider=provider.name,

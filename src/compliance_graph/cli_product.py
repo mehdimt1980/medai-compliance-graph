@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import uuid
 from collections.abc import Callable
 from datetime import UTC, datetime
 from pathlib import Path
@@ -163,7 +164,7 @@ def _run_judging(
     started = datetime.now(UTC)
     prompt_sha = prompts.fingerprint(*prompt_names)
     run = RunInfo(
-        run_id=f"{started:%Y%m%dT%H%M%SZ}-{name}-{prompt_sha[:6]}",
+        run_id=f"{started:%Y%m%dT%H%M%SZ}-{name}-{prompt_sha[:6]}-{uuid.uuid4().hex[:6]}",
         task=name,
         provider=llm.name,
         model=llm.model,
