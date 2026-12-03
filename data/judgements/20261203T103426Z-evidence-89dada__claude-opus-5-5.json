@@ -1,0 +1,4366 @@
+{
+ "run_id": "20261203T103426Z-evidence-89dada",
+ "task": "evidence",
+ "provider": "claude-code-agent",
+ "model": "claude-opus-5-5",
+ "prompt_sha": "89dada4f3b4f2dc6",
+ "git_rev": "bac8d8e-dirty",
+ "started_at": "2026-12-03T10:34:26.183550Z",
+ "outcomes": [
+  {
+   "key": "req_c56649909f5d0b909a37",
+   "value": {
+    "judgements": [
+     {
+      "section": "S1",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes verification testing of risk control measures, not data governance and management practices for data sets.",
+      "confidence": 0.85
+     },
+     {
+      "section": "S2",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes risk control measures, not data governance for training, validation and testing data.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S3",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes the ISO 14971 risk management process, not data governance practices.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S4",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes risk estimation and evaluation, unrelated to data set governance.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S5",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Only lists that a data governance document exists; it does not state any data governance practice.",
+      "confidence": 0.8
+     },
+     {
+      "section": "S6",
+      "verdict": "partial",
+      "quote": "Data sets are therefore used for validation and testing only.",
+      "rationale": "Addresses one element of data governance (design choices and use of data sets tied to the intended purpose) but does not describe the overall governance and management practices applied to the data sets.",
+      "confidence": 0.6
+     },
+     {
+      "section": "S7",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes the risk management plan, not data governance.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S8",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes the risk management plan, not data governance.",
+      "confidence": 0.9
+     }
+    ]
+   },
+   "attempts": 1,
+   "cached": false,
+   "first_attempt_valid": true,
+   "error": null
+  },
+  {
+   "key": "req_a678d76aa1449e10d700",
+   "value": {
+    "judgements": [
+     {
+      "section": "S1",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes the risk management process, not data-related design choices.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S2",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes design-based risk controls of the software, not design choices within data governance.",
+      "confidence": 0.8
+     },
+     {
+      "section": "S3",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Only lists the documents of the technical file, including a data governance document, without stating any design choice.",
+      "confidence": 0.85
+     },
+     {
+      "section": "S4",
+      "verdict": "full",
+      "quote": "The choice of a German-language speech model and of structured output formats (SOAP note, nursing entry) follows the intended purpose.",
+      "rationale": "The data governance document states the relevant design choices: no own training, pre-trained models, data used for validation and testing only, and model and output choices justified by the intended purpose.",
+      "confidence": 0.8
+     },
+     {
+      "section": "S5",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes human oversight by design, not data governance design choices.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S6",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes the risk management plan, not data governance design choices.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S7",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes runtime data handling and deletion, not data governance design choices for data sets.",
+      "confidence": 0.85
+     },
+     {
+      "section": "S8",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes the risk management plan, not data governance design choices.",
+      "confidence": 0.9
+     }
+    ]
+   },
+   "attempts": 1,
+   "cached": false,
+   "first_attempt_valid": true,
+   "error": null
+  },
+  {
+   "key": "req_dfa3480ec00a42c2c404",
+   "value": {
+    "judgements": [
+     {
+      "section": "S1",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes the risk management process, not data collection or origin.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S2",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Only lists the documents of the technical file without describing data collection.",
+      "confidence": 0.85
+     },
+     {
+      "section": "S3",
+      "verdict": "full",
+      "quote": "All test data are synthetic: 24 clinical encounters were written by the development team, reviewed by a physician, and synthesised to audio with a text-to-speech system. No patient data were collected, so no personal data and no original purpose of collection apply.",
+      "rationale": "States the collection process and origin of the data (written by the team, physician-reviewed, synthesised to audio) and explains why the personal-data purpose element does not apply.",
+      "confidence": 0.85
+     },
+     {
+      "section": "S4",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes risk control measures, not data collection.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S5",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes runtime handling and deletion of clinical data, not the collection and origin of data sets.",
+      "confidence": 0.85
+     },
+     {
+      "section": "S6",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes the intended purpose of the software, not data collection or origin.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S7",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes data preparation (annotation, cleaning), which is a different requirement than collection and origin.",
+      "confidence": 0.8
+     },
+     {
+      "section": "S8",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes post-market information evaluation, not data collection for data sets.",
+      "confidence": 0.9
+     }
+    ]
+   },
+   "attempts": 1,
+   "cached": false,
+   "first_attempt_valid": true,
+   "error": null
+  },
+  {
+   "key": "req_d4fea5f7e2bc6dc152b5",
+   "value": {
+    "judgements": [
+     {
+      "section": "S1",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes the risk management process, not data preparation.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S2",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes testing of risk controls on the evaluation set, not how the data were prepared.",
+      "confidence": 0.85
+     },
+     {
+      "section": "S3",
+      "verdict": "full",
+      "quote": "Gold notes and gold ICD-10-GM codes were annotated by a physician and checked by a second annotator; disagreements were resolved in discussion.",
+      "rationale": "Describes the data preparation operations concretely: physician annotation with second-annotator check and disagreement resolution, cleaning of transcripts and versioning with gold labels.",
+      "confidence": 0.85
+     },
+     {
+      "section": "S4",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Only lists the documents of the technical file.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S5",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes risk control measures, not data preparation.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S6",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes runtime deletion of intermediate results, not data-preparation operations for data sets.",
+      "confidence": 0.85
+     },
+     {
+      "section": "S7",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes versioning of software items, models and prompts (configuration management), not annotation or cleaning of data.",
+      "confidence": 0.8
+     },
+     {
+      "section": "S8",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes hazard identification, not data preparation.",
+      "confidence": 0.9
+     }
+    ]
+   },
+   "attempts": 1,
+   "cached": false,
+   "first_attempt_valid": true,
+   "error": null
+  },
+  {
+   "key": "req_00504935c4030c831884",
+   "value": {
+    "judgements": [
+     {
+      "section": "S1",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes risk control measures, not assumptions about what the data represent.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S2",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes the risk management process, not data assumptions.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S3",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Mentions the synthetic evaluation set but formulates no assumption about what it represents.",
+      "confidence": 0.85
+     },
+     {
+      "section": "S4",
+      "verdict": "full",
+      "quote": "The test encounters are assumed to represent typical documentation situations on general medical and surgical wards",
+      "rationale": "Explicitly formulates the assumption about what the data are supposed to represent: typical ward documentation situations (admission, ward round, handover) with common diagnoses and medications.",
+      "confidence": 0.85
+     },
+     {
+      "section": "S5",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes post-market information evaluation, not data assumptions.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S6",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Only lists the documents of the technical file.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S7",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes traceability of requirements to hazards, not data assumptions.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S8",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes the risk management plan, not data assumptions.",
+      "confidence": 0.9
+     }
+    ]
+   },
+   "attempts": 1,
+   "cached": false,
+   "first_attempt_valid": true,
+   "error": null
+  },
+  {
+   "key": "req_3c46b80a42419a53d527",
+   "value": {
+    "judgements": [
+     {
+      "section": "S1",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes the risk management process, not an assessment of data sets.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S2",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Mentions testing on the synthetic evaluation set but contains no assessment of its availability, quantity or suitability.",
+      "confidence": 0.85
+     },
+     {
+      "section": "S3",
+      "verdict": "full",
+      "quote": "24 encounters (12 development, 12 test) are available. The manufacturer considers this sufficient to detect regressions between releases but not to estimate performance in clinical use",
+      "rationale": "States availability and quantity of the data sets and assesses their suitability for specific purposes, including the limitation and planned remedy.",
+      "confidence": 0.8
+     },
+     {
+      "section": "S4",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Only lists the documents of the technical file.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S5",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes risk control measures, not data set assessment.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S6",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes the regulatory classification, not data set assessment.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S7",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes the risk management plan, not data set assessment.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S8",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes the risk management plan, not data set assessment.",
+      "confidence": 0.9
+     }
+    ]
+   },
+   "attempts": 1,
+   "cached": false,
+   "first_attempt_valid": true,
+   "error": null
+  },
+  {
+   "key": "req_b3dc90bb97bd850f8a3e",
+   "value": {
+    "judgements": [
+     {
+      "section": "S1",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Identifies hazards such as recognition and coding errors and data-protection risks, but does not examine the data for possible biases or discrimination.",
+      "confidence": 0.7
+     },
+     {
+      "section": "S2",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes risk control measures, not a bias examination of data.",
+      "confidence": 0.85
+     },
+     {
+      "section": "S3",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes testing of risk controls, not examination of biases.",
+      "confidence": 0.85
+     },
+     {
+      "section": "S4",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes post-market information evaluation, not bias examination of data sets.",
+      "confidence": 0.85
+     },
+     {
+      "section": "S5",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes the risk management process, not bias examination.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S6",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes cybersecurity measures, not bias examination.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S7",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes traceability to hazards, not bias examination.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S8",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes runtime data handling and deletion, not bias examination.",
+      "confidence": 0.9
+     }
+    ]
+   },
+   "attempts": 1,
+   "cached": false,
+   "first_attempt_valid": true,
+   "error": null
+  },
+  {
+   "key": "req_22732baece511a148f30",
+   "value": {
+    "judgements": [
+     {
+      "section": "S1",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes the risk management process, not measures against data biases.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S2",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes testing of risk controls, not bias detection or mitigation.",
+      "confidence": 0.85
+     },
+     {
+      "section": "S3",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes risk controls for omitted or invented statements, not measures to detect, prevent or mitigate biases.",
+      "confidence": 0.8
+     },
+     {
+      "section": "S4",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Only lists the documents of the technical file.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S5",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes post-market information evaluation, not bias measures.",
+      "confidence": 0.85
+     },
+     {
+      "section": "S6",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes data set availability and quantity, not bias measures.",
+      "confidence": 0.85
+     },
+     {
+      "section": "S7",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes hazard identification without addressing biases or measures against them.",
+      "confidence": 0.85
+     },
+     {
+      "section": "S8",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes traceability to hazards, not bias measures.",
+      "confidence": 0.9
+     }
+    ]
+   },
+   "attempts": 1,
+   "cached": false,
+   "first_attempt_valid": true,
+   "error": null
+  },
+  {
+   "key": "req_491fb9611901b76a3b40",
+   "value": {
+    "judgements": [
+     {
+      "section": "S1",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes hazard identification, not data gaps.",
+      "confidence": 0.85
+     },
+     {
+      "section": "S2",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes the risk management process, not data gaps.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S3",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes testing of risk controls, not identification of data gaps.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S4",
+      "verdict": "full",
+      "quote": "Known gaps: no recordings of real ward acoustics, few dialect speakers and no conversations with interpreters. These gaps are listed as limitations in the instructions for use.",
+      "rationale": "Identifies specific data gaps and states how they are handled (disclosed as limitations in the instructions for use).",
+      "confidence": 0.6
+     },
+     {
+      "section": "S5",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Only lists the documents of the technical file.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S6",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes risk control measures, not data gaps.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S7",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes traceability to hazards, not data gaps.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S8",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes post-market information evaluation, not data gaps.",
+      "confidence": 0.85
+     }
+    ]
+   },
+   "attempts": 1,
+   "cached": false,
+   "first_attempt_valid": true,
+   "error": null
+  },
+  {
+   "key": "req_2a8727ca2e95a0860306",
+   "value": {
+    "judgements": [
+     {
+      "section": "S1",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "States the risk management file is reviewed at every release, but concerns the risk management process, not drawing up and maintaining the technical documentation as a whole.",
+      "confidence": 0.75
+     },
+     {
+      "section": "S2",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes risk control measures, not technical documentation.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S3",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes risk estimation, not technical documentation.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S4",
+      "verdict": "full",
+      "quote": "The technical documentation was drawn up before the software was made available to pilot sites and is kept up to date under document control: every release triggers a review of all listed documents.",
+      "rationale": "States that the technical documentation was drawn up before the software was made available and how it is kept up to date (document control, review at every release).",
+      "confidence": 0.8
+     },
+     {
+      "section": "S5",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes updating the risk management file from post-market information, not the technical documentation as a whole.",
+      "confidence": 0.8
+     },
+     {
+      "section": "S6",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Only refers to the technical documentation index for the classification.",
+      "confidence": 0.85
+     },
+     {
+      "section": "S7",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes testing of risk controls, not technical documentation.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S8",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes data set availability, not technical documentation.",
+      "confidence": 0.9
+     }
+    ]
+   },
+   "attempts": 1,
+   "cached": false,
+   "first_attempt_valid": true,
+   "error": null
+  },
+  {
+   "key": "req_223366d4ef32494d0cf1",
+   "value": {
+    "judgements": [
+     {
+      "section": "S1",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes risk control measures, not how the documentation demonstrates compliance.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S2",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes the risk management process, not how the technical documentation demonstrates compliance.",
+      "confidence": 0.85
+     },
+     {
+      "section": "S3",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes testing of risk controls, not the structure of compliance demonstration.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S4",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Concerns when the documentation is drawn up and kept current, not how it demonstrates compliance to authorities.",
+      "confidence": 0.75
+     },
+     {
+      "section": "S5",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Instructions about IT environment, unrelated.",
+      "confidence": 0.95
+     },
+     {
+      "section": "S6",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes the regulatory classification, not demonstration of compliance.",
+      "confidence": 0.85
+     },
+     {
+      "section": "S7",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes the intended purpose, not demonstration of compliance.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S8",
+      "verdict": "partial",
+      "quote": "a conformity checklist names the method used to demonstrate conformity, the standards applied (by number and title) and the controlled document that contains the evidence",
+      "rationale": "A conformity checklist mapping requirements to methods, standards and evidence documents demonstrates compliance, but it covers the general safety and performance requirements only, not the AI Act Section 2 requirements.",
+      "confidence": 0.6
+     }
+    ]
+   },
+   "attempts": 1,
+   "cached": false,
+   "first_attempt_valid": true,
+   "error": null
+  },
+  {
+   "key": "req_29fede77b70eb0018abe",
+   "value": {
+    "judgements": [
+     {
+      "section": "S1",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes risk control measures, not the content of the technical documentation.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S2",
+      "verdict": "full",
+      "quote": "The documentation follows the elements of Annex II and Annex III of Regulation (EU) 2017/745 and Annex IV of Regulation (EU) 2024/1689",
+      "rationale": "States that the documentation follows Annex IV of the AI Act and maps its elements to named controlled documents, which an auditor can check.",
+      "confidence": 0.55
+     },
+     {
+      "section": "S3",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes the purpose and maintenance of the index, not that it contains the Annex IV elements.",
+      "confidence": 0.8
+     },
+     {
+      "section": "S4",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Instructions about IT environment, unrelated.",
+      "confidence": 0.95
+     },
+     {
+      "section": "S5",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes the regulatory classification, not Annex IV contents.",
+      "confidence": 0.85
+     },
+     {
+      "section": "S6",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes the patient population, not Annex IV contents.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S7",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes data assumptions, not Annex IV contents.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S8",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes the intended purpose; it is one element of documentation but does not address that the documentation contains the Annex IV elements.",
+      "confidence": 0.85
+     }
+    ]
+   },
+   "attempts": 1,
+   "cached": false,
+   "first_attempt_valid": true,
+   "error": null
+  },
+  {
+   "key": "req_7c35f3dfacfe9e1ea36d",
+   "value": {
+    "judgements": [
+     {
+      "section": "S1",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes risk control measures, unrelated to simplified SME documentation.",
+      "confidence": 0.95
+     },
+     {
+      "section": "S2",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes the documentation structure; it says nothing about SME status or a simplified manner.",
+      "confidence": 0.85
+     },
+     {
+      "section": "S3",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes the classification, not SME status or simplified documentation.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S4",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes the risk management process, unrelated.",
+      "confidence": 0.95
+     },
+     {
+      "section": "S5",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes the documentation index; no mention of SME status or simplified documentation.",
+      "confidence": 0.85
+     },
+     {
+      "section": "S6",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes user understanding of capacities, unrelated.",
+      "confidence": 0.95
+     },
+     {
+      "section": "S7",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes the intended purpose, unrelated.",
+      "confidence": 0.95
+     },
+     {
+      "section": "S8",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes the patient population, unrelated.",
+      "confidence": 0.95
+     }
+    ]
+   },
+   "attempts": 1,
+   "cached": false,
+   "first_attempt_valid": true,
+   "error": null
+  },
+  {
+   "key": "req_ddae7b9e7ea97160deec",
+   "value": {
+    "judgements": [
+     {
+      "section": "S1",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "This is an obligation of the Commission; the section describes risk controls of the product.",
+      "confidence": 0.95
+     },
+     {
+      "section": "S2",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes the manufacturer's classification, not a Commission form.",
+      "confidence": 0.95
+     },
+     {
+      "section": "S3",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes the patient population, unrelated to a Commission form.",
+      "confidence": 0.95
+     },
+     {
+      "section": "S4",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes the manufacturer's documentation index, not a Commission form.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S5",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes the documentation structure, not a Commission form.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S6",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes user onboarding, unrelated.",
+      "confidence": 0.95
+     },
+     {
+      "section": "S7",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Instructions about IT environment, unrelated.",
+      "confidence": 0.95
+     },
+     {
+      "section": "S8",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes the intended purpose, unrelated.",
+      "confidence": 0.95
+     }
+    ]
+   },
+   "attempts": 1,
+   "cached": false,
+   "first_attempt_valid": true,
+   "error": null
+  },
+  {
+   "key": "req_44c7d39bc27da84c2ae2",
+   "value": {
+    "judgements": [
+     {
+      "section": "S1",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes the risk management process, unrelated to the simplified form.",
+      "confidence": 0.95
+     },
+     {
+      "section": "S2",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes risk control measures, unrelated.",
+      "confidence": 0.95
+     },
+     {
+      "section": "S3",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes the documentation structure; no mention of SME status or the Commission's simplified form.",
+      "confidence": 0.85
+     },
+     {
+      "section": "S4",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes the documentation index; no mention of the simplified form.",
+      "confidence": 0.85
+     },
+     {
+      "section": "S5",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes the intended purpose, unrelated.",
+      "confidence": 0.95
+     },
+     {
+      "section": "S6",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes the classification, not use of the simplified form.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S7",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes the patient population, unrelated.",
+      "confidence": 0.95
+     },
+     {
+      "section": "S8",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes post-market information, unrelated.",
+      "confidence": 0.95
+     }
+    ]
+   },
+   "attempts": 1,
+   "cached": false,
+   "first_attempt_valid": true,
+   "error": null
+  },
+  {
+   "key": "req_e6c4988f3eaf8b7657c2",
+   "value": {
+    "judgements": [
+     {
+      "section": "S1",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "This is an obligation of notified bodies; the section describes product risk controls.",
+      "confidence": 0.95
+     },
+     {
+      "section": "S2",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes the manufacturer's conformity checklist, not acceptance of the simplified form by a notified body.",
+      "confidence": 0.85
+     },
+     {
+      "section": "S3",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes the documentation index, not notified body acceptance.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S4",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes the documentation structure, not notified body acceptance.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S5",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes the classification, not notified body acceptance.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S6",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes the intended purpose, unrelated.",
+      "confidence": 0.95
+     },
+     {
+      "section": "S7",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes data assumptions, unrelated.",
+      "confidence": 0.95
+     },
+     {
+      "section": "S8",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes the patient population, unrelated.",
+      "confidence": 0.95
+     }
+    ]
+   },
+   "attempts": 1,
+   "cached": false,
+   "first_attempt_valid": true,
+   "error": null
+  },
+  {
+   "key": "req_787b4f6c131b78511c7a",
+   "value": {
+    "judgements": [
+     {
+      "section": "S1",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes the risk management process, not event logging.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S2",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes risk control measures, not automatic logging.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S3",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "States the opposite of the requirement: the software does not record events or keep processing logs.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S4",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes determinism and fault handling; failed encounters are marked but no automatic event recording over the lifetime is described.",
+      "confidence": 0.8
+     },
+     {
+      "section": "S5",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes testing of risk controls, not logging.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S6",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes residual risks for users, not logging.",
+      "confidence": 0.95
+     },
+     {
+      "section": "S7",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes risk estimation, not logging.",
+      "confidence": 0.95
+     },
+     {
+      "section": "S8",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Only lists the documents of the technical file.",
+      "confidence": 0.9
+     }
+    ]
+   },
+   "attempts": 1,
+   "cached": false,
+   "first_attempt_valid": true,
+   "error": null
+  },
+  {
+   "key": "req_5acf5d936362cc1ca777",
+   "value": {
+    "judgements": [
+     {
+      "section": "S1",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes the general ISO 14971 risk management process, not logging capabilities that record events for identifying risk situations or substantial modifications.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S2",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes risk control measures (grounding check, approval, warnings), not event logging.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S3",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes risk estimation and evaluation, not logging of events.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S4",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes evaluation of post-market and production information, not logging capabilities of the system.",
+      "confidence": 0.8
+     },
+     {
+      "section": "S5",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes fault handling (marking failed encounters, retries) but does not state that events are recorded in logs.",
+      "confidence": 0.8
+     },
+     {
+      "section": "S6",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "States the opposite of the requirement: the system does not record events or keep processing logs.",
+      "confidence": 0.95
+     },
+     {
+      "section": "S7",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "User warning about known risks in the instructions for use, unrelated to logging.",
+      "confidence": 0.95
+     },
+     {
+      "section": "S8",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes pre-release testing of risk controls, not runtime event logging.",
+      "confidence": 0.9
+     }
+    ]
+   },
+   "attempts": 1,
+   "cached": false,
+   "first_attempt_valid": true,
+   "error": null
+  },
+  {
+   "key": "req_952d4ef66ffcefe8f086",
+   "value": {
+    "judgements": [
+     {
+      "section": "S1",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "General risk management process; says nothing about logging events to facilitate post-market monitoring.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S2",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Risk control measures, not logging capabilities.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S3",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Pre-release testing of risk controls, not event logging.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S4",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes evaluation of post-market surveillance information, a related topic, but not system logging capabilities that record events to facilitate that monitoring.",
+      "confidence": 0.75
+     },
+     {
+      "section": "S5",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes dataset size and suitability, unrelated to logging.",
+      "confidence": 0.95
+     },
+     {
+      "section": "S6",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "States the opposite: the system does not record events or keep processing logs.",
+      "confidence": 0.95
+     },
+     {
+      "section": "S7",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Fault handling behaviour, without any recording of events in logs.",
+      "confidence": 0.85
+     },
+     {
+      "section": "S8",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Lists the structure of the technical documentation only.",
+      "confidence": 0.95
+     }
+    ]
+   },
+   "attempts": 1,
+   "cached": false,
+   "first_attempt_valid": true,
+   "error": null
+  },
+  {
+   "key": "req_89c0c9014fe9c80429e2",
+   "value": {
+    "judgements": [
+     {
+      "section": "S1",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "General risk management process, not logging for monitoring operation by deployers.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S2",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Risk control measures, not logging capabilities.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S3",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Pre-release testing, not event logging.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S4",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "States the opposite: the system does not record events or keep processing logs.",
+      "confidence": 0.95
+     },
+     {
+      "section": "S5",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Fault handling behaviour without any event recording.",
+      "confidence": 0.85
+     },
+     {
+      "section": "S6",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes interface indicators that let users monitor operation (human oversight), not logging capabilities that record events.",
+      "confidence": 0.75
+     },
+     {
+      "section": "S7",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "User warning about known risks, unrelated to logging.",
+      "confidence": 0.95
+     },
+     {
+      "section": "S8",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Lists documentation structure only.",
+      "confidence": 0.95
+     }
+    ]
+   },
+   "attempts": 1,
+   "cached": false,
+   "first_attempt_valid": true,
+   "error": null
+  },
+  {
+   "key": "req_9acef5cfd35c4469d37c",
+   "value": {
+    "judgements": [
+     {
+      "section": "S1",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "General risk management process, not transparency of operation for interpreting output.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S2",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Lists risk control measures; mentions grounding links in passing but does not describe how deployers are enabled to interpret the output.",
+      "confidence": 0.65
+     },
+     {
+      "section": "S3",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Risk estimation, unrelated to transparency of output.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S4",
+      "verdict": "partial",
+      "quote": "The interface shows a confidence indicator for the speech recognition and marks statements the grounding check could not confirm",
+      "rationale": "Confidence indicators and marking of unconfirmed statements support interpreting the output, but the section is about understanding limitations and monitoring rather than explaining how each output was produced.",
+      "confidence": 0.6
+     },
+     {
+      "section": "S5",
+      "verdict": "full",
+      "quote": "Each statement links to the transcript passage it is based on, and each proposed ICD-10-GM code shows the statement it was derived from",
+      "rationale": "Specifies concrete transparency features (source links for statements and codes) that enable users to interpret the output.",
+      "confidence": 0.85
+     },
+     {
+      "section": "S6",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Pre-release testing, not transparency.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S7",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Lists documentation structure only.",
+      "confidence": 0.95
+     },
+     {
+      "section": "S8",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Software lifecycle process, not transparency.",
+      "confidence": 0.95
+     }
+    ]
+   },
+   "attempts": 1,
+   "cached": false,
+   "first_attempt_valid": true,
+   "error": null
+  },
+  {
+   "key": "req_740f02198eed6beb3c9f",
+   "value": {
+    "judgements": [
+     {
+      "section": "S1",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Risk control measures; information for safety is mentioned only generically, without stating what transparency is provided.",
+      "confidence": 0.7
+     },
+     {
+      "section": "S2",
+      "verdict": "partial",
+      "quote": "Accuracy decreases with background noise, strong dialects, overlapping speech and rare drug names.",
+      "rationale": "Provides transparency on performance and limitations to users, but does not show that the type and degree of transparency is set to meet the provider and deployer obligations of Section 3.",
+      "confidence": 0.55
+     },
+     {
+      "section": "S3",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "General risk management process, unrelated to transparency.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S4",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Lists documentation structure only.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S5",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Only refers users to their IT department; provides no transparency information.",
+      "confidence": 0.85
+     },
+     {
+      "section": "S6",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes the conformity checklist, not transparency towards deployers.",
+      "confidence": 0.85
+     },
+     {
+      "section": "S7",
+      "verdict": "partial",
+      "quote": "users learn what the software can and cannot do",
+      "rationale": "Onboarding and interface indicators provide some transparency on capabilities and limitations, but the appropriate type and degree of transparency in view of Section 3 obligations is not addressed.",
+      "confidence": 0.5
+     },
+     {
+      "section": "S8",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes internal accuracy and robustness testing, not transparency towards deployers.",
+      "confidence": 0.8
+     }
+    ]
+   },
+   "attempts": 1,
+   "cached": false,
+   "first_attempt_valid": true,
+   "error": null
+  },
+  {
+   "key": "req_2fd78cba2e97ffd6cb17",
+   "value": {
+    "judgements": [
+     {
+      "section": "S1",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "General risk management process, not design for human oversight.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S2",
+      "verdict": "partial",
+      "quote": "mandatory clinician approval",
+      "rationale": "Names mandatory clinician approval as a design measure, but does not describe the human-machine interface tools that enable effective oversight.",
+      "confidence": 0.5
+     },
+     {
+      "section": "S3",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Risk estimation including misuse, not oversight design.",
+      "confidence": 0.85
+     },
+     {
+      "section": "S4",
+      "verdict": "partial",
+      "quote": "The interface shows a confidence indicator for the speech recognition and marks statements the grounding check could not confirm",
+      "rationale": "Describes interface tools supporting monitoring, but not the overall design ensuring effective oversight during use (e.g. approval control).",
+      "confidence": 0.55
+     },
+     {
+      "section": "S5",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Lists documentation structure only.",
+      "confidence": 0.95
+     },
+     {
+      "section": "S6",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes intended users and training, not oversight design or interface tools.",
+      "confidence": 0.8
+     },
+     {
+      "section": "S7",
+      "verdict": "full",
+      "quote": "The user interface shows the draft next to the transcript, and nothing is stored in the patient record until the responsible clinician has reviewed and approved it with their personal login.",
+      "rationale": "States a concrete human-machine interface design that keeps a natural person in control of the output during use.",
+      "confidence": 0.85
+     },
+     {
+      "section": "S8",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Software lifecycle process, not human oversight.",
+      "confidence": 0.95
+     }
+    ]
+   },
+   "attempts": 1,
+   "cached": false,
+   "first_attempt_valid": true,
+   "error": null
+  },
+  {
+   "key": "req_f80f704f002b3883301a",
+   "value": {
+    "judgements": [
+     {
+      "section": "S1",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "General risk management process.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S2",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Risk control measures; does not describe enabling overseers to understand capacities and limitations or monitor operation.",
+      "confidence": 0.7
+     },
+     {
+      "section": "S3",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Risk estimation, not oversight enablement.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S4",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Identifies hazards internally; does not describe how users are enabled to understand limitations or monitor operation.",
+      "confidence": 0.8
+     },
+     {
+      "section": "S5",
+      "verdict": "full",
+      "quote": "users learn what the software can and cannot do, including the error types listed in the instructions for use. The interface shows a confidence indicator for the speech recognition and marks statements the grounding check could not confirm, so that users can monitor the operation and notice anomalies",
+      "rationale": "Covers both elements: onboarding on capacities and limitations, and interface indicators to monitor operation and detect anomalies.",
+      "confidence": 0.85
+     },
+     {
+      "section": "S6",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Lists documentation structure only.",
+      "confidence": 0.95
+     },
+     {
+      "section": "S7",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Risk management plan contents, unrelated to oversight enablement.",
+      "confidence": 0.95
+     },
+     {
+      "section": "S8",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Risk management plan contents, unrelated to oversight enablement.",
+      "confidence": 0.95
+     }
+    ]
+   },
+   "attempts": 1,
+   "cached": false,
+   "first_attempt_valid": true,
+   "error": null
+  },
+  {
+   "key": "req_52f906fbed94151e9bdf",
+   "value": {
+    "judgements": [
+     {
+      "section": "S1",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Risk control measures; does not address awareness of automation bias.",
+      "confidence": 0.75
+     },
+     {
+      "section": "S2",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "General risk management process.",
+      "confidence": 0.95
+     },
+     {
+      "section": "S3",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Mentions approving drafts without reading them as foreseeable misuse in risk estimation, but no measure to keep users aware of automation bias.",
+      "confidence": 0.75
+     },
+     {
+      "section": "S4",
+      "verdict": "full",
+      "quote": "The onboarding training and a reminder on the approval screen explain the risk of approving drafts without reading them.",
+      "rationale": "Specifies concrete measures (training and on-screen reminder) that keep users aware of over-reliance on the draft.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S5",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Post-market evaluation, unrelated to automation bias awareness.",
+      "confidence": 0.95
+     },
+     {
+      "section": "S6",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Lists documentation structure only.",
+      "confidence": 0.95
+     },
+     {
+      "section": "S7",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes review and approval design, but not making users aware of the tendency to over-rely on output.",
+      "confidence": 0.7
+     },
+     {
+      "section": "S8",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Intended purpose statement; does not address automation bias awareness.",
+      "confidence": 0.8
+     }
+    ]
+   },
+   "attempts": 1,
+   "cached": false,
+   "first_attempt_valid": true,
+   "error": null
+  },
+  {
+   "key": "req_5d9fc1a257fa87be680b",
+   "value": {
+    "judgements": [
+     {
+      "section": "S1",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "General risk management process.",
+      "confidence": 0.95
+     },
+     {
+      "section": "S2",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Lists risk controls; the grounding check is mentioned as a control, not as an interpretation tool for users.",
+      "confidence": 0.65
+     },
+     {
+      "section": "S3",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Risk estimation, unrelated to interpretation of output.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S4",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Pre-release testing, unrelated.",
+      "confidence": 0.95
+     },
+     {
+      "section": "S5",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Lists documentation structure only.",
+      "confidence": 0.95
+     },
+     {
+      "section": "S6",
+      "verdict": "full",
+      "quote": "Each statement links to the transcript passage it is based on, and each proposed ICD-10-GM code shows the statement it was derived from",
+      "rationale": "Describes concrete interpretation tools (source links for statements and codes) enabling users to correctly interpret the output.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S7",
+      "verdict": "partial",
+      "quote": "The user interface shows the draft next to the transcript",
+      "rationale": "Showing the draft next to the transcript supports interpretation, but no specific interpretation tools for individual outputs are described.",
+      "confidence": 0.5
+     },
+     {
+      "section": "S8",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Risk management plan contents, unrelated.",
+      "confidence": 0.95
+     }
+    ]
+   },
+   "attempts": 1,
+   "cached": false,
+   "first_attempt_valid": true,
+   "error": null
+  },
+  {
+   "key": "req_d64dc2694d0ba1ee0107",
+   "value": {
+    "judgements": [
+     {
+      "section": "S1",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "General risk management process.",
+      "confidence": 0.95
+     },
+     {
+      "section": "S2",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Risk control measures; does not state that users can decide not to use or can override the output.",
+      "confidence": 0.7
+     },
+     {
+      "section": "S3",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Risk estimation, unrelated.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S4",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Lists documentation structure only.",
+      "confidence": 0.95
+     },
+     {
+      "section": "S5",
+      "verdict": "partial",
+      "quote": "nothing is stored in the patient record until the responsible clinician has reviewed and approved it",
+      "rationale": "Approval gating lets the clinician withhold the output, but the section does not explicitly state that users can decide not to use the system or discard, edit or reverse the output.",
+      "confidence": 0.6
+     },
+     {
+      "section": "S6",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Pre-release testing, unrelated.",
+      "confidence": 0.95
+     },
+     {
+      "section": "S7",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Warns not to rely on the draft, but does not describe a means to disregard, override or reverse the output.",
+      "confidence": 0.75
+     },
+     {
+      "section": "S8",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Interpretation aids, not override capability.",
+      "confidence": 0.85
+     }
+    ]
+   },
+   "attempts": 1,
+   "cached": false,
+   "first_attempt_valid": true,
+   "error": null
+  },
+  {
+   "key": "req_a4058ddb93caedc309be",
+   "value": {
+    "judgements": [
+     {
+      "section": "S1",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Risk control measures; no stop function or interruption procedure is described.",
+      "confidence": 0.85
+     },
+     {
+      "section": "S2",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "General risk management process.",
+      "confidence": 0.95
+     },
+     {
+      "section": "S3",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Risk estimation, unrelated.",
+      "confidence": 0.95
+     },
+     {
+      "section": "S4",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Monitoring aids, but no means to intervene or interrupt the system.",
+      "confidence": 0.85
+     },
+     {
+      "section": "S5",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Automation bias measures, not a stop function.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S6",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Lists documentation structure only.",
+      "confidence": 0.95
+     },
+     {
+      "section": "S7",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Intended purpose; no stop or interruption procedure.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S8",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Approval gating keeps the clinician in control, but no stop button or procedure to halt the system in a safe state is described.",
+      "confidence": 0.75
+     }
+    ]
+   },
+   "attempts": 1,
+   "cached": false,
+   "first_attempt_valid": true,
+   "error": null
+  },
+  {
+   "key": "req_6d4c48b5b2387707d2a7",
+   "value": {
+    "judgements": [
+     {
+      "section": "S1",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "General risk management process, not accuracy, robustness or cybersecurity.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S2",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Risk control measures, not accuracy, robustness or cybersecurity levels.",
+      "confidence": 0.85
+     },
+     {
+      "section": "S3",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Risk estimation, unrelated.",
+      "confidence": 0.95
+     },
+     {
+      "section": "S4",
+      "verdict": "partial",
+      "quote": "Accuracy is measured per release on the synthetic test set (word error rate, note completeness, ICD-10-GM code accuracy) and must not fall below the release thresholds in the verification plan.",
+      "rationale": "Covers accuracy, robustness testing and consistency across releases, but not cybersecurity.",
+      "confidence": 0.75
+     },
+     {
+      "section": "S5",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Development lifecycle process, not accuracy, robustness or cybersecurity.",
+      "confidence": 0.8
+     },
+     {
+      "section": "S6",
+      "verdict": "partial",
+      "quote": "The container runs without root privileges, all interfaces require authentication against the hospital's identity provider",
+      "rationale": "Covers cybersecurity measures only, not accuracy, robustness or consistent performance.",
+      "confidence": 0.7
+     },
+     {
+      "section": "S7",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Testing of risk control effectiveness, not accuracy or robustness levels.",
+      "confidence": 0.8
+     },
+     {
+      "section": "S8",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Lists documentation structure only.",
+      "confidence": 0.95
+     }
+    ]
+   },
+   "attempts": 1,
+   "cached": false,
+   "first_attempt_valid": true,
+   "error": null
+  },
+  {
+   "key": "req_ee510542fc26c313aa7f",
+   "value": {
+    "judgements": [
+     {
+      "section": "S1",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "General risk management process.",
+      "confidence": 0.95
+     },
+     {
+      "section": "S2",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Risk estimation, unrelated to resilience against attacks.",
+      "confidence": 0.95
+     },
+     {
+      "section": "S3",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Risk control measures for clinical errors, not security against third parties.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S4",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Pre-release testing, unrelated.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S5",
+      "verdict": "partial",
+      "quote": "A threat model covering prompt injection, manipulated audio input and model substitution is updated at every release.",
+      "rationale": "Development security and a threat model address attack vectors, but no runtime measures making the deployed system resilient are stated.",
+      "confidence": 0.6
+     },
+     {
+      "section": "S6",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Performance and limitations, unrelated to security.",
+      "confidence": 0.95
+     },
+     {
+      "section": "S7",
+      "verdict": "full",
+      "quote": "all interfaces require authentication against the hospital's identity provider, and inputs are validated before they reach the language model to reduce the effect of manipulated input",
+      "rationale": "States concrete measures (authentication, least privilege, input validation) against unauthorised manipulation of use or outputs.",
+      "confidence": 0.7
+     },
+     {
+      "section": "S8",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Dataset availability, unrelated.",
+      "confidence": 0.95
+     }
+    ]
+   },
+   "attempts": 1,
+   "cached": false,
+   "first_attempt_valid": true,
+   "error": null
+  },
+  {
+   "key": "req_f2f0e524291d9e02d468",
+   "value": {
+    "judgements": [
+     {
+      "section": "S1",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Risk control measures for clinical risks, not cybersecurity solutions.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S2",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "General risk management process.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S3",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Pre-release testing, unrelated to cybersecurity.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S4",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Clinical risk estimation, not cybersecurity.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S5",
+      "verdict": "partial",
+      "quote": "The container runs without root privileges, all interfaces require authentication against the hospital's identity provider, and inputs are validated before they reach the language model",
+      "rationale": "Lists cybersecurity measures, but does not show that they are appropriate to the relevant circumstances and risks (no link to a security risk assessment).",
+      "confidence": 0.55
+     },
+     {
+      "section": "S6",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Only refers to the IT department; no cybersecurity solution described.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S7",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "User warning about clinical errors, unrelated.",
+      "confidence": 0.95
+     },
+     {
+      "section": "S8",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Risk management plan contents, not cybersecurity.",
+      "confidence": 0.9
+     }
+    ]
+   },
+   "attempts": 1,
+   "cached": false,
+   "first_attempt_valid": true,
+   "error": null
+  },
+  {
+   "key": "req_fc217cd1829fdc9e55f1",
+   "value": {
+    "judgements": [
+     {
+      "section": "S1",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Risk control for clinical errors, not AI-specific vulnerabilities.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S2",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Pre-release testing, unrelated.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S3",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Clinical hazards identification, not AI-specific attacks.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S4",
+      "verdict": "partial",
+      "quote": "inputs are validated before they reach the language model to reduce the effect of manipulated input",
+      "rationale": "Addresses manipulated inputs (adversarial examples), but not data or model poisoning, confidentiality attacks or model flaws.",
+      "confidence": 0.6
+     },
+     {
+      "section": "S5",
+      "verdict": "partial",
+      "quote": "A threat model covering prompt injection, manipulated audio input and model substitution is updated at every release.",
+      "rationale": "The threat model covers adversarial inputs and model substitution, but no measures to prevent, detect or respond are stated and data poisoning and confidentiality attacks are not covered.",
+      "confidence": 0.6
+     },
+     {
+      "section": "S6",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Dataset availability, unrelated.",
+      "confidence": 0.95
+     },
+     {
+      "section": "S7",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Architecture overview; the grounding check addresses output errors, not AI-specific attacks.",
+      "confidence": 0.8
+     },
+     {
+      "section": "S8",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Versioning and SOUP listing is configuration management, not a measure against AI-specific attacks.",
+      "confidence": 0.7
+     }
+    ]
+   },
+   "attempts": 1,
+   "cached": false,
+   "first_attempt_valid": true,
+   "error": null
+  },
+  {
+   "key": "req_9ddcd8206d82e4e43126",
+   "value": {
+    "judgements": [
+     {
+      "section": "S1",
+      "verdict": "full",
+      "quote": "established a risk management process for Doku-Assistent according to ISO 14971 (Medical devices — Application of risk management to medical devices). The process is documented in the quality management system, implemented by the product team and maintained for the whole lifecycle of the software",
+      "rationale": "States that the risk management system is established, documented, implemented and maintained, with the standard used.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S2",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes a specific step (risk control) rather than establishment of the risk management system.",
+      "confidence": 0.7
+     },
+     {
+      "section": "S3",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes verification of risk controls, a different step.",
+      "confidence": 0.75
+     },
+     {
+      "section": "S4",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes risk estimation, a different step of the process.",
+      "confidence": 0.75
+     },
+     {
+      "section": "S5",
+      "verdict": "partial",
+      "quote": "The risk management plan RMP-DA-01 defines scope, responsibilities, the risk acceptability matrix",
+      "rationale": "A documented and approved risk management plan supports establishing the system, but implementation and maintenance are not addressed.",
+      "confidence": 0.45
+     },
+     {
+      "section": "S6",
+      "verdict": "partial",
+      "quote": "The risk management plan RMP-DA-02 defines scope, responsibilities, the risk acceptability matrix",
+      "rationale": "A documented and approved risk management plan supports establishing the system, but implementation and maintenance are not addressed.",
+      "confidence": 0.45
+     },
+     {
+      "section": "S7",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes traceability in development, not establishment of the risk management system.",
+      "confidence": 0.6
+     },
+     {
+      "section": "S8",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Only lists that a risk management file exists in the documentation structure.",
+      "confidence": 0.85
+     }
+    ]
+   },
+   "attempts": 1,
+   "cached": false,
+   "first_attempt_valid": true,
+   "error": null
+  },
+  {
+   "key": "req_9ef4932bc8489c588e88",
+   "value": {
+    "judgements": [
+     {
+      "section": "S1",
+      "verdict": "full",
+      "quote": "maintained for the whole lifecycle of the software; this file is reviewed at every release",
+      "rationale": "States that the process runs throughout the lifecycle with systematic review at every release.",
+      "confidence": 0.65
+     },
+     {
+      "section": "S2",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Risk control measures, not the continuous iterative nature of the process.",
+      "confidence": 0.85
+     },
+     {
+      "section": "S3",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Pre-release testing of controls, not review and updating of the risk management system.",
+      "confidence": 0.7
+     },
+     {
+      "section": "S4",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Risk estimation step, not lifecycle iteration.",
+      "confidence": 0.85
+     },
+     {
+      "section": "S5",
+      "verdict": "partial",
+      "quote": "The risk management plan RMP-DA-02 defines scope, responsibilities",
+      "rationale": "Shows the process is planned, but not that it is run continuously with regular review and updating.",
+      "confidence": 0.4
+     },
+     {
+      "section": "S6",
+      "verdict": "partial",
+      "quote": "The risk management plan RMP-DA-01 defines scope, responsibilities",
+      "rationale": "Shows the process is planned, but not that it is run continuously with regular review and updating.",
+      "confidence": 0.4
+     },
+     {
+      "section": "S7",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes the software development lifecycle, not the risk management process.",
+      "confidence": 0.75
+     },
+     {
+      "section": "S8",
+      "verdict": "partial",
+      "quote": "Changes that affect a risk control measure require a new risk evaluation before they are merged.",
+      "rationale": "Shows risk evaluation is updated on changes, but not regular systematic review across the whole lifecycle.",
+      "confidence": 0.55
+     }
+    ]
+   },
+   "attempts": 1,
+   "cached": false,
+   "first_attempt_valid": true,
+   "error": null
+  },
+  {
+   "key": "req_8fb8d1d1d56d9b625d77",
+   "value": {
+    "judgements": [
+     {
+      "section": "S1",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Covers estimation and evaluation of risks (Art. 9(2)(b)), not the identification and analysis of hazards.",
+      "confidence": 0.75
+     },
+     {
+      "section": "S2",
+      "verdict": "full",
+      "quote": "Known and foreseeable hazards were identified in workshops with physicians and nurses and from the literature on speech recognition errors",
+      "rationale": "States how known and foreseeable hazards were identified and lists the main hazards with their risks to patient safety and the fundamental right to data protection.",
+      "confidence": 0.85
+     },
+     {
+      "section": "S3",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes the existence of the risk management process in general, not the identification and analysis of risks.",
+      "confidence": 0.75
+     },
+     {
+      "section": "S4",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes risk control measures, a different element of the risk management system.",
+      "confidence": 0.85
+     },
+     {
+      "section": "S5",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes testing of risk control effectiveness, not hazard identification.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S6",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes the risk management plan contents, not the identification and analysis of risks.",
+      "confidence": 0.8
+     },
+     {
+      "section": "S7",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes the risk management plan contents, not the identification and analysis of risks.",
+      "confidence": 0.8
+     },
+     {
+      "section": "S8",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Only lists the structure of the technical documentation.",
+      "confidence": 0.9
+     }
+    ]
+   },
+   "attempts": 1,
+   "cached": false,
+   "first_attempt_valid": true,
+   "error": null
+  },
+  {
+   "key": "req_4629fd30100cb059e2e7",
+   "value": {
+    "judgements": [
+     {
+      "section": "S1",
+      "verdict": "full",
+      "quote": "the probability of harm and its severity are estimated for intended use and for reasonably foreseeable misuse",
+      "rationale": "States that probability and severity are estimated for intended use and named foreseeable misuse scenarios and evaluated against the acceptability matrix.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S2",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes the existence of the risk management process in general, not risk estimation and evaluation.",
+      "confidence": 0.75
+     },
+     {
+      "section": "S3",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes verification of risk control measures, not estimation and evaluation of risks.",
+      "confidence": 0.85
+     },
+     {
+      "section": "S4",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes risk control and residual risk acceptance, not the estimation and evaluation of risks under intended use and misuse.",
+      "confidence": 0.7
+     },
+     {
+      "section": "S5",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes hazard identification (Art. 9(2)(a)), not risk estimation and evaluation.",
+      "confidence": 0.75
+     },
+     {
+      "section": "S6",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "The plan defines an acceptability matrix but does not state that risks are estimated and evaluated for intended use and misuse.",
+      "confidence": 0.7
+     },
+     {
+      "section": "S7",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "The plan defines an acceptability matrix but does not state that risks are estimated and evaluated for intended use and misuse.",
+      "confidence": 0.7
+     },
+     {
+      "section": "S8",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Concerns traceability and re-evaluation on change in development, not estimation of risks under intended use and foreseeable misuse.",
+      "confidence": 0.65
+     }
+    ]
+   },
+   "attempts": 1,
+   "cached": false,
+   "first_attempt_valid": true,
+   "error": null
+  },
+  {
+   "key": "req_57c5732fe6623dfcbb25",
+   "value": {
+    "judgements": [
+     {
+      "section": "S1",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "General lifecycle risk management process; no evaluation of post-market monitoring data.",
+      "confidence": 0.75
+     },
+     {
+      "section": "S2",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Pre-release testing, not analysis of post-market monitoring data.",
+      "confidence": 0.85
+     },
+     {
+      "section": "S3",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes risk control measures, not evaluation of risks from post-market data.",
+      "confidence": 0.85
+     },
+     {
+      "section": "S4",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Risk estimation for intended use and misuse, without reference to post-market data.",
+      "confidence": 0.85
+     },
+     {
+      "section": "S5",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Hazard identification from workshops and literature, not from post-market monitoring.",
+      "confidence": 0.85
+     },
+     {
+      "section": "S6",
+      "verdict": "full",
+      "quote": "from post-market surveillance (user complaints, error reports from pilot sites) is evaluated quarterly for its impact on the identified hazards",
+      "rationale": "States that post-market surveillance data are evaluated quarterly for impact on hazards and risk estimates and that new risks lead to updates of controls and the risk file.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S7",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Development-time traceability and change evaluation, not post-market data.",
+      "confidence": 0.85
+     },
+     {
+      "section": "S8",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Risk management plan contents; no post-market data evaluation.",
+      "confidence": 0.85
+     }
+    ]
+   },
+   "attempts": 1,
+   "cached": false,
+   "first_attempt_valid": true,
+   "error": null
+  },
+  {
+   "key": "req_b37432aa511ca0d1534c",
+   "value": {
+    "judgements": [
+     {
+      "section": "S1",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "General description of the risk management process; no specific risk management measures.",
+      "confidence": 0.8
+     },
+     {
+      "section": "S2",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Verification of risk control effectiveness, not the adoption of the measures themselves.",
+      "confidence": 0.7
+     },
+     {
+      "section": "S3",
+      "verdict": "full",
+      "quote": "Risks are first eliminated or reduced through design (grounding check that links every statement to the transcript, mandatory clinician approval), then through protective measures (orange warnings for unconfirmed statements, blocking of storage before approval)",
+      "rationale": "Names concrete, targeted risk control measures (grounding check, mandatory approval, warnings, storage blocking, information for safety) addressing the identified hazards.",
+      "confidence": 0.85
+     },
+     {
+      "section": "S4",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Risk estimation and evaluation, not adoption of risk management measures.",
+      "confidence": 0.85
+     },
+     {
+      "section": "S5",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Hazard identification, not risk management measures.",
+      "confidence": 0.85
+     },
+     {
+      "section": "S6",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Plan mentions verification of risk control measures but does not state which measures are adopted.",
+      "confidence": 0.75
+     },
+     {
+      "section": "S7",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Plan mentions verification of risk control measures but does not state which measures are adopted.",
+      "confidence": 0.75
+     },
+     {
+      "section": "S8",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Traceability of requirements to hazards and change control, not the adoption of targeted measures.",
+      "confidence": 0.65
+     }
+    ]
+   },
+   "attempts": 1,
+   "cached": false,
+   "first_attempt_valid": true,
+   "error": null
+  },
+  {
+   "key": "req_15a6f8ba24e2a142813d",
+   "value": {
+    "judgements": [
+     {
+      "section": "S1",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "General risk management process; no judgement of residual risk acceptability.",
+      "confidence": 0.8
+     },
+     {
+      "section": "S2",
+      "verdict": "full",
+      "quote": "All residual risks are evaluated as acceptable in relation to the benefit of faster and more complete documentation",
+      "rationale": "States that residual risks after the risk control measures are evaluated and judged acceptable against the benefit.",
+      "confidence": 0.65
+     },
+     {
+      "section": "S3",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Verification of risk control effectiveness, not acceptability of residual risk.",
+      "confidence": 0.75
+     },
+     {
+      "section": "S4",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Evaluates initial risks against the acceptability matrix, not the residual risk after measures.",
+      "confidence": 0.6
+     },
+     {
+      "section": "S5",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Hazard identification, not residual risk acceptability.",
+      "confidence": 0.85
+     },
+     {
+      "section": "S6",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Defines the acceptability matrix in the plan but does not state that residual risks were judged acceptable.",
+      "confidence": 0.7
+     },
+     {
+      "section": "S7",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Post-market re-evaluation of risks (Art. 9(2)(c)), not the judgement of residual risk acceptability for the measures.",
+      "confidence": 0.6
+     },
+     {
+      "section": "S8",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Development traceability and change control, not residual risk acceptability.",
+      "confidence": 0.85
+     }
+    ]
+   },
+   "attempts": 1,
+   "cached": false,
+   "first_attempt_valid": true,
+   "error": null
+  },
+  {
+   "key": "req_9ae7f0fbd8f3998d64c2",
+   "value": {
+    "judgements": [
+     {
+      "section": "S1",
+      "verdict": "full",
+      "quote": "Risks are first eliminated or reduced through design (grounding check that links every statement to the transcript, mandatory clinician approval)",
+      "rationale": "States that risks are first eliminated or reduced by design and names the concrete design measures.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S2",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "General risk management process; no design measures.",
+      "confidence": 0.85
+     },
+     {
+      "section": "S3",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Verification of control effectiveness, not elimination of risks through design.",
+      "confidence": 0.8
+     },
+     {
+      "section": "S4",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Risk estimation and evaluation, not design measures.",
+      "confidence": 0.85
+     },
+     {
+      "section": "S5",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Hazard identification, not design measures.",
+      "confidence": 0.85
+     },
+     {
+      "section": "S6",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Risk management plan contents; no design measures.",
+      "confidence": 0.85
+     },
+     {
+      "section": "S7",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Risk management plan contents; no design measures.",
+      "confidence": 0.85
+     },
+     {
+      "section": "S8",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Traceability and change control in development, not risk elimination through design.",
+      "confidence": 0.7
+     }
+    ]
+   },
+   "attempts": 1,
+   "cached": false,
+   "first_attempt_valid": true,
+   "error": null
+  },
+  {
+   "key": "req_66d6b5bd0e84458b37d1",
+   "value": {
+    "judgements": [
+     {
+      "section": "S1",
+      "verdict": "full",
+      "quote": "then through protective measures (orange warnings for unconfirmed statements, blocking of storage before approval)",
+      "rationale": "States concrete protective mitigation and control measures applied to risks remaining after design measures.",
+      "confidence": 0.85
+     },
+     {
+      "section": "S2",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Verification of control measures, not their implementation.",
+      "confidence": 0.75
+     },
+     {
+      "section": "S3",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Hazard identification, not mitigation measures.",
+      "confidence": 0.85
+     },
+     {
+      "section": "S4",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Human oversight support for understanding capacities and limitations (Art. 14), a different requirement.",
+      "confidence": 0.6
+     },
+     {
+      "section": "S5",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Post-market evaluation that may amend controls, not the implementation of mitigation measures for residual risks.",
+      "confidence": 0.7
+     },
+     {
+      "section": "S6",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Risk estimation and evaluation, not mitigation measures.",
+      "confidence": 0.85
+     },
+     {
+      "section": "S7",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Risk management plan contents; no mitigation measures.",
+      "confidence": 0.8
+     },
+     {
+      "section": "S8",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Information to users about residual risks, which belongs to information provision rather than mitigation and control measures.",
+      "confidence": 0.6
+     }
+    ]
+   },
+   "attempts": 1,
+   "cached": false,
+   "first_attempt_valid": true,
+   "error": null
+  },
+  {
+   "key": "req_7305e191def4b6891a2e",
+   "value": {
+    "judgements": [
+     {
+      "section": "S1",
+      "verdict": "full",
+      "quote": "finally through information for safety in the instructions for use and onboarding training",
+      "rationale": "States that risk control includes information for safety in the instructions for use and onboarding training.",
+      "confidence": 0.6
+     },
+     {
+      "section": "S2",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Post-market information evaluation, not provision of information or training to deployers.",
+      "confidence": 0.85
+     },
+     {
+      "section": "S3",
+      "verdict": "partial",
+      "quote": "The onboarding training and a reminder on the approval screen explain the risk of approving drafts without reading them",
+      "rationale": "Describes training and an on-screen reminder for one risk; provision of the Article 13 information (instructions for use) is not stated.",
+      "confidence": 0.55
+     },
+     {
+      "section": "S4",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Information security in development, unrelated to deployer information or training.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S5",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "General risk management process; no information or training.",
+      "confidence": 0.85
+     },
+     {
+      "section": "S6",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Only lists that instructions for use exist as a document in the technical file.",
+      "confidence": 0.75
+     },
+     {
+      "section": "S7",
+      "verdict": "partial",
+      "quote": "During onboarding, users learn what the software can and cannot do, including the error types listed in the instructions for use",
+      "rationale": "Describes onboarding training covering capabilities and limitations; the full provision of Article 13 information to deployers is not described.",
+      "confidence": 0.5
+     },
+     {
+      "section": "S8",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Gives manufacturer contact details only, not the provision of risk information and training as a risk management measure.",
+      "confidence": 0.55
+     }
+    ]
+   },
+   "attempts": 1,
+   "cached": false,
+   "first_attempt_valid": true,
+   "error": null
+  },
+  {
+   "key": "req_09cb7bbc00d0433be101",
+   "value": {
+    "judgements": [
+     {
+      "section": "S1",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Lists risk control measures but does not state that deployer knowledge, training or use context were considered.",
+      "confidence": 0.6
+     },
+     {
+      "section": "S2",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Risk estimation including misuse scenarios, but no consideration of deployer knowledge, experience or training.",
+      "confidence": 0.55
+     },
+     {
+      "section": "S3",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "General risk management process.",
+      "confidence": 0.85
+     },
+     {
+      "section": "S4",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Hazard identification involving clinicians, not consideration of deployer knowledge in risk reduction.",
+      "confidence": 0.7
+     },
+     {
+      "section": "S5",
+      "verdict": "partial",
+      "quote": "Intended users are licensed physicians and registered nursing staff working in German hospitals, trained on the software in a one-hour onboarding session",
+      "rationale": "Defines the expected education, training and use context of users; it does not state how this was considered in eliminating or reducing risks.",
+      "confidence": 0.6
+     },
+     {
+      "section": "S6",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Warning to users about residual risks, not consideration of deployer knowledge and context.",
+      "confidence": 0.75
+     },
+     {
+      "section": "S7",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Automation bias training and approval design, not consideration of expected deployer knowledge and context.",
+      "confidence": 0.55
+     },
+     {
+      "section": "S8",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Intended purpose statement, not consideration of user knowledge or use context in risk reduction.",
+      "confidence": 0.7
+     }
+    ]
+   },
+   "attempts": 1,
+   "cached": false,
+   "first_attempt_valid": true,
+   "error": null
+  },
+  {
+   "key": "req_1fa9370503f47b11b9a6",
+   "value": {
+    "judgements": [
+     {
+      "section": "S1",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Risk management process, not performance.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S2",
+      "verdict": "partial",
+      "quote": "the speech recognition reaches a word error rate of about 9 % and the structured notes contain 94 % of the clinically relevant statements of the conversation",
+      "rationale": "Reports achieved performance figures, but only on a synthetic test set and without stating the intended performance they are compared against.",
+      "confidence": 0.55
+     },
+     {
+      "section": "S3",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "States the data are not sufficient to estimate clinical performance; a performance study is only planned.",
+      "confidence": 0.65
+     },
+     {
+      "section": "S4",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Structure of the technical documentation only.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S5",
+      "verdict": "full",
+      "quote": "Accuracy is measured per release on the synthetic test set (word error rate, note completeness, ICD-10-GM code accuracy) and must not fall below the release thresholds in the verification plan",
+      "rationale": "States defined performance metrics, measured per release against release thresholds, which an auditor can check.",
+      "confidence": 0.7
+     },
+     {
+      "section": "S6",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Design and data choices, not performance achievement.",
+      "confidence": 0.8
+     },
+     {
+      "section": "S7",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Intended purpose statement, no performance evidence.",
+      "confidence": 0.85
+     },
+     {
+      "section": "S8",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Intended users and environment, no performance evidence.",
+      "confidence": 0.85
+     }
+    ]
+   },
+   "attempts": 1,
+   "cached": false,
+   "first_attempt_valid": true,
+   "error": null
+  },
+  {
+   "key": "req_9662db731eeb5d4c85a6",
+   "value": {
+    "judgements": [
+     {
+      "section": "S1",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Risk management process, not suitability for intended purpose.",
+      "confidence": 0.85
+     },
+     {
+      "section": "S2",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Risk estimation, not suitability for intended purpose.",
+      "confidence": 0.8
+     },
+     {
+      "section": "S3",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Risk control measures, not suitability for intended purpose.",
+      "confidence": 0.75
+     },
+     {
+      "section": "S4",
+      "verdict": "partial",
+      "quote": "The choice of a German-language speech model and of structured output formats (SOAP note, nursing entry) follows the intended purpose",
+      "rationale": "Links design choices to the intended purpose but gives no evidence that the device is suitable under normal conditions of use.",
+      "confidence": 0.6
+     },
+     {
+      "section": "S5",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes users and use environment but not how the design achieves suitability.",
+      "confidence": 0.65
+     },
+     {
+      "section": "S6",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Structure of the technical documentation only.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S7",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Defines the intended purpose but does not show the device is suitable for it.",
+      "confidence": 0.7
+     },
+     {
+      "section": "S8",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Software lifecycle process (Annex I 17.2); mentions validation but not suitability for the intended purpose under normal use.",
+      "confidence": 0.5
+     }
+    ]
+   },
+   "attempts": 1,
+   "cached": false,
+   "first_attempt_valid": true,
+   "error": null
+  },
+  {
+   "key": "req_10bc06bfe9a1ba350206",
+   "value": {
+    "judgements": [
+     {
+      "section": "S1",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Only states that a risk management process exists; no evidence of safety or effectiveness.",
+      "confidence": 0.55
+     },
+     {
+      "section": "S2",
+      "verdict": "partial",
+      "quote": "All residual risks are evaluated as acceptable in relation to the benefit of faster and more complete documentation",
+      "rationale": "Addresses safety through risk control and residual risk acceptance; effectiveness is not demonstrated.",
+      "confidence": 0.5
+     },
+     {
+      "section": "S3",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Verification of risk control effectiveness on synthetic data, not evidence that the device is safe and effective.",
+      "confidence": 0.55
+     },
+     {
+      "section": "S4",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Risk estimation, not evidence of safety and effectiveness.",
+      "confidence": 0.7
+     },
+     {
+      "section": "S5",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Regulatory qualification and classification only.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S6",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "States that clinical performance cannot yet be estimated; no evidence of effectiveness.",
+      "confidence": 0.65
+     },
+     {
+      "section": "S7",
+      "verdict": "partial",
+      "quote": "Accuracy is measured per release on the synthetic test set (word error rate, note completeness, ICD-10-GM code accuracy) and must not fall below the release thresholds in the verification plan",
+      "rationale": "Addresses effectiveness through measured accuracy thresholds; safety is not covered.",
+      "confidence": 0.5
+     },
+     {
+      "section": "S8",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Product identification only.",
+      "confidence": 0.9
+     }
+    ]
+   },
+   "attempts": 1,
+   "cached": false,
+   "first_attempt_valid": true,
+   "error": null
+  },
+  {
+   "key": "req_eebff332c81a86ce9709",
+   "value": {
+    "judgements": [
+     {
+      "section": "S1",
+      "verdict": "partial",
+      "quote": "All residual risks are evaluated as acceptable in relation to the benefit of faster and more complete documentation",
+      "rationale": "Weighs residual risks against a benefit, but the benefit to the patient, the high level of protection and the state of the art are not addressed.",
+      "confidence": 0.6
+     },
+     {
+      "section": "S2",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "General risk management process only.",
+      "confidence": 0.75
+     },
+     {
+      "section": "S3",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Hazard identification, not the benefit-risk acceptability of use.",
+      "confidence": 0.7
+     },
+     {
+      "section": "S4",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Risk estimation against a matrix, without weighing risks against patient benefit.",
+      "confidence": 0.55
+     },
+     {
+      "section": "S5",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Patient population and exclusions, not benefit-risk acceptability.",
+      "confidence": 0.7
+     },
+     {
+      "section": "S6",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Intended users and environment, not benefit-risk acceptability.",
+      "confidence": 0.85
+     },
+     {
+      "section": "S7",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Warns users about residual risks but does not show that risks are acceptable relative to benefits.",
+      "confidence": 0.7
+     },
+     {
+      "section": "S8",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Cybersecurity measures, a different requirement.",
+      "confidence": 0.8
+     }
+    ]
+   },
+   "attempts": 1,
+   "cached": false,
+   "first_attempt_valid": true,
+   "error": null
+  },
+  {
+   "key": "req_3b00443d6f388cb125d5",
+   "value": {
+    "judgements": [
+     {
+      "section": "S1",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Risk management process, not repeatability or reliability.",
+      "confidence": 0.85
+     },
+     {
+      "section": "S2",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Risk control measures, not repeatability, reliability or performance design.",
+      "confidence": 0.75
+     },
+     {
+      "section": "S3",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Risk estimation, not repeatability or reliability.",
+      "confidence": 0.85
+     },
+     {
+      "section": "S4",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Intended purpose statement only.",
+      "confidence": 0.85
+     },
+     {
+      "section": "S5",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Data and model design choices, not repeatability or reliability.",
+      "confidence": 0.75
+     },
+     {
+      "section": "S6",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Human oversight support (confidence indicator), not design for repeatability and reliability.",
+      "confidence": 0.7
+     },
+     {
+      "section": "S7",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Intended users and environment only.",
+      "confidence": 0.85
+     },
+     {
+      "section": "S8",
+      "verdict": "full",
+      "quote": "The pipeline is deterministic for a given input and model version (temperature 0), so the same recording yields the same draft.",
+      "rationale": "States concrete design measures for repeatability (deterministic pipeline) and reliability (failure handling, retry, schema validation).",
+      "confidence": 0.6
+     }
+    ]
+   },
+   "attempts": 1,
+   "cached": false,
+   "first_attempt_valid": true,
+   "error": null
+  },
+  {
+   "key": "req_68e9faa5db22f461bd0c",
+   "value": {
+    "judgements": [
+     {
+      "section": "S1",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Risk management process, not single fault handling.",
+      "confidence": 0.85
+     },
+     {
+      "section": "S2",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "General risk control measures, not handling of single fault conditions.",
+      "confidence": 0.7
+     },
+     {
+      "section": "S3",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Risk estimation, not single fault handling.",
+      "confidence": 0.85
+     },
+     {
+      "section": "S4",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "User warning about output errors, not means against single fault conditions.",
+      "confidence": 0.75
+     },
+     {
+      "section": "S5",
+      "verdict": "full",
+      "quote": "If any component fails or times out, the encounter is marked as failed, no partial draft is shown, and the clinician is asked to document manually",
+      "rationale": "States concrete behaviour on component failure that prevents faulty output and falls back to manual documentation.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S6",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Dataset size, unrelated to fault handling.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S7",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Performance and limitations, not fault handling.",
+      "confidence": 0.85
+     },
+     {
+      "section": "S8",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Cybersecurity measures, not single fault handling.",
+      "confidence": 0.75
+     }
+    ]
+   },
+   "attempts": 1,
+   "cached": false,
+   "first_attempt_valid": true,
+   "error": null
+  },
+  {
+   "key": "req_b0c5521117d98ec36112",
+   "value": {
+    "judgements": [
+     {
+      "section": "S1",
+      "verdict": "partial",
+      "quote": "The manufacturer has established a risk management process for Doku-Assistent according to ISO 14971",
+      "rationale": "Covers the risk management principle per a state-of-the-art standard; lifecycle, information security and verification and validation are not addressed.",
+      "confidence": 0.5
+     },
+     {
+      "section": "S2",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Specific risk control measures, not software development per the state of the art.",
+      "confidence": 0.7
+     },
+     {
+      "section": "S3",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Testing of risk control measures, not the software development lifecycle principles.",
+      "confidence": 0.5
+     },
+     {
+      "section": "S4",
+      "verdict": "partial",
+      "quote": "each release passes requirements review, design review, implementation, verification and validation before it is released",
+      "rationale": "Covers the development lifecycle per IEC 62304 including verification and validation; risk management and information security are not addressed here.",
+      "confidence": 0.65
+     },
+     {
+      "section": "S5",
+      "verdict": "partial",
+      "quote": "Each software requirement is traced to the hazards in the risk management file",
+      "rationale": "Covers integration of risk management into software development; lifecycle, information security and V&V are not addressed.",
+      "confidence": 0.6
+     },
+     {
+      "section": "S6",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Regulatory qualification and classification only.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S7",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Structure of the technical documentation only.",
+      "confidence": 0.85
+     },
+     {
+      "section": "S8",
+      "verdict": "partial",
+      "quote": "Dependencies are pinned and scanned for known vulnerabilities in continuous integration",
+      "rationale": "Covers information security in development; lifecycle, risk management and V&V are not addressed.",
+      "confidence": 0.6
+     }
+    ]
+   },
+   "attempts": 1,
+   "cached": false,
+   "first_attempt_valid": true,
+   "error": null
+  },
+  {
+   "key": "req_226ac22918d0c7baacdb",
+   "value": {
+    "judgements": [
+     {
+      "section": "S1",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Risk estimation for hazards and misuse; says nothing about minimum hardware, network or IT security requirements for running the software.",
+      "confidence": 0.95
+     },
+     {
+      "section": "S2",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes risk control measures, not minimum hardware, IT network or IT security requirements.",
+      "confidence": 0.95
+     },
+     {
+      "section": "S3",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes the risk management system, unrelated to minimum IT requirements.",
+      "confidence": 0.95
+     },
+     {
+      "section": "S4",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Covers security of the manufacturer's development pipeline, a different requirement; it sets no minimum requirements for the operating environment or protection against unauthorised access at the user site.",
+      "confidence": 0.8
+     },
+     {
+      "section": "S5",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "States that hardware is chosen by the hospital, i.e. no minimum hardware, network or security requirements are set out by the manufacturer.",
+      "confidence": 0.85
+     },
+     {
+      "section": "S6",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Lists the structure of the technical documentation only.",
+      "confidence": 0.95
+     },
+     {
+      "section": "S7",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Only refers users to their IT department; no minimum hardware, network or IT security requirements are specified.",
+      "confidence": 0.85
+     },
+     {
+      "section": "S8",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes intended users and workstations generally, without any minimum technical or security requirements.",
+      "confidence": 0.9
+     }
+    ]
+   },
+   "attempts": 1,
+   "cached": false,
+   "first_attempt_valid": true,
+   "error": null
+  },
+  {
+   "key": "req_4e60309bbbb0a5e9989f",
+   "value": {
+    "judgements": [
+     {
+      "section": "S1",
+      "verdict": "full",
+      "quote": "The manufacturer has established a risk management process for Doku-Assistent according to ISO 14971",
+      "rationale": "States that a risk management process per ISO 14971 is established, documented in the QMS, implemented by the product team and maintained for the whole lifecycle.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S2",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Addresses verification of risk control effectiveness, a different risk management requirement.",
+      "confidence": 0.75
+     },
+     {
+      "section": "S3",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Addresses risk control measures, a different requirement on a related topic.",
+      "confidence": 0.75
+     },
+     {
+      "section": "S4",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Addresses risk estimation and evaluation, a different requirement on a related topic.",
+      "confidence": 0.75
+     },
+     {
+      "section": "S5",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes the risk management plan, which is the separate requirement of Annex I 3(a), not the establishment and maintenance of the system as a whole.",
+      "confidence": 0.6
+     },
+     {
+      "section": "S6",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes the risk management plan, which is the separate requirement of Annex I 3(a), not the establishment and maintenance of the system as a whole.",
+      "confidence": 0.6
+     },
+     {
+      "section": "S7",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes traceability of requirements to hazards in development, not the establishment of the risk management system.",
+      "confidence": 0.7
+     },
+     {
+      "section": "S8",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Addresses evaluation of post-market information, a different requirement (Annex I 3(e)).",
+      "confidence": 0.75
+     }
+    ]
+   },
+   "attempts": 1,
+   "cached": false,
+   "first_attempt_valid": true,
+   "error": null
+  },
+  {
+   "key": "req_18594ebf6755117f450f",
+   "value": {
+    "judgements": [
+     {
+      "section": "S1",
+      "verdict": "full",
+      "quote": "maintained for the whole lifecycle of the software; this file is reviewed at every release",
+      "rationale": "States that the risk management process is maintained throughout the lifecycle and the file is systematically reviewed at every release.",
+      "confidence": 0.8
+     },
+     {
+      "section": "S2",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes risk control measures, not the continuous iterative nature of risk management.",
+      "confidence": 0.85
+     },
+     {
+      "section": "S3",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes pre-release verification of risk controls, a different requirement.",
+      "confidence": 0.75
+     },
+     {
+      "section": "S4",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes risk estimation, not lifecycle-long updating of risk management.",
+      "confidence": 0.85
+     },
+     {
+      "section": "S5",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes the software development lifecycle per IEC 62304, not risk management as a continuous process.",
+      "confidence": 0.75
+     },
+     {
+      "section": "S6",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Requires re-evaluation for changes affecting risk controls during development, which is a related development control but not lifecycle-long systematic updating of risk management.",
+      "confidence": 0.55
+     },
+     {
+      "section": "S7",
+      "verdict": "partial",
+      "quote": "is evaluated quarterly for its impact on the identified hazards",
+      "rationale": "Shows regular (quarterly) updating of the risk management file from production and post-market information, but does not state that risk management is a continuous process across the entire lifecycle.",
+      "confidence": 0.55
+     },
+     {
+      "section": "S8",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes the risk management plan, approved before development, not continuous updating.",
+      "confidence": 0.8
+     }
+    ]
+   },
+   "attempts": 1,
+   "cached": false,
+   "first_attempt_valid": true,
+   "error": null
+  },
+  {
+   "key": "req_0762852796742dbba756",
+   "value": {
+    "judgements": [
+     {
+      "section": "S1",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes the risk management process in general; no risk management plan is mentioned.",
+      "confidence": 0.8
+     },
+     {
+      "section": "S2",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes verification testing, not a risk management plan.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S3",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes risk estimation, not a risk management plan.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S4",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes risk control, not a risk management plan.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S5",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes hazard identification, not a risk management plan.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S6",
+      "verdict": "full",
+      "quote": "The risk management plan RMP-DA-01 defines scope, responsibilities",
+      "rationale": "Names a documented, approved risk management plan for the device with its scope, responsibilities, acceptability matrix and verification activities.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S7",
+      "verdict": "full",
+      "quote": "The risk management plan RMP-DA-02 defines scope, responsibilities",
+      "rationale": "Names a documented, approved risk management plan for the device with its scope, responsibilities, acceptability matrix and verification activities.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S8",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes traceability to hazards in development, not a risk management plan.",
+      "confidence": 0.85
+     }
+    ]
+   },
+   "attempts": 1,
+   "cached": false,
+   "first_attempt_valid": true,
+   "error": null
+  },
+  {
+   "key": "req_f92dbb913c43f1d606a3",
+   "value": {
+    "judgements": [
+     {
+      "section": "S1",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes the risk management process generally, without hazard identification.",
+      "confidence": 0.85
+     },
+     {
+      "section": "S2",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Addresses risk estimation and evaluation for hazards, a different requirement (Annex I 3(c)).",
+      "confidence": 0.75
+     },
+     {
+      "section": "S3",
+      "verdict": "full",
+      "quote": "Known and foreseeable hazards were identified in workshops with physicians and nurses and from the literature on speech recognition errors.",
+      "rationale": "States how known and foreseeable hazards were identified and lists the main hazards with their effects.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S4",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes verification of risk controls, not hazard identification.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S5",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes risk control measures, not hazard identification.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S6",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Traces requirements to already identified hazards; does not describe identifying or analysing hazards.",
+      "confidence": 0.8
+     },
+     {
+      "section": "S7",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes the risk management plan, not hazard identification.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S8",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes the risk management plan, not hazard identification.",
+      "confidence": 0.9
+     }
+    ]
+   },
+   "attempts": 1,
+   "cached": false,
+   "first_attempt_valid": true,
+   "error": null
+  },
+  {
+   "key": "req_187b41dfff2038354e8d",
+   "value": {
+    "judgements": [
+     {
+      "section": "S1",
+      "verdict": "full",
+      "quote": "the probability of harm and its severity are estimated for intended use and for reasonably foreseeable misuse",
+      "rationale": "States that probability and severity are estimated for intended use and named foreseeable misuse and evaluated against the acceptability matrix.",
+      "confidence": 0.92
+     },
+     {
+      "section": "S2",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes the overall risk management process, not risk estimation for use and misuse.",
+      "confidence": 0.85
+     },
+     {
+      "section": "S3",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes risk control and residual risk acceptance, a different requirement.",
+      "confidence": 0.8
+     },
+     {
+      "section": "S4",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes verification of risk controls, not risk estimation.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S5",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes hazard identification, a different requirement (Annex I 3(b)).",
+      "confidence": 0.8
+     },
+     {
+      "section": "S6",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Defines the acceptability matrix in the plan but does not describe estimating risks for intended use and misuse.",
+      "confidence": 0.75
+     },
+     {
+      "section": "S7",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes traceability and change re-evaluation in development, not estimation of risks for use and misuse.",
+      "confidence": 0.8
+     },
+     {
+      "section": "S8",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Addresses re-evaluation from post-market information, a different requirement (Annex I 3(e)).",
+      "confidence": 0.75
+     }
+    ]
+   },
+   "attempts": 1,
+   "cached": false,
+   "first_attempt_valid": true,
+   "error": null
+  },
+  {
+   "key": "req_239e258345cdafaf26a0",
+   "value": {
+    "judgements": [
+     {
+      "section": "S1",
+      "verdict": "full",
+      "quote": "Risks are first eliminated or reduced through design",
+      "rationale": "Describes how risks are eliminated or controlled in the Section 4 priority order (design, protective measures, information for safety) with concrete measures.",
+      "confidence": 0.88
+     },
+     {
+      "section": "S2",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes the risk management process in general, not risk control.",
+      "confidence": 0.85
+     },
+     {
+      "section": "S3",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes verification of risk control effectiveness, a related but different requirement.",
+      "confidence": 0.7
+     },
+     {
+      "section": "S4",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes risk estimation, not elimination or control of risks.",
+      "confidence": 0.85
+     },
+     {
+      "section": "S5",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes hazard identification, not risk control.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S6",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes traceability and change control in development, not the risk control measures themselves.",
+      "confidence": 0.75
+     },
+     {
+      "section": "S7",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes the risk management plan, not risk control.",
+      "confidence": 0.85
+     },
+     {
+      "section": "S8",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes the risk management plan, not risk control.",
+      "confidence": 0.85
+     }
+    ]
+   },
+   "attempts": 1,
+   "cached": false,
+   "first_attempt_valid": true,
+   "error": null
+  },
+  {
+   "key": "req_aae443ad8902b472a52e",
+   "value": {
+    "judgements": [
+     {
+      "section": "S1",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes the risk management process; no evaluation of production or post-market information.",
+      "confidence": 0.85
+     },
+     {
+      "section": "S2",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes pre-release verification testing, not evaluation of production or post-market information.",
+      "confidence": 0.85
+     },
+     {
+      "section": "S3",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes risk control, not post-market information evaluation.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S4",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes initial risk estimation, not evaluation of post-market information.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S5",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes hazard identification from workshops and literature, not post-market information.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S6",
+      "verdict": "full",
+      "quote": "is evaluated quarterly for its impact on the identified hazards, their frequency, the risk estimates and the overall benefit-risk ratio",
+      "rationale": "States that production and post-market information is evaluated quarterly for impact on hazards, frequency, risk estimates, benefit-risk ratio and acceptability.",
+      "confidence": 0.92
+     },
+     {
+      "section": "S7",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes change control in development, not evaluation of post-market information.",
+      "confidence": 0.85
+     },
+     {
+      "section": "S8",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes the risk management plan, not post-market information evaluation.",
+      "confidence": 0.9
+     }
+    ]
+   },
+   "attempts": 1,
+   "cached": false,
+   "first_attempt_valid": true,
+   "error": null
+  },
+  {
+   "key": "req_f330a07a679880ccd959",
+   "value": {
+    "judgements": [
+     {
+      "section": "S1",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes verification of risk controls before release, not amendment of controls based on post-market information.",
+      "confidence": 0.85
+     },
+     {
+      "section": "S2",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes the risk control measures, not their amendment based on post-market evaluation.",
+      "confidence": 0.8
+     },
+     {
+      "section": "S3",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes risk estimation, not amendment of controls.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S4",
+      "verdict": "full",
+      "quote": "Where this evaluation shows that a risk is no longer acceptable or a new risk has emerged, the risk control measures are amended",
+      "rationale": "States that risk control measures are amended when the evaluation of production and post-market information shows a need.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S5",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Requires re-evaluation when development changes affect risk controls; not amendment based on post-market information.",
+      "confidence": 0.75
+     },
+     {
+      "section": "S6",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes output interpretability, unrelated.",
+      "confidence": 0.95
+     },
+     {
+      "section": "S7",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes the risk management process generally.",
+      "confidence": 0.85
+     },
+     {
+      "section": "S8",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes development security measures, unrelated to amending controls from post-market information.",
+      "confidence": 0.9
+     }
+    ]
+   },
+   "attempts": 1,
+   "cached": false,
+   "first_attempt_valid": true,
+   "error": null
+  },
+  {
+   "key": "req_4e26e648fcef11c83744",
+   "value": {
+    "judgements": [
+     {
+      "section": "S1",
+      "verdict": "partial",
+      "quote": "Risks are first eliminated or reduced through design",
+      "rationale": "Shows risk controls follow safety principles (design first, then protective measures, then information), but says nothing about taking account of the generally acknowledged state of the art.",
+      "confidence": 0.55
+     },
+     {
+      "section": "S2",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "References ISO 14971 for the process, but does not address whether risk control measures conform to safety principles or the state of the art.",
+      "confidence": 0.7
+     },
+     {
+      "section": "S3",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes verification of risk control effectiveness, a different requirement.",
+      "confidence": 0.8
+     },
+     {
+      "section": "S4",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes risk estimation, not risk control principles.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S5",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes post-market evaluation, not conformity of controls to safety principles.",
+      "confidence": 0.85
+     },
+     {
+      "section": "S6",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes a general conformity checklist naming applied standards, not how risk control measures follow safety principles and state of the art.",
+      "confidence": 0.65
+     },
+     {
+      "section": "S7",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes the risk management plan, not the risk control principles.",
+      "confidence": 0.85
+     },
+     {
+      "section": "S8",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes the risk management plan, not the risk control principles.",
+      "confidence": 0.85
+     }
+    ]
+   },
+   "attempts": 1,
+   "cached": false,
+   "first_attempt_valid": true,
+   "error": null
+  },
+  {
+   "key": "req_2dcbe5c5f04b8935445d",
+   "value": {
+    "judgements": [
+     {
+      "section": "S1",
+      "verdict": "partial",
+      "quote": "All residual risks are evaluated as acceptable in relation to the benefit of faster and more complete documentation.",
+      "rationale": "States that individual residual risks are judged acceptable, but does not address evaluation of the overall residual risk or the criteria applied.",
+      "confidence": 0.55
+     },
+     {
+      "section": "S2",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes initial risk estimation against the matrix, not acceptability of residual risk after control.",
+      "confidence": 0.75
+     },
+     {
+      "section": "S3",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes the risk management process generally.",
+      "confidence": 0.85
+     },
+     {
+      "section": "S4",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes hazard identification, not residual risk acceptability.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S5",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes verification of risk control effectiveness, not residual risk acceptability.",
+      "confidence": 0.8
+     },
+     {
+      "section": "S6",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Addresses evaluation of post-market information, a different requirement (Annex I 3(e)).",
+      "confidence": 0.7
+     },
+     {
+      "section": "S7",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Defines the acceptability matrix in the plan but does not state that residual risks are judged acceptable.",
+      "confidence": 0.75
+     },
+     {
+      "section": "S8",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes development traceability and change control, not residual risk acceptability.",
+      "confidence": 0.85
+     }
+    ]
+   },
+   "attempts": 1,
+   "cached": false,
+   "first_attempt_valid": true,
+   "error": null
+  },
+  {
+   "key": "req_6128b0e93b6b01e7a383",
+   "value": {
+    "judgements": [
+     {
+      "section": "S1",
+      "verdict": "full",
+      "quote": "Risks are first eliminated or reduced through design (grounding check that links every statement to the transcript, mandatory clinician approval)",
+      "rationale": "States that risks are first eliminated or reduced through named design measures.",
+      "confidence": 0.88
+     },
+     {
+      "section": "S2",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes hazard identification, not risk reduction by design.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S3",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes the risk management process generally.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S4",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes model and data design choices tied to the intended purpose, not risk reduction through safe design.",
+      "confidence": 0.75
+     },
+     {
+      "section": "S5",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes verification of risk control effectiveness, a different requirement.",
+      "confidence": 0.85
+     },
+     {
+      "section": "S6",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Is user safety information about residual risks, the third priority rather than safe design.",
+      "confidence": 0.85
+     },
+     {
+      "section": "S7",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes cybersecurity measures, which address a different (IT security) requirement.",
+      "confidence": 0.7
+     },
+     {
+      "section": "S8",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes risk estimation, not risk reduction through design.",
+      "confidence": 0.9
+     }
+    ]
+   },
+   "attempts": 1,
+   "cached": false,
+   "first_attempt_valid": true,
+   "error": null
+  },
+  {
+   "key": "req_6c6a106e94b3a5395099",
+   "value": {
+    "judgements": [
+     {
+      "section": "S1",
+      "verdict": "full",
+      "quote": "then through protective measures (orange warnings for unconfirmed statements, blocking of storage before approval)",
+      "rationale": "Names concrete protective measures, including warnings, applied as the second priority for risks not eliminated by design.",
+      "confidence": 0.88
+     },
+     {
+      "section": "S2",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes verification of risk controls, not protective measures.",
+      "confidence": 0.85
+     },
+     {
+      "section": "S3",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes hazard identification, not protective measures.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S4",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes the risk management process generally.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S5",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Is information for safety to users about residual risk, the third priority rather than protective measures.",
+      "confidence": 0.7
+     },
+     {
+      "section": "S6",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes human oversight support (user understanding and monitoring of the output), a different requirement on a related topic.",
+      "confidence": 0.55
+     },
+     {
+      "section": "S7",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes post-market evaluation, not protective measures.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S8",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes the risk management plan, not protective measures.",
+      "confidence": 0.9
+     }
+    ]
+   },
+   "attempts": 1,
+   "cached": false,
+   "first_attempt_valid": true,
+   "error": null
+  },
+  {
+   "key": "req_128fa0cdd5ec71a1896a",
+   "value": {
+    "judgements": [
+     {
+      "section": "S1",
+      "verdict": "partial",
+      "quote": "finally through information for safety in the instructions for use and onboarding training",
+      "rationale": "States that information for safety and training are used as the last risk control step, but does not specify the warnings or training content.",
+      "confidence": 0.6
+     },
+     {
+      "section": "S2",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes post-market evaluation, unrelated to user safety information.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S3",
+      "verdict": "partial",
+      "quote": "During onboarding, users learn what the software can and cannot do, including the error types listed in the instructions for use.",
+      "rationale": "Describes user training on limitations and error types, but does not itself state the warnings or precautions provided.",
+      "confidence": 0.5
+     },
+     {
+      "section": "S4",
+      "verdict": "full",
+      "quote": "Do not rely on the draft without reading it: the software can omit statements, attribute them to the wrong speaker or misrecognise numbers.",
+      "rationale": "Provides a concrete warning and precaution to users in the instructions for use.",
+      "confidence": 0.55
+     },
+     {
+      "section": "S5",
+      "verdict": "partial",
+      "quote": "trained on the software in a one-hour onboarding session",
+      "rationale": "States that users receive training, but no information for safety (warnings, precautions, contra-indications).",
+      "confidence": 0.45
+     },
+     {
+      "section": "S6",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes the risk management process generally.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S7",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes the conformity checklist, unrelated to user safety information.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S8",
+      "verdict": "partial",
+      "quote": "The onboarding training and a reminder on the approval screen explain the risk of approving drafts without reading them.",
+      "rationale": "Provides training and an on-screen warning for one specific risk (automation bias), but does not cover safety information more broadly.",
+      "confidence": 0.5
+     }
+    ]
+   },
+   "attempts": 1,
+   "cached": false,
+   "first_attempt_valid": true,
+   "error": null
+  },
+  {
+   "key": "req_6948f78544cde5c9b1ac",
+   "value": {
+    "judgements": [
+     {
+      "section": "S1",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "States residual risks are acceptable and that information for safety exists, but does not show users are informed of the residual risks.",
+      "confidence": 0.6
+     },
+     {
+      "section": "S2",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Lists hazards internally; does not describe informing users.",
+      "confidence": 0.8
+     },
+     {
+      "section": "S3",
+      "verdict": "full",
+      "quote": "the software can omit statements, attribute them to the wrong speaker or misrecognise numbers. The highlighted grounding warnings reduce but do not remove this risk.",
+      "rationale": "The instructions for use tell users which residual risks remain and that the warnings do not remove them.",
+      "confidence": 0.85
+     },
+     {
+      "section": "S4",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes the risk management process generally.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S5",
+      "verdict": "partial",
+      "quote": "users learn what the software can and cannot do, including the error types listed in the instructions for use",
+      "rationale": "Users are informed of error types during onboarding, but the section does not state these as residual risks or name them.",
+      "confidence": 0.5
+     },
+     {
+      "section": "S6",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes risk estimation, not informing users.",
+      "confidence": 0.9
+     },
+     {
+      "section": "S7",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes intended users and training generally, not residual risk information.",
+      "confidence": 0.8
+     },
+     {
+      "section": "S8",
+      "verdict": "none",
+      "quote": null,
+      "rationale": "Describes verification testing, not informing users.",
+      "confidence": 0.9
+     }
+    ]
+   },
+   "attempts": 1,
+   "cached": false,
+   "first_attempt_valid": true,
+   "error": null
+  }
+ ]
+}

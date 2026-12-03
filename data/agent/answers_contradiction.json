@@ -1,0 +1,646 @@
+{
+ "DA-ARC-001@1.0#1|DA-IFU-001@1.0#3": {
+  "contradicts": false,
+  "quote_a": null,
+  "quote_b": null,
+  "rationale": "Section A describes the pipeline components and deployment; section B reports performance figures and limitations. Different topics, no conflicting statement.",
+  "confidence": 0.95
+ },
+ "DA-ARC-001@1.0#1|DA-SDP-001@1.0#3": {
+  "contradicts": false,
+  "quote_a": null,
+  "quote_b": null,
+  "rationale": "Architecture overview versus development security practices; the sections cover different topics and do not conflict.",
+  "confidence": 0.96
+ },
+ "DA-ARC-001@1.0#1|DA-SDP-001@1.0#4": {
+  "contradicts": false,
+  "quote_a": null,
+  "quote_b": null,
+  "rationale": "Section A lists pipeline components; section B describes testing and validation of that pipeline. No conflicting claims.",
+  "confidence": 0.96
+ },
+ "DA-ARC-001@1.0#1|DA-SDP-001@1.0#5": {
+  "contradicts": false,
+  "quote_a": null,
+  "quote_b": null,
+  "rationale": "The SOUP list (speech model, language model, FHIR library) is consistent with the components named in the architecture overview.",
+  "confidence": 0.95
+ },
+ "DA-ARC-001@1.0#2|DA-DG-001@1.0#5": {
+  "contradicts": false,
+  "quote_a": null,
+  "quote_b": null,
+  "rationale": "Fault handling and determinism versus size and suitability of the test data set; unrelated topics without conflict.",
+  "confidence": 0.96
+ },
+ "DA-ARC-001@1.0#2|DA-HO-001@1.0#3": {
+  "contradicts": false,
+  "quote_a": null,
+  "quote_b": null,
+  "rationale": "Section A covers component failures; section B covers automation-bias measures on the approval screen. No conflicting statement.",
+  "confidence": 0.95
+ },
+ "DA-ARC-001@1.0#2|DA-HO-001@1.0#5": {
+  "contradicts": false,
+  "quote_a": null,
+  "quote_b": null,
+  "rationale": "Failed encounters showing no partial draft and clinicians being able to discard drafts that are then not stored are compatible.",
+  "confidence": 0.93
+ },
+ "DA-ARC-001@1.0#2|DA-SDP-001@1.0#3": {
+  "contradicts": false,
+  "quote_a": null,
+  "quote_b": null,
+  "rationale": "Runtime fault handling versus development security practices; different topics, no conflict.",
+  "confidence": 0.96
+ },
+ "DA-ARC-001@1.0#2|DA-SDP-001@1.0#4": {
+  "contradicts": false,
+  "quote_a": null,
+  "quote_b": null,
+  "rationale": "Deterministic fault handling and release testing on the synthetic test set are compatible; nothing conflicts.",
+  "confidence": 0.95
+ },
+ "DA-ARC-001@1.0#2|DA-SDP-001@1.0#5": {
+  "contradicts": false,
+  "quote_a": null,
+  "quote_b": null,
+  "rationale": "Determinism per model version fits with versioning of models and prompts; no conflict.",
+  "confidence": 0.96
+ },
+ "DA-ARC-001@1.0#3|DA-DG-001@1.0#2": {
+  "contradicts": false,
+  "quote_a": null,
+  "quote_b": null,
+  "rationale": "Both describe a synthetic test set; section B adds how it was created. No conflicting statement.",
+  "confidence": 0.9
+ },
+ "DA-ARC-001@1.0#3|DA-DG-001@1.0#5": {
+  "contradicts": false,
+  "quote_a": null,
+  "quote_b": null,
+  "rationale": "Per-release accuracy measurement on the synthetic test set is consistent with the data being sufficient to detect regressions between releases.",
+  "confidence": 0.88
+ },
+ "DA-ARC-001@1.0#3|DA-IFU-001@1.0#3": {
+  "contradicts": false,
+  "quote_a": null,
+  "quote_b": null,
+  "rationale": "Both name the same metrics and the same robustness factors (noise, dialects, overlapping speech); section B adds measured values.",
+  "confidence": 0.9
+ },
+ "DA-ARC-001@1.0#3|DA-RMF-001@1.1#2": {
+  "contradicts": false,
+  "quote_a": null,
+  "quote_b": null,
+  "rationale": "Accuracy testing versus the risk management plan structure; different topics without conflict.",
+  "confidence": 0.95
+ },
+ "DA-ARC-001@1.0#3|DA-RMF-001@1.1#3": {
+  "contradicts": false,
+  "quote_a": null,
+  "quote_b": null,
+  "rationale": "Accuracy and robustness testing versus hazard identification; the sections complement each other.",
+  "confidence": 0.95
+ },
+ "DA-ARC-001@1.0#3|DA-RMF-001@1.1#6": {
+  "contradicts": false,
+  "quote_a": null,
+  "quote_b": null,
+  "rationale": "Both describe testing on the synthetic set before each release; consistent.",
+  "confidence": 0.95
+ },
+ "DA-ARC-001@1.0#3|DA-SDP-001@1.0#4": {
+  "contradicts": false,
+  "quote_a": null,
+  "quote_b": null,
+  "rationale": "Both describe per-release evaluation on the synthetic test set with the same three metrics; consistent.",
+  "confidence": 0.96
+ },
+ "DA-ARC-001@1.0#4|DA-DG-001@1.0#6": {
+  "contradicts": false,
+  "quote_a": null,
+  "quote_b": null,
+  "rationale": "Cybersecurity measures versus data gaps in the test set; unrelated topics.",
+  "confidence": 0.96
+ },
+ "DA-ARC-001@1.0#4|DA-IP-001@1.0#4": {
+  "contradicts": false,
+  "quote_a": null,
+  "quote_b": null,
+  "rationale": "Cybersecurity measures versus patient population and exclusions; unrelated topics.",
+  "confidence": 0.97
+ },
+ "DA-ARC-001@1.0#4|DA-RMF-001@1.1#5": {
+  "contradicts": false,
+  "quote_a": null,
+  "quote_b": null,
+  "rationale": "Security measures and clinical risk controls are different topics and do not conflict.",
+  "confidence": 0.95
+ },
+ "DA-ARC-001@1.0#4|DA-SDP-001@1.0#3": {
+  "contradicts": false,
+  "quote_a": null,
+  "quote_b": null,
+  "rationale": "Runtime input validation against manipulated input fits with a threat model covering prompt injection and manipulated audio; consistent.",
+  "confidence": 0.95
+ },
+ "DA-ARC-001@1.0#4|DA-SDP-001@1.0#4": {
+  "contradicts": false,
+  "quote_a": null,
+  "quote_b": null,
+  "rationale": "Cybersecurity at runtime versus verification and validation activities; no conflicting statement.",
+  "confidence": 0.96
+ },
+ "DA-ARC-001@1.0#5|DA-HO-001@1.0#1": {
+  "contradicts": false,
+  "quote_a": null,
+  "quote_b": null,
+  "rationale": "Both state that only the approved note is stored in the patient record; section A adds deletion of intermediate data.",
+  "confidence": 0.9
+ },
+ "DA-ARC-001@1.0#5|DA-HO-001@1.0#5": {
+  "contradicts": false,
+  "quote_a": null,
+  "quote_b": null,
+  "rationale": "Deleting intermediate results after discarding and discarded drafts not being stored are consistent.",
+  "confidence": 0.94
+ },
+ "DA-ARC-001@1.0#5|DA-IFU-001@1.0#2": {
+  "contradicts": false,
+  "quote_a": null,
+  "quote_b": null,
+  "rationale": "Data handling and record keeping versus a description of what the software does; neither section makes a claim the other denies.",
+  "confidence": 0.88
+ },
+ "DA-ARC-001@1.0#5|DA-IP-001@1.0#2": {
+  "contradicts": false,
+  "quote_a": null,
+  "quote_b": null,
+  "rationale": "Both say only the clinician-approved note is stored in the patient record; consistent.",
+  "confidence": 0.93
+ },
+ "DA-ARC-001@1.0#5|DA-IP-001@1.0#4": {
+  "contradicts": false,
+  "quote_a": null,
+  "quote_b": null,
+  "rationale": "Data handling versus patient population and exclusions; unrelated topics.",
+  "confidence": 0.97
+ },
+ "DA-ARC-001@1.0#6|DA-IFU-001@1.0#6": {
+  "contradicts": false,
+  "quote_a": null,
+  "quote_b": null,
+  "rationale": "Both say the software runs in the hospital's environment and is installed by the hospital IT department; consistent.",
+  "confidence": 0.93
+ },
+ "DA-ARC-001@1.0#6|DA-IP-001@1.0#3": {
+  "contradicts": false,
+  "quote_a": null,
+  "quote_b": null,
+  "rationale": "Hosting on hospital hardware is compatible with use on ward and outpatient workstations by hospital clinicians.",
+  "confidence": 0.93
+ },
+ "DA-ARC-001@1.0#6|DA-IP-001@1.0#4": {
+  "contradicts": false,
+  "quote_a": null,
+  "quote_b": null,
+  "rationale": "Hosting versus patient population; unrelated topics without conflict.",
+  "confidence": 0.97
+ },
+ "DA-DG-001@1.0#1|DA-IFU-001@1.0#3": {
+  "contradicts": false,
+  "quote_a": null,
+  "quote_b": null,
+  "rationale": "Using pre-trained models with data sets for testing only is consistent with reporting performance on the synthetic test set.",
+  "confidence": 0.93
+ },
+ "DA-DG-001@1.0#1|DA-IP-001@1.0#2": {
+  "contradicts": false,
+  "quote_a": null,
+  "quote_b": null,
+  "rationale": "German speech model and SOAP/nursing-entry outputs match the intended purpose described in section B.",
+  "confidence": 0.94
+ },
+ "DA-DG-001@1.0#1|DA-IP-001@1.0#3": {
+  "contradicts": false,
+  "quote_a": null,
+  "quote_b": null,
+  "rationale": "Design choices about models versus intended users and environment; no conflicting statement.",
+  "confidence": 0.95
+ },
+ "DA-DG-001@1.0#1|DA-SDP-001@1.0#5": {
+  "contradicts": false,
+  "quote_a": null,
+  "quote_b": null,
+  "rationale": "Pre-trained speech and language models listed as SOUP items is consistent with no in-house training.",
+  "confidence": 0.95
+ },
+ "DA-DG-001@1.0#2|DA-IFU-001@1.0#3": {
+  "contradicts": false,
+  "quote_a": null,
+  "quote_b": null,
+  "rationale": "Both refer to a synthetic test set; section B adds performance figures. No conflict.",
+  "confidence": 0.93
+ },
+ "DA-DG-001@1.0#2|DA-SDP-001@1.0#4": {
+  "contradicts": false,
+  "quote_a": null,
+  "quote_b": null,
+  "rationale": "Synthetic test data origin is consistent with release evaluation on the synthetic test set.",
+  "confidence": 0.94
+ },
+ "DA-DG-001@1.0#3|DA-HO-001@1.0#4": {
+  "contradicts": false,
+  "quote_a": null,
+  "quote_b": null,
+  "rationale": "Gold label annotation versus how users interpret the output; different topics.",
+  "confidence": 0.97
+ },
+ "DA-DG-001@1.0#3|DA-IFU-001@1.0#4": {
+  "contradicts": false,
+  "quote_a": null,
+  "quote_b": null,
+  "rationale": "Data preparation versus review instructions for a draft; different topics without conflict.",
+  "confidence": 0.97
+ },
+ "DA-DG-001@1.0#3|DA-RMF-001@1.1#3": {
+  "contradicts": false,
+  "quote_a": null,
+  "quote_b": null,
+  "rationale": "Data annotation process versus hazard identification; unrelated topics.",
+  "confidence": 0.97
+ },
+ "DA-DG-001@1.0#4|DA-HO-001@1.0#4": {
+  "contradicts": false,
+  "quote_a": null,
+  "quote_b": null,
+  "rationale": "Assumptions about test encounters versus output interpretation features; unrelated topics.",
+  "confidence": 0.97
+ },
+ "DA-DG-001@1.0#4|DA-IP-001@1.0#4": {
+  "contradicts": false,
+  "quote_a": null,
+  "quote_b": null,
+  "rationale": "Test encounters on general medical and surgical wards match the intended patient population on those wards.",
+  "confidence": 0.93
+ },
+ "DA-DG-001@1.0#4|DA-SDP-001@1.0#4": {
+  "contradicts": false,
+  "quote_a": null,
+  "quote_b": null,
+  "rationale": "Assumptions about representativeness of test encounters versus testing procedures; no conflict.",
+  "confidence": 0.95
+ },
+ "DA-DG-001@1.0#5|DA-IFU-001@1.0#3": {
+  "contradicts": false,
+  "quote_a": null,
+  "quote_b": null,
+  "rationale": "Section B explicitly reports figures on the synthetic test set, not clinical performance, so it does not contradict the statement that the set cannot estimate clinical performance.",
+  "confidence": 0.78
+ },
+ "DA-DG-001@1.0#6|DA-IP-001@1.0#4": {
+  "contradicts": false,
+  "quote_a": null,
+  "quote_b": null,
+  "rationale": "Data gaps (ward acoustics, dialects, interpreters) do not conflict with the patient population and exclusions.",
+  "confidence": 0.9
+ },
+ "DA-DG-001@1.0#6|DA-RMF-001@1.1#3": {
+  "contradicts": false,
+  "quote_a": null,
+  "quote_b": null,
+  "rationale": "Data gaps versus hazard identification; the sections cover different aspects and do not conflict.",
+  "confidence": 0.94
+ },
+ "DA-HO-001@1.0#1|DA-IFU-001@1.0#2": {
+  "contradicts": false,
+  "quote_a": null,
+  "quote_b": null,
+  "rationale": "Section A says the software produces drafts stored only after approval; section B describes the drafts and code suggestions. The treatment-decision wording conflicts with the intended purpose elsewhere, but not with anything section A states.",
+  "confidence": 0.68
+ },
+ "DA-HO-001@1.0#1|DA-IFU-001@1.0#6": {
+  "contradicts": false,
+  "quote_a": null,
+  "quote_b": null,
+  "rationale": "Section A describes the draft-and-approval workflow; section B only states the software runs in the hospital's IT environment. Different topics, no conflict.",
+  "confidence": 0.97
+ },
+ "DA-HO-001@1.0#1|DA-IP-001@1.0#2": {
+  "contradicts": false,
+  "quote_a": null,
+  "quote_b": null,
+  "rationale": "Both sections state that drafts are only stored in the patient record after review and approval by the responsible clinician. They are consistent.",
+  "confidence": 0.96
+ },
+ "DA-HO-001@1.0#1|DA-TD-001@1.0#1": {
+  "contradicts": false,
+  "quote_a": null,
+  "quote_b": null,
+  "rationale": "Section A covers human oversight in the user interface; section B describes the purpose of the documentation index. Different topics.",
+  "confidence": 0.98
+ },
+ "DA-HO-001@1.0#2|DA-IFU-001@1.0#5": {
+  "contradicts": false,
+  "quote_a": null,
+  "quote_b": null,
+  "rationale": "Both describe that users must be aware of error types and that grounding warnings help them notice problems; B adds that warnings do not remove the risk. Consistent.",
+  "confidence": 0.95
+ },
+ "DA-HO-001@1.0#2|DA-RMF-001@1.1#5": {
+  "contradicts": false,
+  "quote_a": null,
+  "quote_b": null,
+  "rationale": "Both mention grounding markings for unconfirmed statements and onboarding training as measures. No conflicting claim.",
+  "confidence": 0.95
+ },
+ "DA-HO-001@1.0#2|DA-SDP-001@1.0#4": {
+  "contradicts": false,
+  "quote_a": null,
+  "quote_b": null,
+  "rationale": "Section A covers user understanding of limitations; section B covers verification and validation activities. Different topics.",
+  "confidence": 0.97
+ },
+ "DA-HO-001@1.0#3|DA-IFU-001@1.0#4": {
+  "contradicts": false,
+  "quote_a": null,
+  "quote_b": null,
+  "rationale": "Both require careful review before approval; A adds a scroll-through requirement and reminder, B describes the review steps. Consistent.",
+  "confidence": 0.95
+ },
+ "DA-HO-001@1.0#3|DA-IFU-001@1.0#5": {
+  "contradicts": false,
+  "quote_a": null,
+  "quote_b": null,
+  "rationale": "Both warn against approving or relying on drafts without reading them. Consistent.",
+  "confidence": 0.96
+ },
+ "DA-HO-001@1.0#3|DA-RMF-001@1.1#4": {
+  "contradicts": false,
+  "quote_a": null,
+  "quote_b": null,
+  "rationale": "Section B treats approving drafts without reading them as foreseeable misuse, which A addresses with training and a reminder. Consistent.",
+  "confidence": 0.95
+ },
+ "DA-HO-001@1.0#3|DA-RMF-001@1.1#5": {
+  "contradicts": false,
+  "quote_a": null,
+  "quote_b": null,
+  "rationale": "Both list onboarding training and approval-related measures as risk controls. No conflict.",
+  "confidence": 0.95
+ },
+ "DA-HO-001@1.0#4|DA-IFU-001@1.0#4": {
+  "contradicts": false,
+  "quote_a": null,
+  "quote_b": null,
+  "rationale": "Both state that each statement is linked to the transcript passage it is based on. Consistent.",
+  "confidence": 0.96
+ },
+ "DA-HO-001@1.0#4|DA-SDP-001@1.0#4": {
+  "contradicts": false,
+  "quote_a": null,
+  "quote_b": null,
+  "rationale": "Section A covers output interpretability; section B covers testing and validation. Different topics.",
+  "confidence": 0.97
+ },
+ "DA-HO-001@1.0#5|DA-IFU-001@1.0#4": {
+  "contradicts": false,
+  "quote_a": null,
+  "quote_b": null,
+  "rationale": "Both allow the clinician to edit or delete statements and require approval before storage. Consistent.",
+  "confidence": 0.95
+ },
+ "DA-HO-001@1.0#5|DA-IFU-001@1.0#5": {
+  "contradicts": false,
+  "quote_a": null,
+  "quote_b": null,
+  "rationale": "Section A describes the clinician's ability to discard or edit output; section B lists known risks. No conflicting claim.",
+  "confidence": 0.96
+ },
+ "DA-IFU-001@1.0#1|DA-IP-001@1.0#1": {
+  "contradicts": false,
+  "quote_a": null,
+  "quote_b": null,
+  "rationale": "Both give the same manufacturer name and address. Consistent.",
+  "confidence": 0.97
+ },
+ "DA-IFU-001@1.0#1|DA-IP-001@1.0#2": {
+  "contradicts": false,
+  "quote_a": null,
+  "quote_b": null,
+  "rationale": "Section A gives manufacturer contact details; section B states the intended purpose. Different topics.",
+  "confidence": 0.98
+ },
+ "DA-IFU-001@1.0#1|DA-RMF-001@1.1#1": {
+  "contradicts": false,
+  "quote_a": null,
+  "quote_b": null,
+  "rationale": "Section A gives manufacturer contact details; section B describes the risk management system. Different topics.",
+  "confidence": 0.98
+ },
+ "DA-IFU-001@1.0#2|DA-IP-001@1.0#2": {
+  "contradicts": true,
+  "quote_a": "so that the treating physician can use these suggestions when deciding on the further treatment of the patient",
+  "quote_b": "is not intended to be used as a basis for diagnostic or therapeutic decisions",
+  "rationale": "The instructions for use present diagnosis suggestions as input for treatment decisions, while the intended purpose states the software provides no diagnoses and is not a basis for diagnostic or therapeutic decisions.",
+  "confidence": 0.93
+ },
+ "DA-IFU-001@1.0#2|DA-IP-001@1.0#5": {
+  "contradicts": false,
+  "quote_a": null,
+  "quote_b": null,
+  "rationale": "Section B states the regulatory qualification and class; section A describes functionality. Neither statement excludes the other.",
+  "confidence": 0.8
+ },
+ "DA-IFU-001@1.0#2|DA-TD-001@1.0#1": {
+  "contradicts": false,
+  "quote_a": null,
+  "quote_b": null,
+  "rationale": "Section A describes product functionality; section B describes the documentation index. Different topics.",
+  "confidence": 0.97
+ },
+ "DA-IFU-001@1.0#3|DA-RMF-001@1.1#3": {
+  "contradicts": false,
+  "quote_a": null,
+  "quote_b": null,
+  "rationale": "Both describe recognition errors such as medication name errors as limitations or hazards. Consistent.",
+  "confidence": 0.95
+ },
+ "DA-IFU-001@1.0#3|DA-SDP-001@1.0#4": {
+  "contradicts": false,
+  "quote_a": null,
+  "quote_b": null,
+  "rationale": "Section A reports results on the synthetic test set; section B describes that the pipeline is evaluated on that set. Consistent.",
+  "confidence": 0.94
+ },
+ "DA-IFU-001@1.0#4|DA-RMF-001@1.1#5": {
+  "contradicts": false,
+  "quote_a": null,
+  "quote_b": null,
+  "rationale": "Both describe transcript linking, orange warnings and blocking of storage before approval. Consistent.",
+  "confidence": 0.96
+ },
+ "DA-IFU-001@1.0#5|DA-RMF-001@1.1#3": {
+  "contradicts": false,
+  "quote_a": null,
+  "quote_b": null,
+  "rationale": "Both list omitted statements and wrong speaker attribution among the main risks. Consistent.",
+  "confidence": 0.96
+ },
+ "DA-IFU-001@1.0#5|DA-RMF-001@1.1#4": {
+  "contradicts": false,
+  "quote_a": null,
+  "quote_b": null,
+  "rationale": "Section B considers relying on unread drafts as foreseeable misuse, matching A's warning. Consistent.",
+  "confidence": 0.95
+ },
+ "DA-IFU-001@1.0#5|DA-RMF-001@1.1#5": {
+  "contradicts": false,
+  "quote_a": null,
+  "quote_b": null,
+  "rationale": "Both describe grounding warnings as a risk reduction measure with remaining residual risk. Consistent.",
+  "confidence": 0.93
+ },
+ "DA-IFU-001@1.0#6|DA-IP-001@1.0#2": {
+  "contradicts": false,
+  "quote_a": null,
+  "quote_b": null,
+  "rationale": "Section A covers installation environment; section B describes intended purpose in hospitals. No conflict.",
+  "confidence": 0.97
+ },
+ "DA-IFU-001@1.0#6|DA-SDP-001@1.0#1": {
+  "contradicts": false,
+  "quote_a": null,
+  "quote_b": null,
+  "rationale": "Section A covers technical requirements; section B describes the development lifecycle. Different topics.",
+  "confidence": 0.98
+ },
+ "DA-IP-001@1.0#1|DA-RMF-001@1.1#1": {
+  "contradicts": false,
+  "quote_a": null,
+  "quote_b": null,
+  "rationale": "Section A identifies the product; section B describes the risk management process. Different topics.",
+  "confidence": 0.98
+ },
+ "DA-IP-001@1.0#1|DA-SDP-001@1.0#1": {
+  "contradicts": false,
+  "quote_a": null,
+  "quote_b": null,
+  "rationale": "Section A identifies the product and delivery form; section B describes the lifecycle model. Different topics.",
+  "confidence": 0.97
+ },
+ "DA-IP-001@1.0#2|DA-SDP-001@1.0#1": {
+  "contradicts": false,
+  "quote_a": null,
+  "quote_b": null,
+  "rationale": "Section A states the intended purpose; section B describes the development lifecycle. Different topics.",
+  "confidence": 0.97
+ },
+ "DA-IP-001@1.0#2|DA-TD-001@1.0#1": {
+  "contradicts": false,
+  "quote_a": null,
+  "quote_b": null,
+  "rationale": "Section A states the intended purpose; section B describes the documentation index. Different topics.",
+  "confidence": 0.98
+ },
+ "DA-IP-001@1.0#3|DA-RMF-001@1.1#4": {
+  "contradicts": false,
+  "quote_a": null,
+  "quote_b": null,
+  "rationale": "Section B treats use in emergency care as foreseeable misuse, which is consistent with A limiting use to ward and outpatient workstations.",
+  "confidence": 0.92
+ },
+ "DA-IP-001@1.0#5|DA-RMF-001@1.1#1": {
+  "contradicts": false,
+  "quote_a": null,
+  "quote_b": null,
+  "rationale": "Section A states the regulatory class; section B describes the risk management system. Different topics.",
+  "confidence": 0.97
+ },
+ "DA-IP-001@1.0#5|DA-SDP-001@1.0#1": {
+  "contradicts": false,
+  "quote_a": null,
+  "quote_b": null,
+  "rationale": "Class IIa is the MDR device class and safety class B is the IEC 62304 software safety class; these are different classification schemes and can both hold.",
+  "confidence": 0.85
+ },
+ "DA-RMF-001@1.1#1|DA-SDP-001@1.0#1": {
+  "contradicts": false,
+  "quote_a": null,
+  "quote_b": null,
+  "rationale": "Section A describes the ISO 14971 risk process; section B the IEC 62304 lifecycle. Both reviewed at releases; no conflict.",
+  "confidence": 0.96
+ },
+ "DA-RMF-001@1.1#1|DA-TD-001@1.0#2": {
+  "contradicts": false,
+  "quote_a": null,
+  "quote_b": null,
+  "rationale": "Section B lists the risk management file as part of the documentation; A describes it. Consistent.",
+  "confidence": 0.97
+ },
+ "DA-RMF-001@1.1#2|DA-SDP-001@1.0#2": {
+  "contradicts": false,
+  "quote_a": null,
+  "quote_b": null,
+  "rationale": "Section A describes the risk management plan; section B describes tracing requirements to hazards. Complementary, no conflict.",
+  "confidence": 0.95
+ },
+ "DA-RMF-001@1.1#2|DA-TD-001@1.0#2": {
+  "contradicts": false,
+  "quote_a": null,
+  "quote_b": null,
+  "rationale": "Section A describes the risk management plan; section B lists the documents of the technical file. No conflict.",
+  "confidence": 0.96
+ },
+ "DA-RMF-001@1.1#4|DA-SDP-001@1.0#2": {
+  "contradicts": false,
+  "quote_a": null,
+  "quote_b": null,
+  "rationale": "Section A describes risk estimation; section B requires risk evaluation for changes to control measures. Consistent.",
+  "confidence": 0.96
+ },
+ "DA-RMF-001@1.1#5|DA-TD-001@1.0#3": {
+  "contradicts": false,
+  "quote_a": null,
+  "quote_b": null,
+  "rationale": "Section A covers risk control measures; section B the conformity checklist. Different topics.",
+  "confidence": 0.97
+ },
+ "DA-RMF-001@1.1#6|DA-SDP-001@1.0#2": {
+  "contradicts": false,
+  "quote_a": null,
+  "quote_b": null,
+  "rationale": "Section A covers verification of risk controls by testing; section B covers traceability and risk evaluation for changes. No conflict.",
+  "confidence": 0.96
+ },
+ "DA-RMF-001@1.1#6|DA-SDP-001@1.0#4": {
+  "contradicts": false,
+  "quote_a": null,
+  "quote_b": null,
+  "rationale": "Both describe evaluation on the synthetic set before each release. Consistent.",
+  "confidence": 0.95
+ },
+ "DA-RMF-001@1.1#6|DA-TD-001@1.0#3": {
+  "contradicts": false,
+  "quote_a": null,
+  "quote_b": null,
+  "rationale": "Section A covers risk control testing; section B the conformity checklist. Different topics.",
+  "confidence": 0.97
+ },
+ "DA-SDP-001@1.0#2|DA-TD-001@1.0#2": {
+  "contradicts": false,
+  "quote_a": null,
+  "quote_b": null,
+  "rationale": "Section A covers risk traceability in development; section B lists the technical file structure. No conflict.",
+  "confidence": 0.97
+ },
+ "DA-SDP-001@1.0#2|DA-TD-001@1.0#3": {
+  "contradicts": false,
+  "quote_a": null,
+  "quote_b": null,
+  "rationale": "Section A covers risk traceability in development; section B describes the conformity checklist. Different topics.",
+  "confidence": 0.97
+ }
+}
