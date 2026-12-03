@@ -10,7 +10,7 @@ and the code revision.
 ## How to read these numbers
 
 - **Who wrote the tests.** The gold sets, the synthetic technical file with its planted gaps,
-  and the question sets were all written by the project author (Claude, `claude-opus-5-5`).
+  and the question sets were all drafted with an LLM (Claude, `claude-opus-5-5`).
   The project owner reviewed and approved the extraction gold set.
 - **Who was tested.** Most system judgements were made by separate Claude Code agents that never
   saw the gold data or answer keys. To get numbers that are not one model family grading

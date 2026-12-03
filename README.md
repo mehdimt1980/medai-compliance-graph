@@ -1,3 +1,5 @@
+**English** | [Deutsch](README.de.md)
+
 # MedAI Compliance Graph
 
 A knowledge-graph copilot that shows whether a medical AI product meets the **EU AI Act**
@@ -114,8 +116,8 @@ ApplicationRule ─STATED_IN→ Provision (date verified against the quoted text
 ## Results
 
 All evaluations, with setup and caveats, are in [`evals/REPORT.md`](evals/REPORT.md). The
-gold sets and planted gaps were written by Claude, so every LLM step was also run with a
-second model family (OpenAI `gpt-6-luna`):
+gold sets and planted gaps were drafted with an LLM (Claude), so every LLM step was also run
+with a second model family (OpenAI `gpt-6-luna`):
 
 | Evaluation | Claude Code agents | `gpt-6-luna` |
 |---|---|---|
@@ -237,8 +239,8 @@ More detail per phase: [`docs/phases.md`](docs/phases.md). MCP setup and securit
 ## Known limitations
 
 - **Synthetic product and self-written tests.** The technical file, the gold sets and the
-  question sets were written by the project author (Claude). The second model family reduces,
-  but does not remove, this bias.
+  question sets were drafted with an LLM (Claude), the same family that did most of the
+  extraction and judging. The second model family reduces, but does not remove, this bias.
 - **Nothing is human-reviewed yet beyond the gold set.** All 282 extracted requirements and all
   evidence links are `proposed`.
 - **Status rules.** A requirement with removed full evidence and a weak current *partial* link
