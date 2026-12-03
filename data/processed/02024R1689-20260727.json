@@ -72,6 +72,7 @@
       "text_sha256": "c1099dda88847440b369fb47a8780ed5e46e45ea9c3ec1ef442d2911e59651f4",
       "amendment_markers": [],
       "partial": false,
+      "division": "cpt_I",
       "children": [
         {
           "canonical_id": "art_3.pt_1",
@@ -84,6 +85,7 @@
           "text_sha256": "c10c2da20e20ca9e48d566f676f466519241d24f6657f33bf647753a76fc005d",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -97,6 +99,7 @@
           "text_sha256": "f389841bcd76bfa577c2a644e6ab8ab1d4e73ab3615935f88c9903f887ef5732",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -110,6 +113,7 @@
           "text_sha256": "7a58571c4645ec488115f72928d6a34a2e373df5a292ce7683141e39db09cc53",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -123,6 +127,7 @@
           "text_sha256": "b6b9816351e3556c3e3da11f3c77ee319d1c732202e36d955e8cd5fb8f6b0889",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -136,6 +141,7 @@
           "text_sha256": "62184ceaa8057ec4072acef7840334f1a33411d97c9fdda694c6f86c4bde04e9",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -149,6 +155,7 @@
           "text_sha256": "14d9d886acdb867ccf0d7d02dc7a49078cbedbeb36340f8a926ad1f68f7213b2",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -162,6 +169,7 @@
           "text_sha256": "71cbc935578d086c0e0a175a7b7b504a71d5d8636ccd1cec642db820f722b224",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -175,6 +183,7 @@
           "text_sha256": "c089760b99a9296a28f681b1c76389b81a440a298f6f31b2489f6f259cedade7",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -188,6 +197,7 @@
           "text_sha256": "ed44d74d0f3fc1d2b936b62514425e12ff7ee0862eec941177a7afc1d783e82c",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -201,6 +211,7 @@
           "text_sha256": "f055c6401e7c20d65875a3d03bab411bd4c9a0fbfc1c0651fec70e3fef9e9034",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -214,6 +225,7 @@
           "text_sha256": "e44366ebc1b8654af94bf8454f273227993ae908cdf88816ba2003ad5f1a6563",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -227,6 +239,7 @@
           "text_sha256": "6d8b9bbc9d25a998f45685f422712915c07e6cb49716dfd532d68e29c4843754",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -240,6 +253,7 @@
           "text_sha256": "6e243f49f7ef44165bcf2494599756f832798e7797328ad698d3a28644262dfb",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -258,6 +272,7 @@
             }
           ],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -276,6 +291,7 @@
             }
           ],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -294,6 +310,7 @@
             }
           ],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -307,6 +324,7 @@
           "text_sha256": "7c915574f496884445e2697c7f2172f647687090a25ea916730edb1831bd453c",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -320,6 +338,7 @@
           "text_sha256": "28b8296352b37dde0e19381a9c80353a891444b98fff1d782259aff61d14dd0a",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -333,6 +352,7 @@
           "text_sha256": "4181fe6f1a28ed01a79db362a4db38e0f5750e3218a99581bf87281e70b58f7d",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -346,6 +366,7 @@
           "text_sha256": "dff8c9ea3c497a7ad622e21d1c3ec26fc4fed074e21c58481bd1c8af52b706de",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -359,6 +380,7 @@
           "text_sha256": "a879ed96fcd071eb2949479b34bbe16fe35201ef1ccd981e249a68253b23e4b5",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -372,6 +394,7 @@
           "text_sha256": "109b1e2bc38105466e79d7c4c3b09f9092207dd7e1215946580d0dcdc9f297e3",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -385,6 +408,7 @@
           "text_sha256": "cd4e60ce3b4550933ddc3fdf338a4f16a884f2d7a87204a2478d66e5c7c82fa1",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -398,6 +422,7 @@
           "text_sha256": "fbfc853eafa7861004d8da3f453b4f0c73d542b752cfb87d120ac62bcc0bfa32",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -411,6 +436,7 @@
           "text_sha256": "fcf5b26aa4e4246e99609e2d82316a639746b756cf96f995f689993532e7e3bf",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -424,6 +450,7 @@
           "text_sha256": "564890a4cda13b9011f398124350ef6ac44c20b2c4aaf1899eea2b36dee18e10",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -437,6 +464,7 @@
           "text_sha256": "6cb920148ed8e0c6db17a5360d07be7cc78c36d608412c301b02b11ed2294570",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -450,6 +478,7 @@
           "text_sha256": "f6d88c6a15f7a6d69c6898a0f8b4d29b2f6437fa82237dfe7c26ea6ced838b2a",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -463,6 +492,7 @@
           "text_sha256": "650a2b08bc973e35e1f3e7eaee542d1e4bc5add945162364f455204dc8f46704",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -476,6 +506,7 @@
           "text_sha256": "a85d10070305ecec148bf23814a565ac8a80b96292b7ae20505335cd4a9f4188",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -489,6 +520,7 @@
           "text_sha256": "4fbb4e1dbe8dc5afadafb3025994a901b6637cc0e94ae051b4437a708181f810",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -502,6 +534,7 @@
           "text_sha256": "daf36e3f9963e788246f1ef279bcca728d0370e3fe72a5728ba99b84f29dc5ae",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -515,6 +548,7 @@
           "text_sha256": "fa02485d7a57630d51ccf2fc53e4c4f26359f2eae32f13e38e2a3eb10d349b23",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -528,6 +562,7 @@
           "text_sha256": "d6032b8dbb2a92d0c9f5e72808ef9c32160eabe73d2008a54d594c163dbb4d87",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -541,6 +576,7 @@
           "text_sha256": "9e40f495a2e326dbc5954de491cc8296c6660ff51d85e9a0624be18336519ee7",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -554,6 +590,7 @@
           "text_sha256": "d3a55bf109c149d8017584c2193260612e8c8fe6035355db52ee81c0c8cedd2b",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -567,6 +604,7 @@
           "text_sha256": "df8f0fc36a43a7b2b1e6c20a044ab18b8b34aa48fecca9e94a05d75186103910",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -580,6 +618,7 @@
           "text_sha256": "f8780a188f98f21c3e9e2d8520118bf05ab4bc5abdff45eaf89787d02288f694",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -593,6 +632,7 @@
           "text_sha256": "a41cbd0530d2ae5c4f0fc8cd186fddf0b37eb6e229cbbe6c05ba4aebab499de7",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -606,6 +646,7 @@
           "text_sha256": "16d4ae1932e0cdc8fad9ace5ce062fff42dd7004f1c205965412713966b3fb39",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -619,6 +660,7 @@
           "text_sha256": "08c2c81499a43967dc8a99bcaff14e7aa5a756ee4281b2759960aa563c6c4bb8",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -632,6 +674,7 @@
           "text_sha256": "ba0127f247e2158714ef52b39b0da043fb5725f6693e5427b050b3ec025fa6b2",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -645,6 +688,7 @@
           "text_sha256": "b6e33010a162b6a8f0fe2b5dbef3f0674e59b408b762c71c0206e9f84c2a03ec",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -658,6 +702,7 @@
           "text_sha256": "2b990a3d9ed5ac957c950b03f79c0d385c1340ef3c5e54c5b9715bad1b16a867",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -671,6 +716,7 @@
           "text_sha256": "42d42433ed31358a984f4bfff1f46e5d01e7eff7cb13aec2d148aa788746478f",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -684,6 +730,7 @@
           "text_sha256": "a7dcb78cbab31293bf7b034e2855b7f93284a2fc8d45e9124fb60cea99dfa371",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -697,6 +744,7 @@
           "text_sha256": "48c36639c2ccfcd4e863ff249cfb5a1d7476938d476dba5c317c6dfc80d37b9b",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": [
             {
               "canonical_id": "art_3.pt_45.subpt_a",
@@ -709,6 +757,7 @@
               "text_sha256": "39526b6492e9614874f9ac317b2967bbf553db39c4cfcc86d10392c91bdb2213",
               "amendment_markers": [],
               "partial": false,
+              "division": null,
               "children": []
             },
             {
@@ -722,6 +771,7 @@
               "text_sha256": "e9695a722187198bde68ddd9fe5499cd3c8b5ef055ba0dbff564095fdfe0936f",
               "amendment_markers": [],
               "partial": false,
+              "division": null,
               "children": []
             }
           ]
@@ -737,6 +787,7 @@
           "text_sha256": "b4c20d70c33b044f279614039c8aeeda62ea6d1f3034f157dcc93852f43d1066",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -750,6 +801,7 @@
           "text_sha256": "d742f4481243a9ba0b8894020d5c23220a2cfa48e10e71fe938a2c12e91a57fb",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -763,6 +815,7 @@
           "text_sha256": "44b203c07d1d3ed192187e278b5ce4899c1d8840ab47136617a03c7d49c5c859",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -776,6 +829,7 @@
           "text_sha256": "b88f7175865eed1f1e980ab0e450c4e26ca368b66448a15543fcddf667aa32d9",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": [
             {
               "canonical_id": "art_3.pt_49.subpt_a",
@@ -788,6 +842,7 @@
               "text_sha256": "547d16967e821d106c9fd1b11528754b7a3d3ed9aad4f7959eb4510f142b3bde",
               "amendment_markers": [],
               "partial": false,
+              "division": null,
               "children": []
             },
             {
@@ -801,6 +856,7 @@
               "text_sha256": "60f0e9bdb10ef3577a6af33e7f4dfb2b1aee8b217f8e107401164dd07b55c69f",
               "amendment_markers": [],
               "partial": false,
+              "division": null,
               "children": []
             },
             {
@@ -814,6 +870,7 @@
               "text_sha256": "91575bb8f76a45bf0dba28fb6c86a2767397028db62e1b9231dac20864830391",
               "amendment_markers": [],
               "partial": false,
+              "division": null,
               "children": []
             },
             {
@@ -827,6 +884,7 @@
               "text_sha256": "80c8397d2d7045e7b6a6e67e362ae5e1784452cd31b788da6f67bebbe38a906b",
               "amendment_markers": [],
               "partial": false,
+              "division": null,
               "children": []
             }
           ]
@@ -842,6 +900,7 @@
           "text_sha256": "cd5b9f8e4bfa54c9b29d427d5c4d4fa64cb3abd07c450ea0f4255702a174e728",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -855,6 +914,7 @@
           "text_sha256": "e0e9d6c5441d80eecd2dc7225cf212d74f0c4a65d8ef8ec81d5dc9a7c5625a45",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -868,6 +928,7 @@
           "text_sha256": "4407952003a9cee5c45bb6898e86829fcd9be4b4bd1c925eaa31e180ff2e91b0",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -881,6 +942,7 @@
           "text_sha256": "f23e1e0c618ca5f291adaa10ef60613bad36dab5f71010284b0e8168b9f75e43",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -894,6 +956,7 @@
           "text_sha256": "d557bebee28d8d60cb505a65820b088fd5ad17babbc11f4113580100bb28d79a",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -907,6 +970,7 @@
           "text_sha256": "179eb2614fffdb7395b931b1e802c94859859701183e8f55b603b98b15ed8d28",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -920,6 +984,7 @@
           "text_sha256": "8e3db450b71ec11c33c4acb24238efc490031fc1b7af70a6a73d6222649e0a4a",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -933,6 +998,7 @@
           "text_sha256": "5b94edf9af89be5c8170b78c401657981c2a968ea0c386b943cd708c171fe812",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -946,6 +1012,7 @@
           "text_sha256": "357bcd9a7a7a47cd000105a51219510e82d61331e1c660b8798d9a3757e8a610",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -959,6 +1026,7 @@
           "text_sha256": "c062d1775b90ad97bac586d928b20ae97802e45e12fbe812b01742024ed24997",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -972,6 +1040,7 @@
           "text_sha256": "a678ce073c74e70439b23db7cbdc0d5b7ad972527668d4636143d8d3b2a83857",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -985,6 +1054,7 @@
           "text_sha256": "0045e5230d3335c1c4559ca339965a655a446675c39abb4932592dd946290a25",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": [
             {
               "canonical_id": "art_3.pt_61.subpt_a",
@@ -997,6 +1067,7 @@
               "text_sha256": "1318957a044ba3869ab72a22154c1de51feb3af243584aec1449e8b30d040ac1",
               "amendment_markers": [],
               "partial": false,
+              "division": null,
               "children": [
                 {
                   "canonical_id": "art_3.pt_61.subpt_a.subpt_i",
@@ -1009,6 +1080,7 @@
                   "text_sha256": "a65f601f5eaf0ba03be725b2fc15a1c68bc5f52849faa75d680f865fb4b6f6a9",
                   "amendment_markers": [],
                   "partial": false,
+                  "division": null,
                   "children": []
                 },
                 {
@@ -1022,6 +1094,7 @@
                   "text_sha256": "e532dc41c9708639b51076e8bab73f6f51d70eb053b066d327d9ee58f942d7ec",
                   "amendment_markers": [],
                   "partial": false,
+                  "division": null,
                   "children": []
                 },
                 {
@@ -1035,6 +1108,7 @@
                   "text_sha256": "162a07d20624310fda699bffde9f1d24dbf6cd4e495965291c2841ea2e92234f",
                   "amendment_markers": [],
                   "partial": false,
+                  "division": null,
                   "children": []
                 }
               ]
@@ -1050,6 +1124,7 @@
               "text_sha256": "d7ff0770da290464a0a4d7e442425a9e61277b84072bdb127c1b45d0c2d5fcaf",
               "amendment_markers": [],
               "partial": false,
+              "division": null,
               "children": []
             }
           ]
@@ -1065,6 +1140,7 @@
           "text_sha256": "c57d3c3a73224dc60435250695d73005f623aa7a433d3fd09256f32a85196bd3",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -1078,6 +1154,7 @@
           "text_sha256": "ce0c9a895e96574cdd1f42f8c81d62c0077bce7a3dfe3aa79e8c74a9b20d237d",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -1091,6 +1168,7 @@
           "text_sha256": "a6341c6cdad5ea758d6da643bfbf5a90d4361863d7343ea98f5a68599751bd4e",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -1104,6 +1182,7 @@
           "text_sha256": "1e7b68a0c789c92b0c058b373be886f3d7f5bb2d904c70ee71947edc6c6d98cd",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -1117,6 +1196,7 @@
           "text_sha256": "6bf30c6fdd1040eeaa025b7be1489a362cfa247eb8eea1a57b1b172fedd0b719",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -1130,6 +1210,7 @@
           "text_sha256": "10c6f5f8e01897fdd467d4934d6e9659b52d83839199cdca45dce2af2c07cb05",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -1143,6 +1224,7 @@
           "text_sha256": "96a05467f0a329b0b9c94486bbb185839982c3af1bf5ab0f109b12718bcc4cc7",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         }
       ]
@@ -1158,6 +1240,7 @@
       "text_sha256": "955b6d39f4663c94219912bb265fdfff0a806be4eaeb96d5c6ddf47053d440f9",
       "amendment_markers": [],
       "partial": false,
+      "division": "cpt_III.sct_1",
       "children": [
         {
           "canonical_id": "art_6.par_1",
@@ -1170,6 +1253,7 @@
           "text_sha256": "fbdcf29ff9ad5a9134d6f68bc9579b4780e6b2b14543df28185d0ac2ab060879",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": [
             {
               "canonical_id": "art_6.par_1.pt_a",
@@ -1182,6 +1266,7 @@
               "text_sha256": "25c2f6520bdf5c95323839bd01adeb6eec5cee0c4ada94a425c1e1b0e2eb3c88",
               "amendment_markers": [],
               "partial": false,
+              "division": null,
               "children": []
             },
             {
@@ -1195,6 +1280,7 @@
               "text_sha256": "a0b233e3cba199334f7849e319bb04c837b64130eb2e6372e7a724eec92ae36b",
               "amendment_markers": [],
               "partial": false,
+              "division": null,
               "children": []
             }
           ]
@@ -1215,6 +1301,7 @@
             }
           ],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -1233,6 +1320,7 @@
             }
           ],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -1251,6 +1339,7 @@
             }
           ],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -1264,6 +1353,7 @@
           "text_sha256": "17f500c4676631b568780fc06be89fbdff5a927b58c7333b74274f9c36609cc8",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -1277,6 +1367,7 @@
           "text_sha256": "376bdfed6b90e280a49cf56969417d4e2db1ccda92fcb476fde3a97896afd027",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": [
             {
               "canonical_id": "art_6.par_3.pt_a",
@@ -1289,6 +1380,7 @@
               "text_sha256": "62a9dcdfb8518508765fb7c2f92ac0f76c02b6da8074248a7dbc5e5ee285decc",
               "amendment_markers": [],
               "partial": false,
+              "division": null,
               "children": []
             },
             {
@@ -1302,6 +1394,7 @@
               "text_sha256": "229c4c7bf0486f41e55ea5a7888ae74cdb4f8a0637022189d4008763714bcd88",
               "amendment_markers": [],
               "partial": false,
+              "division": null,
               "children": []
             },
             {
@@ -1315,6 +1408,7 @@
               "text_sha256": "7d5986b4a88fc8a7d4d61c54b18c83c3c259f3998800846a88d8a836738b7625",
               "amendment_markers": [],
               "partial": false,
+              "division": null,
               "children": []
             },
             {
@@ -1328,6 +1422,7 @@
               "text_sha256": "662819335952e3d2f45dc194f7c7197a5cbd0da1974b5686051a154405b7a8e8",
               "amendment_markers": [],
               "partial": false,
+              "division": null,
               "children": []
             }
           ]
@@ -1343,6 +1438,7 @@
           "text_sha256": "96425693b48c2de1bc37212b0d18a9a945fcd23f0a6e83b849771a9094eeb74d",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -1356,6 +1452,7 @@
           "text_sha256": "01dced2ef3edf1c2d7729856ac5ca505b0f6965e9b38b4de1bca3fd180bf7df3",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -1369,6 +1466,7 @@
           "text_sha256": "479d38554ce5abc0c352199a83e7b573cce6aeb1c96c68cc6a0ef7b5523f61cc",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -1382,6 +1480,7 @@
           "text_sha256": "18a5161e230477b993636d26ff8127b525a54d4835a5108ff54593e2760bc0b5",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -1395,6 +1494,7 @@
           "text_sha256": "be7235aa4292778685529d32627c472aaf16c00f97f1809d56b91861c59c4d09",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         }
       ]
@@ -1410,6 +1510,7 @@
       "text_sha256": "3853b5ecd995210ed93ea1f87fa76f02e38d83fbc26e33d6333b23ed476e5bba",
       "amendment_markers": [],
       "partial": false,
+      "division": "cpt_III.sct_2",
       "children": [
         {
           "canonical_id": "art_9.par_1",
@@ -1422,6 +1523,7 @@
           "text_sha256": "16ca6720bcfee73b79290ce2fc195ceb809d568bb08132c4bf6e21257bd547d4",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -1435,6 +1537,7 @@
           "text_sha256": "610953d90e8dfd4451b04de8115c605db0057df5190b6c43fbfe3454f3f56dba",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": [
             {
               "canonical_id": "art_9.par_2.pt_a",
@@ -1447,6 +1550,7 @@
               "text_sha256": "a3c85c03477866c511f182a753fbe8ae203660bbf1229a4369f5c09a71c89d63",
               "amendment_markers": [],
               "partial": false,
+              "division": null,
               "children": []
             },
             {
@@ -1460,6 +1564,7 @@
               "text_sha256": "271e3953af5241d8cca70c3c46fcaed919c8ebee5adffe7586bcaa7d94a46fde",
               "amendment_markers": [],
               "partial": false,
+              "division": null,
               "children": []
             },
             {
@@ -1473,6 +1578,7 @@
               "text_sha256": "efb64ca6638c954d13c3b47a58a6d48ed8d76755b7f6e8dbfa9094264e3d064a",
               "amendment_markers": [],
               "partial": false,
+              "division": null,
               "children": []
             },
             {
@@ -1486,6 +1592,7 @@
               "text_sha256": "d689cee28d7ded464621d921bb669d8408e57b1c6dff22bf25ee8aa4976c7ce7",
               "amendment_markers": [],
               "partial": false,
+              "division": null,
               "children": []
             }
           ]
@@ -1501,6 +1608,7 @@
           "text_sha256": "466bb7986e3b88a9db75d1cd58286c3c8e071ed91a63137ed7311022023c0cfc",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -1514,6 +1622,7 @@
           "text_sha256": "0261fa13128e32da9e693922e3e5af3ac85e9baa9bb2b6ae2e98243c4c7a9d61",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -1527,6 +1636,7 @@
           "text_sha256": "bb901aab4bfc1a1728d67708bc6df4971bfdf9f2fbf4b3b31273c3231bab4980",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": [
             {
               "canonical_id": "art_9.par_5.pt_a",
@@ -1539,6 +1649,7 @@
               "text_sha256": "1f568160ffc5baf49e9c7e37d681ec195ef3c4ef95a07f339fb7bb1f3e175587",
               "amendment_markers": [],
               "partial": false,
+              "division": null,
               "children": []
             },
             {
@@ -1552,6 +1663,7 @@
               "text_sha256": "67ed2bfe3b6f5f9349cbcb15dc25554da1ee7a060db07a9b6bf175d236f0780b",
               "amendment_markers": [],
               "partial": false,
+              "division": null,
               "children": []
             },
             {
@@ -1565,6 +1677,7 @@
               "text_sha256": "a6813e7b0c0feec0d3d4d48ec169be620bf28a4fd5754bf87632beb7ac405b62",
               "amendment_markers": [],
               "partial": false,
+              "division": null,
               "children": []
             }
           ]
@@ -1580,6 +1693,7 @@
           "text_sha256": "f6db4a947d36fc9ef9b4a6acb94b026a173fae6862d38fc9d42357c337b28d08",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -1593,6 +1707,7 @@
           "text_sha256": "2935539cdad06cfc10f2c4cf1af457132609d70ee38ee4e872ec1231857a95cf",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -1606,6 +1721,7 @@
           "text_sha256": "52788cb99fa56c7b91d53f0578bf571c41e04b695d2ec08ddb99c106c7fcc770",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -1619,6 +1735,7 @@
           "text_sha256": "8f129d99812c3ecae1984927510b5859b99d253f2fa67775cc309ee8a433486a",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -1632,6 +1749,7 @@
           "text_sha256": "224cc1c807df78fbbc374b7e4029228264a620ac795a3bccbf0b40153ca618cf",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         }
       ]
@@ -1652,6 +1770,7 @@
         }
       ],
       "partial": false,
+      "division": "cpt_III.sct_2",
       "children": [
         {
           "canonical_id": "art_10.par_1",
@@ -1669,6 +1788,7 @@
             }
           ],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -1682,6 +1802,7 @@
           "text_sha256": "45dd8e613f205184f76982c5a3ea6fd16cf7426c3f413bfb655f1b10fc756c4e",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": [
             {
               "canonical_id": "art_10.par_2.pt_a",
@@ -1694,6 +1815,7 @@
               "text_sha256": "136cf73159d8dbee3c2a97808ff0297d38523160f757c05d4ad6bc23e731c5a5",
               "amendment_markers": [],
               "partial": false,
+              "division": null,
               "children": []
             },
             {
@@ -1707,6 +1829,7 @@
               "text_sha256": "4a9202ece725dfe6a6ffefbdadd39d2abd15d62d0a4a2d2229795f674f671c70",
               "amendment_markers": [],
               "partial": false,
+              "division": null,
               "children": []
             },
             {
@@ -1720,6 +1843,7 @@
               "text_sha256": "a0d767e6085a16564dfaeb007006edef983a12935a6f6d81141a4c87dfc2894e",
               "amendment_markers": [],
               "partial": false,
+              "division": null,
               "children": []
             },
             {
@@ -1733,6 +1857,7 @@
               "text_sha256": "8652de129e23592a99aaeb058b886d5449f83132787a11d1c590c923f5a5ffab",
               "amendment_markers": [],
               "partial": false,
+              "division": null,
               "children": []
             },
             {
@@ -1746,6 +1871,7 @@
               "text_sha256": "3ceb005699742ff776705f72f1b379e96cb512834bbf057cddde6caa0ef1a854",
               "amendment_markers": [],
               "partial": false,
+              "division": null,
               "children": []
             },
             {
@@ -1759,6 +1885,7 @@
               "text_sha256": "7ceeaff294e023fa3833d3f790fe59b810b17fb760bdb9af4e66e1f1959fa010",
               "amendment_markers": [],
               "partial": false,
+              "division": null,
               "children": []
             },
             {
@@ -1772,6 +1899,7 @@
               "text_sha256": "6461f84744853921fa4ea29633b3d78a99393dc5570f4543808fef7a1d8b6b78",
               "amendment_markers": [],
               "partial": false,
+              "division": null,
               "children": []
             },
             {
@@ -1785,6 +1913,7 @@
               "text_sha256": "b74cc941fc8fd11a40628ad36feb4fd8b085ed252f7545fd872240b37de65e94",
               "amendment_markers": [],
               "partial": false,
+              "division": null,
               "children": []
             }
           ]
@@ -1800,6 +1929,7 @@
           "text_sha256": "67167a2d5e160cca7a9e77ed3853d9ca18eb7ed07b17b63af9edd8a7936af783",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -1813,6 +1943,7 @@
           "text_sha256": "65f7bcf5d71bced5b2aba687397a9c01c43199f58138372e0a0827a95d2d7114",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -1831,6 +1962,7 @@
             }
           ],
           "partial": false,
+          "division": null,
           "children": []
         }
       ]
@@ -1846,6 +1978,7 @@
       "text_sha256": "25da5b9c301cc8b9868681bbcb64bc0d9281db5f34ae2b996f9d4e65553dd9f0",
       "amendment_markers": [],
       "partial": false,
+      "division": "cpt_III.sct_2",
       "children": [
         {
           "canonical_id": "art_11.par_1",
@@ -1863,6 +1996,7 @@
             }
           ],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -1876,6 +2010,7 @@
           "text_sha256": "ed80d0da5a4a88d6e3f6f519a38c8b5148a81c02adb032a03e0a1dbc3739f01f",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -1889,6 +2024,7 @@
           "text_sha256": "8d952c9d3b2e53ca7946c75d069b9d9d13648f7b1d3155e028d6366afee3efea",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         }
       ]
@@ -1904,6 +2040,7 @@
       "text_sha256": "a410ec76180271a8ec45df205fe1dd8e2d6443f4bb2c2486471ab909cbf13a26",
       "amendment_markers": [],
       "partial": false,
+      "division": "cpt_III.sct_2",
       "children": [
         {
           "canonical_id": "art_12.par_1",
@@ -1916,6 +2053,7 @@
           "text_sha256": "8eb4185b42293d8613397435b7f1646b9f1512924b0fa8fe39c7342742d47d09",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -1929,6 +2067,7 @@
           "text_sha256": "d551d95a2270b8197c902fa70fcda6c11bc3fb29fcc7e4e66e481ea594836f3a",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": [
             {
               "canonical_id": "art_12.par_2.pt_a",
@@ -1941,6 +2080,7 @@
               "text_sha256": "4c8061b72d5d395fe9d39370a0bbaf02c8ff01b8b4dde349461c0364decb9712",
               "amendment_markers": [],
               "partial": false,
+              "division": null,
               "children": []
             },
             {
@@ -1954,6 +2094,7 @@
               "text_sha256": "38183aa2a9a401ce0ad684633f48d2c5dce4d2d4669877b5815ba8926f2f668b",
               "amendment_markers": [],
               "partial": false,
+              "division": null,
               "children": []
             },
             {
@@ -1967,6 +2108,7 @@
               "text_sha256": "c037844a5c658215b26f16c51e974e2fff71831e5d3f40cb2ec0555204cc82ef",
               "amendment_markers": [],
               "partial": false,
+              "division": null,
               "children": []
             }
           ]
@@ -1982,6 +2124,7 @@
           "text_sha256": "1229098bc38aa37c403c0fff3db5c8b7eced2723c37f14a2bd038a45a999a8f8",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": [
             {
               "canonical_id": "art_12.par_3.pt_a",
@@ -1994,6 +2137,7 @@
               "text_sha256": "4c094ceeae5551783ce5c4d9a0811c30dc9edc5658e5b0cfaf2cfedb7c025842",
               "amendment_markers": [],
               "partial": false,
+              "division": null,
               "children": []
             },
             {
@@ -2007,6 +2151,7 @@
               "text_sha256": "0711e0591c69ee8ba523309c92ad568226feff08c8485eb442fe7ea8311fba31",
               "amendment_markers": [],
               "partial": false,
+              "division": null,
               "children": []
             },
             {
@@ -2020,6 +2165,7 @@
               "text_sha256": "89178db11bd0ef0797fe605f7da5173662f5683bf1f8cbf030af92e21ed52752",
               "amendment_markers": [],
               "partial": false,
+              "division": null,
               "children": []
             },
             {
@@ -2033,6 +2179,7 @@
               "text_sha256": "336925a2134b3f8f5dd198f47874e1b1cb38524c63ebf1ec0ecc2ab87a641099",
               "amendment_markers": [],
               "partial": false,
+              "division": null,
               "children": []
             }
           ]
@@ -2050,6 +2197,7 @@
       "text_sha256": "f75a823216a5f7eaa80ee98f1dad83b3eb830af5f1c6d686f4992b2c927ed921",
       "amendment_markers": [],
       "partial": false,
+      "division": "cpt_III.sct_2",
       "children": [
         {
           "canonical_id": "art_13.par_1",
@@ -2062,6 +2210,7 @@
           "text_sha256": "2c88211d991590fcccd33681f8736d70b121cd4dafe13123b444dca815d54ee8",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -2075,6 +2224,7 @@
           "text_sha256": "f5d0cf2be9379a99f6ad1bbababa0e7b419736071dd1780f892f505a9b94203d",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -2088,6 +2238,7 @@
           "text_sha256": "269b42719c4383a4dde3f8372ca8945efed23b40d8a3be7a204bd558cedd73cc",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": [
             {
               "canonical_id": "art_13.par_3.pt_a",
@@ -2100,6 +2251,7 @@
               "text_sha256": "db92285e9c9071b2ebe017486e97152627671ef24c900d6f642a95dc0d6e6e73",
               "amendment_markers": [],
               "partial": false,
+              "division": null,
               "children": []
             },
             {
@@ -2113,6 +2265,7 @@
               "text_sha256": "49c264192d8015a5634963b1ec637ef930774ccffcae858583f9b74f8555d82c",
               "amendment_markers": [],
               "partial": false,
+              "division": null,
               "children": [
                 {
                   "canonical_id": "art_13.par_3.pt_b.subpt_i",
@@ -2125,6 +2278,7 @@
                   "text_sha256": "e56a0113e7766227df584352bdd88d2862cf7b635c6d25469481feb13e2c0365",
                   "amendment_markers": [],
                   "partial": false,
+                  "division": null,
                   "children": []
                 },
                 {
@@ -2138,6 +2292,7 @@
                   "text_sha256": "ae614c93833f69bd129fe1d7f8d7820b423dad30b8d63cef2527384915e43497",
                   "amendment_markers": [],
                   "partial": false,
+                  "division": null,
                   "children": []
                 },
                 {
@@ -2151,6 +2306,7 @@
                   "text_sha256": "cbd0a56e6da6601807ecb8a5aa0828d8d4b075144e6ced9cb505f104ed79de05",
                   "amendment_markers": [],
                   "partial": false,
+                  "division": null,
                   "children": []
                 },
                 {
@@ -2164,6 +2320,7 @@
                   "text_sha256": "8530c45397da24278e595d47dc44da44cbaa192686caaced63376b35114115a2",
                   "amendment_markers": [],
                   "partial": false,
+                  "division": null,
                   "children": []
                 },
                 {
@@ -2177,6 +2334,7 @@
                   "text_sha256": "a24ed4e6897a6bb952ae0a176e6a5a1d2102222e11648ef667f2299d4414600e",
                   "amendment_markers": [],
                   "partial": false,
+                  "division": null,
                   "children": []
                 },
                 {
@@ -2190,6 +2348,7 @@
                   "text_sha256": "3873814f65e9fe9dbba936d084c730db4b24466395c21a8be244781450bcfb2c",
                   "amendment_markers": [],
                   "partial": false,
+                  "division": null,
                   "children": []
                 },
                 {
@@ -2203,6 +2362,7 @@
                   "text_sha256": "d48dab8c8fbc7275ae55783b83ba73e57bf22a1d25c4febc433230e66f7e5fd7",
                   "amendment_markers": [],
                   "partial": false,
+                  "division": null,
                   "children": []
                 }
               ]
@@ -2218,6 +2378,7 @@
               "text_sha256": "c2f376463939185d4916fe43ea7cf9e649c8bf678353e20907c87919059b2265",
               "amendment_markers": [],
               "partial": false,
+              "division": null,
               "children": []
             },
             {
@@ -2231,6 +2392,7 @@
               "text_sha256": "96d5d2a1952a7b2f75a24f1554275bf54e3a092fdbf93a3c999a389e8a5caf92",
               "amendment_markers": [],
               "partial": false,
+              "division": null,
               "children": []
             },
             {
@@ -2244,6 +2406,7 @@
               "text_sha256": "a533a3833b452ca6a6a0ccf021445c9051a00723ad6647db2f1a976460381b38",
               "amendment_markers": [],
               "partial": false,
+              "division": null,
               "children": []
             },
             {
@@ -2257,6 +2420,7 @@
               "text_sha256": "3cfb8376fcf60dc3eced5da5846b08d679947bf594c944bbae59ca24021b10b3",
               "amendment_markers": [],
               "partial": false,
+              "division": null,
               "children": []
             }
           ]
@@ -2274,6 +2438,7 @@
       "text_sha256": "6bbf5ed2e61d126e4e263ef00d5b0250ed4c4454b3fa772cb7bfad25df7f89c0",
       "amendment_markers": [],
       "partial": false,
+      "division": "cpt_III.sct_2",
       "children": [
         {
           "canonical_id": "art_14.par_1",
@@ -2286,6 +2451,7 @@
           "text_sha256": "0f58d9de45d9d2e06806d0dc0c58053c37bf2a2d4bdd4157a992b6870f8b6831",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -2299,6 +2465,7 @@
           "text_sha256": "7b0d4d5e796d1a0fed1ae58484a8c737b9fdbfea0e1d28ab9aa021df87325406",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -2312,6 +2479,7 @@
           "text_sha256": "b588bdd4ad8f96fe4366ef0759c46e5e6246388b0dd6824c4964431e152c827a",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": [
             {
               "canonical_id": "art_14.par_3.pt_a",
@@ -2324,6 +2492,7 @@
               "text_sha256": "4087b4cb57edc9e74fbc3d45224ca6eb161a8777a60f28471386fea343ce24b2",
               "amendment_markers": [],
               "partial": false,
+              "division": null,
               "children": []
             },
             {
@@ -2337,6 +2506,7 @@
               "text_sha256": "e62752e78d5ba49168a4e630bfae2ee7c7f8f364cbbaf6075d13faf4af6a1d99",
               "amendment_markers": [],
               "partial": false,
+              "division": null,
               "children": []
             }
           ]
@@ -2352,6 +2522,7 @@
           "text_sha256": "c4320f405bee04e97aa4b533fab9210c8ab1f8233c5963dec1b5721f9782c3de",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": [
             {
               "canonical_id": "art_14.par_4.pt_a",
@@ -2364,6 +2535,7 @@
               "text_sha256": "817910f3c428c4e0feca7dc5e953d8596e4f29e172a1d9fd9d7881f21547d30d",
               "amendment_markers": [],
               "partial": false,
+              "division": null,
               "children": []
             },
             {
@@ -2377,6 +2549,7 @@
               "text_sha256": "6dbe341ec053a0c23cde59d9ebf3c628bdcb8fcf21a8be10acdb506fd44ff6b5",
               "amendment_markers": [],
               "partial": false,
+              "division": null,
               "children": []
             },
             {
@@ -2390,6 +2563,7 @@
               "text_sha256": "507f59c40d52486b78ab48d01bf8a9d0584ae5b651fe44cd2856155145e4131f",
               "amendment_markers": [],
               "partial": false,
+              "division": null,
               "children": []
             },
             {
@@ -2403,6 +2577,7 @@
               "text_sha256": "f8e4a6712ef289e1dd97063739b497fee2e6f0a04500bb057448481daa48214f",
               "amendment_markers": [],
               "partial": false,
+              "division": null,
               "children": []
             },
             {
@@ -2416,6 +2591,7 @@
               "text_sha256": "8651e5e566ad1c5bd4a7b6595fd5c6edf0e4d6310e958c6a328ec7684e043969",
               "amendment_markers": [],
               "partial": false,
+              "division": null,
               "children": []
             }
           ]
@@ -2431,6 +2607,7 @@
           "text_sha256": "8f068766ac1ce9775cb5855447102bcb5adb9bb7dd25569107594e7770006d65",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         }
       ]
@@ -2446,6 +2623,7 @@
       "text_sha256": "5784f7d01cb16ba34a822855d640fb55c8ed54d53a458d72099c6475814b25bb",
       "amendment_markers": [],
       "partial": false,
+      "division": "cpt_III.sct_2",
       "children": [
         {
           "canonical_id": "art_15.par_1",
@@ -2458,6 +2636,7 @@
           "text_sha256": "82e34276ca8fcc7e5b78957ef0d0a871289b066df7a17a9eee03fa66dbcd3aaa",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -2471,6 +2650,7 @@
           "text_sha256": "8924018738486331d0ed2824624f3c4c80d72068d16dc6b6a7eb7d21d5261cb4",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -2484,6 +2664,7 @@
           "text_sha256": "dd49cba65a76c35868478e3e63fc227f2923d14fa61b3c17b82e501ea7293cdd",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -2497,6 +2678,7 @@
           "text_sha256": "dd80d11dac617501c29e587a7400fa63910107fa4e4cc72de3a0c20cd0dfdcda",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -2510,6 +2692,7 @@
           "text_sha256": "915b7ac88af310aed84c02d784f9e2626a9f5e315964f462c94b3ebf70200f11",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         }
       ]
@@ -2525,6 +2708,7 @@
       "text_sha256": "a24ce91ea66e43f107d75e32e0dee44725bd45a0bcff411458b6bf625e18ba56",
       "amendment_markers": [],
       "partial": false,
+      "division": "cpt_III.sct_3",
       "children": [
         {
           "canonical_id": "art_16.pt_a",
@@ -2537,6 +2721,7 @@
           "text_sha256": "bb2516654f2ffb5ff4c340988de588fc81153a6bef172063328484986b6e0a05",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -2550,6 +2735,7 @@
           "text_sha256": "61538015da56c895d507e70970b907df14601e6e27a533ce1213f2fa5dd6e413",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -2563,6 +2749,7 @@
           "text_sha256": "8632841a48ba17d57d0e95babf04aa550453b697121074ff7d5041a98beafb87",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -2576,6 +2763,7 @@
           "text_sha256": "17d19be837190a16b782dc5746e55f74de96dd8ace0aee4e88d29bae96f9d471",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -2589,6 +2777,7 @@
           "text_sha256": "fbed51a678ed943d9b595d37c773e1f27c93e578a1756558b3a3883ce1a8b751",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -2602,6 +2791,7 @@
           "text_sha256": "243f81485dfc67c10ccc77d77e7446350f758db28143cce6c4c43efbe9567af9",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -2615,6 +2805,7 @@
           "text_sha256": "39a68682d5be9fc43ec92642b9a3055132c77b3f5a0ccfd915eb380650486635",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -2628,6 +2819,7 @@
           "text_sha256": "bd805460182cec1916e0aa22c5de605e70c6f9d5cc4de0a33b9993aaa5039100",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -2641,6 +2833,7 @@
           "text_sha256": "0babe6245660ac7e77a74660dc49c65284530f26423b4a9e1b435a36c929a07d",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -2654,6 +2847,7 @@
           "text_sha256": "1565b15a402321ea4c332f27bc3e149c0de189fa58ed35ee59cc70dc7806ac70",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -2667,6 +2861,7 @@
           "text_sha256": "2d5a672f32cebbd0f18a03119d0c1117583dfe124dda55c24721505cd2804ab1",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -2680,6 +2875,7 @@
           "text_sha256": "87b10b5e927ee552b8153824c7da5c9c40fbf5190d5fafa420c731ce93e7da22",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         }
       ]
@@ -2695,6 +2891,7 @@
       "text_sha256": "8ca336a14e0317dae59631b477b3e021c89125c091038617828af646e16967b1",
       "amendment_markers": [],
       "partial": false,
+      "division": "cpt_III.sct_3",
       "children": [
         {
           "canonical_id": "art_17.par_1",
@@ -2707,6 +2904,7 @@
           "text_sha256": "cc2980b82c83251a08cbd1f7aec1d14a4f457b4ace5f95bec135d5a1105a81c8",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": [
             {
               "canonical_id": "art_17.par_1.pt_a",
@@ -2719,6 +2917,7 @@
               "text_sha256": "949a3056d3aa2a649d053715b39d4ff07e4dda2fbb5b201343dacf3f25f6584c",
               "amendment_markers": [],
               "partial": false,
+              "division": null,
               "children": []
             },
             {
@@ -2732,6 +2931,7 @@
               "text_sha256": "cf218a5fc8655c9ac446fefe051fa45706fc4cb66d0dd60f6fc94b2708110183",
               "amendment_markers": [],
               "partial": false,
+              "division": null,
               "children": []
             },
             {
@@ -2745,6 +2945,7 @@
               "text_sha256": "362589a0d9dd2233d900cb017cc0fd68882646d04f7f64d6312267ed9c89c96d",
               "amendment_markers": [],
               "partial": false,
+              "division": null,
               "children": []
             },
             {
@@ -2758,6 +2959,7 @@
               "text_sha256": "571586626b532c05b09f64f8b6b52f1ecddfecc7fa44ccfe8c3aef0b752dc53c",
               "amendment_markers": [],
               "partial": false,
+              "division": null,
               "children": []
             },
             {
@@ -2771,6 +2973,7 @@
               "text_sha256": "09312dce0010242d2db233a4be6bfa23c4d5c8c1ebadad7f2c3d8f40d40fe4b8",
               "amendment_markers": [],
               "partial": false,
+              "division": null,
               "children": []
             },
             {
@@ -2784,6 +2987,7 @@
               "text_sha256": "181d148dd2040c2da6caff97f9a00962f3552c940b864732c5732b354ac9198e",
               "amendment_markers": [],
               "partial": false,
+              "division": null,
               "children": []
             },
             {
@@ -2797,6 +3001,7 @@
               "text_sha256": "44fd9474b3001d5f1786a86a9818b0f0f9452b5e5fe2a8427e69c1c5bab6b9f6",
               "amendment_markers": [],
               "partial": false,
+              "division": null,
               "children": []
             },
             {
@@ -2810,6 +3015,7 @@
               "text_sha256": "6666e6c6c303ffc7e8461c06d469d3928ddff9b2f79025038d89b33d5e8f0c60",
               "amendment_markers": [],
               "partial": false,
+              "division": null,
               "children": []
             },
             {
@@ -2823,6 +3029,7 @@
               "text_sha256": "83a0efeb4196c4ee3a3edabfb73866d0f3969ad8ca4d99fc43ad8230f08cf7b1",
               "amendment_markers": [],
               "partial": false,
+              "division": null,
               "children": []
             },
             {
@@ -2836,6 +3043,7 @@
               "text_sha256": "4a8edb5a9893f8fe970cebe1884037830a44607b53dc2f5438cb7ebd7f0b0008",
               "amendment_markers": [],
               "partial": false,
+              "division": null,
               "children": []
             },
             {
@@ -2849,6 +3057,7 @@
               "text_sha256": "51ff840293f0a49b4646ec05a9161fa239e2bdb8c6817d01860214b60479de2d",
               "amendment_markers": [],
               "partial": false,
+              "division": null,
               "children": []
             },
             {
@@ -2862,6 +3071,7 @@
               "text_sha256": "bc18fb2905147950af3b16bb40e82833cbd5a27019361f598fa937a31646cb87",
               "amendment_markers": [],
               "partial": false,
+              "division": null,
               "children": []
             },
             {
@@ -2875,6 +3085,7 @@
               "text_sha256": "583305e2c6191eacea4fc359bb440651788b9b1757dcc629ba29db1f7de0c44b",
               "amendment_markers": [],
               "partial": false,
+              "division": null,
               "children": []
             }
           ]
@@ -2895,6 +3106,7 @@
             }
           ],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -2908,6 +3120,7 @@
           "text_sha256": "5bd42e504082c62319d9173ae965e3bd02879c38acbd6229f25adb1e8430521a",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -2921,6 +3134,7 @@
           "text_sha256": "96efd2c140c1960f5be0d304107c5a52c757a73c45f574877262edd5f0b25eae",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         }
       ]
@@ -2936,6 +3150,7 @@
       "text_sha256": "7742bba19d30763a536d96265f2f849137df00e9f7e0da5d25bf10973fdd8003",
       "amendment_markers": [],
       "partial": false,
+      "division": "cpt_XIII",
       "children": [
         {
           "canonical_id": "art_113.pt_a",
@@ -2953,6 +3168,7 @@
             }
           ],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -2966,6 +3182,7 @@
           "text_sha256": "ddb09e8f07b0070ccff5d65cccd8e7ecad2a6f396e7ecdbf1790ad40e1c05b6e",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -2984,6 +3201,7 @@
             }
           ],
           "partial": false,
+          "division": null,
           "children": [
             {
               "canonical_id": "art_113.pt_c.subpt_i",
@@ -3001,6 +3219,7 @@
                 }
               ],
               "partial": false,
+              "division": null,
               "children": []
             },
             {
@@ -3019,6 +3238,7 @@
                 }
               ],
               "partial": false,
+              "division": null,
               "children": []
             }
           ]
@@ -3039,6 +3259,7 @@
             }
           ],
           "partial": false,
+          "division": null,
           "children": []
         }
       ]
@@ -3054,6 +3275,7 @@
       "text_sha256": "3daec5ac948a629e0407502b09e96d0ac1c7ad22ccd4b6d44130b782af498de9",
       "amendment_markers": [],
       "partial": false,
+      "division": null,
       "children": [
         {
           "canonical_id": "anx_I.part_A",
@@ -3071,6 +3293,7 @@
             }
           ],
           "partial": false,
+          "division": null,
           "children": [
             {
               "canonical_id": "anx_I.pt_2",
@@ -3083,6 +3306,7 @@
               "text_sha256": "3a71dbbd9380f0b0268de4f054b63ada7ba260061714f712e2d5206940dcc370",
               "amendment_markers": [],
               "partial": false,
+              "division": null,
               "children": []
             },
             {
@@ -3096,6 +3320,7 @@
               "text_sha256": "aed92cb01b1dac12a095079c208cc9103c534a490a93ec03262ac4c46ebbf1c2",
               "amendment_markers": [],
               "partial": false,
+              "division": null,
               "children": []
             },
             {
@@ -3109,6 +3334,7 @@
               "text_sha256": "62a350fd70c06036af3ab1d2e46d7e380595daffe11daec578b68ca1439c96d6",
               "amendment_markers": [],
               "partial": false,
+              "division": null,
               "children": []
             },
             {
@@ -3122,6 +3348,7 @@
               "text_sha256": "02f80eab6b1193bace583b87a86bcd9cd825702faf6a343a6b905589a257db21",
               "amendment_markers": [],
               "partial": false,
+              "division": null,
               "children": []
             },
             {
@@ -3135,6 +3362,7 @@
               "text_sha256": "b8c28317975091f86e27180c74aceb14785a36b3c2cc045e6b073b58dfdd186b",
               "amendment_markers": [],
               "partial": false,
+              "division": null,
               "children": []
             },
             {
@@ -3148,6 +3376,7 @@
               "text_sha256": "eff84b9879b7ceef2ced68bf3fd4371abb5b54b260c774c0499608e101086010",
               "amendment_markers": [],
               "partial": false,
+              "division": null,
               "children": []
             },
             {
@@ -3161,6 +3390,7 @@
               "text_sha256": "c99454a0d25952d5e00e898a2b5c562a53828e3af054253d722a994d00eff056",
               "amendment_markers": [],
               "partial": false,
+              "division": null,
               "children": []
             },
             {
@@ -3174,6 +3404,7 @@
               "text_sha256": "b95558eff6915d13c796c07488e9d127f98c5e0ddd63a2a7ec713e1ba8475830",
               "amendment_markers": [],
               "partial": false,
+              "division": null,
               "children": []
             },
             {
@@ -3187,6 +3418,7 @@
               "text_sha256": "9f13cd4c3825e438ca01cd0a6d02ea4f4411a6bb81c0bbe68830706a6044de3b",
               "amendment_markers": [],
               "partial": false,
+              "division": null,
               "children": []
             },
             {
@@ -3200,6 +3432,7 @@
               "text_sha256": "2ac3bd20058a00a6b6ddfe5000d80b8e099eb41384cd108e5e965229d0fcc18b",
               "amendment_markers": [],
               "partial": false,
+              "division": null,
               "children": []
             },
             {
@@ -3213,6 +3446,7 @@
               "text_sha256": "1d3ed109328922e6f4d825ba98e5451a3166006a78576f436631f9f01a1922b9",
               "amendment_markers": [],
               "partial": false,
+              "division": null,
               "children": []
             }
           ]
@@ -3228,6 +3462,7 @@
           "text_sha256": "9c13c2099ba48e7dddedeca79951068163dd527c922260328b37b334426a7a8f",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": [
             {
               "canonical_id": "anx_I.pt_13",
@@ -3240,6 +3475,7 @@
               "text_sha256": "7bd88f935ceb85e6c4845fd65ea24d57bf10e9f74b26097763b191f1855b85f0",
               "amendment_markers": [],
               "partial": false,
+              "division": null,
               "children": []
             },
             {
@@ -3253,6 +3489,7 @@
               "text_sha256": "604f92f6f2b180ad09fb9abd1f76ed667b7282734765e1a97e8598eb2319f007",
               "amendment_markers": [],
               "partial": false,
+              "division": null,
               "children": []
             },
             {
@@ -3266,6 +3503,7 @@
               "text_sha256": "f1517a23bd0114d0dba1390d31247f442817bf3efda89f34a6c23617ab1bcd4e",
               "amendment_markers": [],
               "partial": false,
+              "division": null,
               "children": []
             },
             {
@@ -3279,6 +3517,7 @@
               "text_sha256": "51b470b5fbe429e3ed2df341eefb6def932936f49946a7efa31c19cbe5cca1c4",
               "amendment_markers": [],
               "partial": false,
+              "division": null,
               "children": []
             },
             {
@@ -3292,6 +3531,7 @@
               "text_sha256": "9cd66ba92d1b1851a300ba551b636760066b4b26941048740d6b0b8b3a660963",
               "amendment_markers": [],
               "partial": false,
+              "division": null,
               "children": []
             },
             {
@@ -3305,6 +3545,7 @@
               "text_sha256": "8434c08fc05a2a4d721270bbccaa03bffe35a145d80038752113767280e2c113",
               "amendment_markers": [],
               "partial": false,
+              "division": null,
               "children": []
             },
             {
@@ -3318,6 +3559,7 @@
               "text_sha256": "849b54d54de22e0f8d3805d33d28c8ef3b25f9fec5402bd4aa3963a2446d5ac7",
               "amendment_markers": [],
               "partial": false,
+              "division": null,
               "children": []
             },
             {
@@ -3331,6 +3573,7 @@
               "text_sha256": "fa3804a58e499c4c55cb7e8f8c22e955d81533345b0daa44a30841ee970aca29",
               "amendment_markers": [],
               "partial": false,
+              "division": null,
               "children": []
             },
             {
@@ -3349,6 +3592,7 @@
                 }
               ],
               "partial": false,
+              "division": null,
               "children": []
             }
           ]
@@ -3366,6 +3610,7 @@
       "text_sha256": "84acd85840edd05e4036c9e1e6f8aa3f036fd1b5a7f3317a23a2ee5667c4d80e",
       "amendment_markers": [],
       "partial": false,
+      "division": null,
       "children": [
         {
           "canonical_id": "anx_IV.sec_1",
@@ -3378,6 +3623,7 @@
           "text_sha256": "9d2821970d27c2c41abe0dde0ae77d55b68fcf19e88ec2e556d0a929168a3391",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": [
             {
               "canonical_id": "anx_IV.sec_1.pt_a",
@@ -3390,6 +3636,7 @@
               "text_sha256": "bc09ae8eea21c1f7a0897f03d26c71a988a95c2fe41853a568c1d02101ce8190",
               "amendment_markers": [],
               "partial": false,
+              "division": null,
               "children": []
             },
             {
@@ -3403,6 +3650,7 @@
               "text_sha256": "cd91d9bdd16a9fea446d2895f62f56467ccd1b059af197adc9d7f926aa7eff52",
               "amendment_markers": [],
               "partial": false,
+              "division": null,
               "children": []
             },
             {
@@ -3416,6 +3664,7 @@
               "text_sha256": "6782a210392ac8db9c4b086b87c817f20bfffea8ec963841d56385c6cc168b8b",
               "amendment_markers": [],
               "partial": false,
+              "division": null,
               "children": []
             },
             {
@@ -3429,6 +3678,7 @@
               "text_sha256": "e2d290f91e1e99adaf7b99f9dcd514b331aa9d0a02bb66082d6a834ebd8b123e",
               "amendment_markers": [],
               "partial": false,
+              "division": null,
               "children": []
             },
             {
@@ -3442,6 +3692,7 @@
               "text_sha256": "b7c0b7e7da82cb0d379b12ad025fcd175f3ef3558875282735c2c762564ff2e2",
               "amendment_markers": [],
               "partial": false,
+              "division": null,
               "children": []
             },
             {
@@ -3455,6 +3706,7 @@
               "text_sha256": "cf9963b8ce8daa8e596f7d650fb847ee3c50817df4249897d273168faf755cc9",
               "amendment_markers": [],
               "partial": false,
+              "division": null,
               "children": []
             },
             {
@@ -3468,6 +3720,7 @@
               "text_sha256": "cc4a22d96b9aac07932d1186dacc458faa25a4a68d552366b1bca51553ce79f3",
               "amendment_markers": [],
               "partial": false,
+              "division": null,
               "children": []
             },
             {
@@ -3481,6 +3734,7 @@
               "text_sha256": "9c7fe01448b4c8d18c0986a2a69db4f42ff46f82200380144c91b417a9971420",
               "amendment_markers": [],
               "partial": false,
+              "division": null,
               "children": []
             }
           ]
@@ -3496,6 +3750,7 @@
           "text_sha256": "ffe6686a6d9354347dfcd7979d609dd3b74fb906ac18236c2f2511828a454a5a",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": [
             {
               "canonical_id": "anx_IV.sec_2.pt_a",
@@ -3508,6 +3763,7 @@
               "text_sha256": "ceb06bb881a985e8f2df25fdb00f42dec271016db6e19505675935c83bf11c15",
               "amendment_markers": [],
               "partial": false,
+              "division": null,
               "children": []
             },
             {
@@ -3521,6 +3777,7 @@
               "text_sha256": "674903b4522ff0016c58d34c96481ffed28b40bd2dbf5571194c2fdc5a838f88",
               "amendment_markers": [],
               "partial": false,
+              "division": null,
               "children": []
             },
             {
@@ -3534,6 +3791,7 @@
               "text_sha256": "4c538c7e5b63ed82ae3ac79ed1d40c20ac36eb8a49aa58a2bd0f11bd63a85041",
               "amendment_markers": [],
               "partial": false,
+              "division": null,
               "children": []
             },
             {
@@ -3547,6 +3805,7 @@
               "text_sha256": "b682d1825502afe9748f1c5dc41b5fb6dc3346e075445699a8ed42853dddfdad",
               "amendment_markers": [],
               "partial": false,
+              "division": null,
               "children": []
             },
             {
@@ -3560,6 +3819,7 @@
               "text_sha256": "08098637ae04ac0fb0896123d250096ab8422403094aa63afa00c7296e0c3425",
               "amendment_markers": [],
               "partial": false,
+              "division": null,
               "children": []
             },
             {
@@ -3573,6 +3833,7 @@
               "text_sha256": "dea5ad09129409104c0b390a031be20e3f0471fd5e367d446f85c103fa8b57b7",
               "amendment_markers": [],
               "partial": false,
+              "division": null,
               "children": []
             },
             {
@@ -3586,6 +3847,7 @@
               "text_sha256": "0f3c8a39e1b9133118725db144b99da5f4f355022b000e923941fdd380d4a6f9",
               "amendment_markers": [],
               "partial": false,
+              "division": null,
               "children": []
             },
             {
@@ -3599,6 +3861,7 @@
               "text_sha256": "c9b8bcccea03293bf476f59a23c71549b4eab1c374c405ebc25e22137d88b946",
               "amendment_markers": [],
               "partial": false,
+              "division": null,
               "children": []
             }
           ]
@@ -3614,6 +3877,7 @@
           "text_sha256": "49f273930b12b80def48a7c35e94bd0c435fd5da393f3e2fd5a77dfafa6cb568",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -3627,6 +3891,7 @@
           "text_sha256": "7d6cda6fe8ea40524e5504bf8263d8fcf034fd8681b180a913a81688bfe00244",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -3640,6 +3905,7 @@
           "text_sha256": "e4031458ebec950bee9efef417eac57201e37f8ad33e1cdc92cc7bedba4dec68",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -3653,6 +3919,7 @@
           "text_sha256": "7e8f86eb825c7293e3f80d1493242bc39009e9ee7c4b625cc32616f482f8af8f",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -3666,6 +3933,7 @@
           "text_sha256": "a17b49a76a8c8cf1222c07a1f14fd224c9d67bd093c1a7672061c8c50782963b",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -3679,6 +3947,7 @@
           "text_sha256": "a031756283e2ea99e38221e54863ad45d8b6b2c3b7b46b7e1e53a43e519904d4",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         },
         {
@@ -3692,6 +3961,7 @@
           "text_sha256": "02c92916a9e67bc79d950374e9a66f9edee69b8de4f601a7d531bc88ab00dc09",
           "amendment_markers": [],
           "partial": false,
+          "division": null,
           "children": []
         }
       ]
