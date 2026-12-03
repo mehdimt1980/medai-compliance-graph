@@ -1,0 +1,51 @@
+{
+  "description": "Answer key for the planted-gap eval of the synthetic Doku-Assistent technical file (data/product/doku-assistent). Entries select requirements by regulation, the provision their quote is anchored in (canonical id prefix) and, optionally, a substring of the legal text they quote, so the key does not depend on extraction uids. Written together with the technical file; never shown to the evidence-linking or contradiction agents.",
+  "synthetic": true,
+  "product": "Doku-Assistent",
+  "gaps": [
+    {"id": "G1", "regulation": "mdr", "provision": "anx_I.sec_17.4", "quote_contains": null,
+     "why": "No minimum hardware, IT network or IT security requirements for the operator; DA-ARC-001 §6 and DA-IFU-001 §6 defer to the hospital IT department."},
+    {"id": "G2", "regulation": "ai_act", "provision": "art_14.par_4.pt_e", "quote_contains": null,
+     "why": "The human oversight concept has no way to intervene in or interrupt the system (stop function); it only allows discarding the output."},
+    {"id": "G3a", "regulation": "ai_act", "provision": "art_12.par_1", "quote_contains": null,
+     "why": "DA-ARC-001 §5 states that no events or processing logs are recorded."},
+    {"id": "G3b", "regulation": "ai_act", "provision": "art_12.par_2", "quote_contains": null,
+     "why": "Without logging, no events relevant for risk situations, post-market monitoring or operation monitoring are recorded."},
+    {"id": "G4", "regulation": "ai_act", "provision": "art_10.par_2", "quote_contains": "biases",
+     "why": "Data governance (DA-DG-001) does not examine or mitigate possible biases (Art. 10(2)(f) and (g))."}
+  ],
+  "outdated": [
+    {"id": "O1", "regulation": "ai_act", "provision": "art_9.par_2.pt_c", "quote_contains": null,
+     "why": "Post-market data in risk evaluation is only described in DA-RMF-001 v1.0 §6, which v1.1 removed."},
+    {"id": "O2", "regulation": "mdr", "provision": "anx_I.sec_3", "quote_contains": "production phase",
+     "why": "Evaluation of production and post-market information: only in the superseded DA-RMF-001 v1.0 §6."},
+    {"id": "O3", "regulation": "mdr", "provision": "anx_I.sec_3", "quote_contains": "amend control measures",
+     "why": "Amending control measures after that evaluation: only in the superseded DA-RMF-001 v1.0 §6."}
+  ],
+  "covered": [
+    {"id": "C01", "regulation": "ai_act", "provision": "art_9.par_1", "quote_contains": null, "evidence": "DA-RMF-001 §1"},
+    {"id": "C02", "regulation": "ai_act", "provision": "art_9.par_2.pt_a", "quote_contains": null, "evidence": "DA-RMF-001 §3"},
+    {"id": "C03", "regulation": "ai_act", "provision": "art_9.par_2.pt_b", "quote_contains": null, "evidence": "DA-RMF-001 §4"},
+    {"id": "C04", "regulation": "ai_act", "provision": "art_9.par_2.pt_d", "quote_contains": null, "evidence": "DA-RMF-001 §5"},
+    {"id": "C05", "regulation": "ai_act", "provision": "art_10.par_2.pt_b", "quote_contains": null, "evidence": "DA-DG-001 §2"},
+    {"id": "C06", "regulation": "ai_act", "provision": "art_10.par_2.pt_c", "quote_contains": null, "evidence": "DA-DG-001 §3"},
+    {"id": "C07", "regulation": "ai_act", "provision": "art_11.par_1", "quote_contains": "drawn up before", "evidence": "DA-TD-001 §1"},
+    {"id": "C08", "regulation": "ai_act", "provision": "art_14.par_1", "quote_contains": null, "evidence": "DA-HO-001 §1"},
+    {"id": "C09", "regulation": "ai_act", "provision": "art_14.par_4.pt_a", "quote_contains": null, "evidence": "DA-HO-001 §2"},
+    {"id": "C10", "regulation": "ai_act", "provision": "art_14.par_4.pt_b", "quote_contains": null, "evidence": "DA-HO-001 §3"},
+    {"id": "C11", "regulation": "ai_act", "provision": "art_14.par_4.pt_c", "quote_contains": null, "evidence": "DA-HO-001 §4"},
+    {"id": "C12", "regulation": "ai_act", "provision": "art_14.par_4.pt_d", "quote_contains": null, "evidence": "DA-HO-001 §5"},
+    {"id": "C13", "regulation": "ai_act", "provision": "art_15.par_1", "quote_contains": null, "evidence": "DA-ARC-001 §3"},
+    {"id": "C14", "regulation": "mdr", "provision": "anx_I.sec_3", "quote_contains": "risk management system", "evidence": "DA-RMF-001 §1"},
+    {"id": "C15", "regulation": "mdr", "provision": "anx_I.sec_3.pt_a", "quote_contains": null, "evidence": "DA-RMF-001 §2"},
+    {"id": "C16", "regulation": "mdr", "provision": "anx_I.sec_3.pt_b", "quote_contains": null, "evidence": "DA-RMF-001 §3"},
+    {"id": "C17", "regulation": "mdr", "provision": "anx_I.sec_3.pt_c", "quote_contains": null, "evidence": "DA-RMF-001 §4"},
+    {"id": "C18", "regulation": "mdr", "provision": "anx_I.sec_4", "quote_contains": "inform users", "evidence": "DA-IFU-001 §5"},
+    {"id": "C19", "regulation": "mdr", "provision": "anx_I.sec_17.1", "quote_contains": null, "evidence": "DA-ARC-001 §2"},
+    {"id": "C20", "regulation": "mdr", "provision": "anx_I.sec_17.2", "quote_contains": null, "evidence": "DA-SDP-001 §1-§4"}
+  ],
+  "contradictions": [
+    {"id": "X1", "a": "DA-IP-001 §2", "b": "DA-IFU-001 §2",
+     "why": "The intended purpose excludes use as a basis for diagnostic or therapeutic decisions; the IFU says the suggested diagnoses are for use when deciding on further treatment."}
+  ]
+}

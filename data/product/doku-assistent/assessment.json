@@ -1,0 +1,34 @@
+{
+  "id": "ASM-DA-001",
+  "synthetic": true,
+  "product": "Doku-Assistent",
+  "question": "Which AI Act and MDR requirements must the Doku-Assistent technical file evidence for the assessed topics, and where is evidence missing, outdated or contradictory?",
+  "assumptions": [
+    "A1: The intended purpose is the one stated in DA-IP-001 §2: documentation support with ICD-10-GM code proposals, not a basis for diagnostic or therapeutic decisions.",
+    "A2: The manufacturer's qualification of the software as a medical device of class IIa (DA-IP-001 §5) is taken as given. MDR qualification and classification rules (Art. 2, Annex VIII) are not ingested, so this is not verified here.",
+    "A3: Following A2, the device's conformity assessment under the MDR involves a notified body. This is an assumption, not verified against ingested provisions."
+  ],
+  "reasoning": [
+    {
+      "text": "Under AI Act Art. 6(1), an AI system that is itself a product covered by the Union harmonisation legislation in Annex I and that must undergo third-party conformity assessment under it is high-risk. Annex I point 11 lists Regulation (EU) 2017/745. With A2 and A3, Doku-Assistent meets both conditions.",
+      "cites": ["ai_act:art_6.par_1.pt_a", "ai_act:art_6.par_1.pt_b", "ai_act:anx_I.pt_11", "section:DA-IP-001@1.0#5"]
+    },
+    {
+      "text": "The provider of a high-risk AI system must ensure compliance with Chapter III Section 2 (Art. 16(a)); the manufacturer must ensure the device is designed and manufactured in accordance with the MDR (Art. 10(1)).",
+      "cites": ["ai_act:art_16.pt_a", "mdr:art_10.par_1"]
+    },
+    {
+      "text": "For AI systems classified as high-risk pursuant to Art. 6(1) and Annex I, the stored text of Art. 113 point (c)(ii) (as amended by Regulation (EU) 2026/1744) gives the date from which Chapter III Sections 1-3 apply.",
+      "cites": ["ai_act:art_113.pt_c.subpt_ii"]
+    },
+    {
+      "text": "The conclusion depends on A1. A different intended purpose (for example one that supports treatment decisions) could change the qualification and the classification; a contradiction about the intended purpose inside the technical file therefore undermines the assessment itself.",
+      "cites": ["section:DA-IP-001@1.0#2"]
+    }
+  ],
+  "conclusion": "If assumptions A1-A3 hold, Doku-Assistent is assessed as a high-risk AI system under AI Act Art. 6(1), and the requirements of the assessed provisions below apply to its provider (AI Act) and manufacturer (MDR). This is a reasoned assessment for a research prototype, not a legal determination.",
+  "scope": {
+    "ai_act": ["art_9.par_1", "art_9.par_2", "art_9.par_5", "art_10.par_2", "art_11.par_1", "art_12.par_1", "art_12.par_2", "art_13.par_1", "art_14.par_1", "art_14.par_4", "art_15.par_1", "art_15.par_5"],
+    "mdr": ["anx_I.sec_1", "anx_I.sec_3", "anx_I.sec_4", "anx_I.sec_17.1", "anx_I.sec_17.2", "anx_I.sec_17.4"]
+  }
+}
