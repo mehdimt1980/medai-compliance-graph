@@ -39,10 +39,12 @@ and the code revision.
 | | Citations grounded in the run's own tool calls | 17/17 | 16/17, 16/17, 17/17 |
 | | Graph unchanged after the run | yes | yes (every run) |
 | [Retrieval](#5-retrieval-semantic_search) | Requirement targets in the top 10 (hybrid vs old full-text search) | 9/10 vs 6/10 (no LLM) | – |
+| [Document import](#6-document-import) | Section texts identical after Word / PDF round trip | 49/49 / 49/49 ³ (no LLM) | – |
 
 ¹ The gold set was drafted by the same model family, so this number is inflated by shared
 conventions.
 ² None of the 4 negatives was retrieved as a candidate, so the judge was never tested on them.
+³ After fixes made on this eval's first run (PDF then: 30/49), see section 6.
 
 ## 1. Requirement extraction
 
@@ -141,6 +143,29 @@ hybrid with reciprocal-rank fusion). No LLM is involved.
 than hybrid. "Doctors must not trust the generated text blindly" (target: automation bias,
 Art. 14(4)(b)) was missed by every method.
 
+## 6. Document import
+
+Report: [import round trip](results/2026-12-03_1326_import.md).
+
+**Setup.** Each of the 9 synthetic documents (49 sections) is rendered to Word, with a title,
+numbered headings, a running header and a page-number footer. LibreOffice then renders it to
+PDF. Both files are imported again with `cgraph product import`'s readers and compared section
+by section with the original. Text must be identical, because evidence quotes are verified
+against it.
+
+**Findings.**
+- Word: identical from the first run.
+- PDF: 30/49 texts identical on the first run. Three things went wrong:
+  - titles that wrapped onto a second line;
+  - running headers on one-page documents, where nothing repeats to identify them;
+  - words broken at a hyphen across lines.
+
+  After those fixes, 49/49 are identical. Because the fixes were made on this same set, the
+  final number is not an unbiased estimate.
+- A separate, messier document (nested headings, a table, a bullet list, an over-long section,
+  several pages) is checked in `tests/test_importers.py`. Real documents (scans, multi-column
+  layouts) remain untested.
+
 ## Reproducibility
 
 `scripts/rebuild_offline.sh` rebuilt the graph in a fresh clone, against an empty Neo4j and
@@ -164,7 +189,8 @@ without API keys, by replaying the committed answers. The evals were then re-run
   application dates (Art. 123), which are not ingested.
 - Conditional obligations ("SMEs that opt … shall") are extracted as plain duties.
 - The UI has unit tests and an app smoke test, but no user testing.
-- Real technical files. Everything here runs on a synthetic one.
+- Real technical files. Everything here runs on a synthetic one; the importers are tested on
+  machine-made Word and PDF files only.
 
 ## Reproduce
 
@@ -175,4 +201,5 @@ uv run cgraph product eval --evidence-run FILE --contradiction-run FILE   # anot
 uv run cgraph product eval-overlaps
 uv run cgraph agent eval --provider openai         # or --answers FILE --answers-model M
 uv run cgraph agent eval-retrieval
+uv run cgraph product eval-import                  # needs LibreOffice for the PDF half
 ```

@@ -43,6 +43,12 @@ project, with planted gaps, outdated evidence and one contradiction to test the 
   lost in superseded versions, the status on a date, AI Act ↔ MDR overlaps, and columns for
   the reviewer's decision, comment, owner and due date. Example:
   [`reports/traceability_ASM-DA-001_2026-12-03.xlsx`](reports/traceability_ASM-DA-001_2026-12-03.xlsx).
+- **Real documents.** `cgraph product import` reads Word, PDF, Markdown and plain-text files,
+  splits them at headings without changing the wording (quotes are verified against it), and
+  records the source file's hash and each section's pages or paragraphs. Real documents are
+  only accepted from the git-ignored `data/private/` folder or from outside the repository,
+  and products are kept apart in the graph: one product's sections never count as evidence for
+  another product's assessment.
 - **UI.** A Streamlit app for the gap analysis, the graph view of each requirement, what-if
   comparisons, search, the agent and link review.
 
@@ -128,9 +134,14 @@ second model family (OpenAI `gpt-6-luna`):
 | `semantic_search`, hybrid (default) | 9/10 / 0.55 | 6/6 / 0.73 |
 | `semantic_search`, embeddings only | 9/10 / 0.42 | 6/6 / 0.88 |
 
+| Document import round trip (synthetic file → Word / PDF → import) | Word | PDF |
+|---|---:|---:|
+| Section texts identical (49 sections, 9 documents) | 49/49 | 49/49 ³ |
+
 ¹ Same model family as the gold set, so inflated. The sets are small (one item is 5–9
 points), and the technical file is synthetic. These numbers show that the pipeline works; they
 do not estimate accuracy on real technical files.
+³ After fixing what the first run found (30/49); see [`evals/REPORT.md`](evals/REPORT.md).
 
 ## Quick start
 
@@ -171,6 +182,19 @@ uv run cgraph agent ask "Which provision requires a stop button?" --provider ope
 uv run cgraph agent eval --provider openai
 uv run cgraph mcp                                                 # MCP over stdio, see docs/mcp.md
 ```
+
+**Your own documents** (kept out of git under `data/private/`):
+
+```bash
+uv run cgraph product import RMF.pdf --product "Acme Monitor" --doc-key AM-RMF-001 \
+  --version 2.0 --valid-from 2026-05-01 --doc-type risk_management
+# check the printed sections, write data/private/acme-monitor/assessment.json
+# (assumptions, scope; "synthetic": false), then:
+CGRAPH_PRODUCT_DIR=data/private/acme-monitor uv run cgraph product load
+```
+
+Evidence linking and the gap analysis then need a model (`--provider`) or answers from an
+agent session (`--export` / `--answers`), and `CGRAPH_ASSESSMENT_ID` set to the new assessment.
 
 The UI is read-only by default. The Review page's buttons write review events to the graph and
 are enabled with `CGRAPH_UI_ALLOW_REVIEW=true`. The UI binds to `localhost`.
@@ -230,6 +254,9 @@ More detail per phase: [`docs/phases.md`](docs/phases.md). MCP setup and securit
   clean-clone rebuild the stored embeddings were identical, but 3 of 160 overlap candidate
   pairs and two retrieval-eval ranks differed. The extraction, planted-gap, overlap and agent
   evals reproduced exactly.
+- **Import limits.** No OCR for scanned PDFs. PDF headings are guessed from font size and
+  weight. Multi-column layouts, images, tracked changes and comments are not handled. Each
+  import prints its sections and any lines left out, for a human to check.
 - **English texts only.** The German versions of the regulations are not ingested yet.
 
 ## Repository layout

@@ -117,6 +117,12 @@ Status (2026-12-03): Phases 1-5 done.
   without API keys by replaying data/agent answers. Clean-clone test: all evals identical except
   HNSW effects (3/160 overlap candidates without recorded answer, two retrieval ranks shifted;
   embeddings bit-identical).
+- Real-document import: product/importers.py (docx/pdf/md/txt -> canonical markdown, text never
+  rewritten, source_location per section, provenance front matter, synthetic: false), only from
+  data/private/ (git-ignored) or outside the repo (documents.real_documents_allowed); products
+  isolated (evidence/contradiction candidates, statuses, carry-over, matrix, as-of documents scoped
+  by the assessment's Product; doc-id clash across products refused). Import round-trip eval
+  49/49 Word and PDF after fixes found by its first run (PDF 30/49 first).
 - Known weaknesses: an outdated requirement with a weak current "partial" link shows as
   partial, not outdated; retrieval misses (Art. 14(4)(d) evidence, P07 overlap pair); changed
   sections of superseded documents are only judged if retrieval surfaced them; conditional
@@ -136,7 +142,8 @@ src/compliance_graph/
   extraction/      requirement schema, verbatim-quote check, extractor
   review/          interactive review CLI
   evaluation/      gold loading, semantic matching, metrics, reports, planted-gap eval
-  product/         technical-file documents (versioned markdown) and Assessment
+  product/         technical-file documents (versioned markdown), importers (docx/pdf/md/txt),
+                   Assessment
   evidence/        embeddings + hybrid retrieval (Neo4j vector + full-text, RRF), judging
   analysis/        requirement statuses (covered/partial/outdated/gap/not_applicable, as of a
                    date), gap report, as-of answers
@@ -190,6 +197,8 @@ uv run cgraph product link-evidence --provider anthropic   # or --export / --ans
 uv run cgraph product find-contradictions --provider anthropic
 uv run cgraph product gap-report && uv run cgraph product eval
 uv run cgraph product export-matrix --as-of 2026-12-03   # Excel traceability matrix
+uv run cgraph product import FILE --product P --doc-key K --version V --valid-from D
+uv run cgraph product eval-import                        # Word/PDF round trip (LibreOffice)
 uv run cgraph law versions -r ai_act && uv run cgraph law rules
 uv run cgraph law asof --date 2027-09-01
 uv run cgraph product overlaps && uv run cgraph product eval-overlaps
