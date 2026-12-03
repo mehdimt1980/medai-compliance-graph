@@ -388,10 +388,11 @@ def _block(el: etree._Element, node: _Node, root: _Node, ctx: _Ctx) -> _Node | N
     if "modref" in cls:
         marker = ctx.read_marker(el)
         if marker is not None and marker.action == "DELETED":
-            # Records the gap; does not become the marker for the content that follows.
-            owner = _text_target(node, ctx)
-            owner.parts.append(_Deletion(marker))
-            owner.mark(marker)
+            # Records the gap where the marker sits (the container of the deleted item, e.g.
+            # the article), not on the open preceding paragraph; it does not become the
+            # marker for the content that follows.
+            node.parts.append(_Deletion(marker))
+            node.mark(marker)
         else:
             ctx.marker = marker
         return None

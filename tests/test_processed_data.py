@@ -50,8 +50,8 @@ def test_ai_act_article_9_numbering(ai_act: ParsedRegulationVersion) -> None:
 
 def test_ai_act_article_10_records_deleted_paragraph(ai_act: ParsedRegulationVersion) -> None:
     assert labels(ai_act, "art_10") == ["1.", "2.", "3.", "4.", "6."]
-    markers = {m.action for m in ai_act.find("art_10.par_4").amendment_markers}
-    assert "DELETED" in markers
+    assert "DELETED" in {m.action for m in ai_act.find("art_10").amendment_markers}
+    assert ai_act.find("art_10.par_4").amendment_markers == []
 
 
 def test_ai_act_scope_and_annexes(ai_act: ParsedRegulationVersion) -> None:

@@ -64,7 +64,8 @@ def test_deleted_paragraph_is_an_accepted_gap_and_amendments_are_recorded(root) 
     art = parse(root, "art_10")
     assert ids(art) == ["art_10.par_1", "art_10.par_2", "art_10.par_4"]
     par2, par4 = art.children[1], art.children[2]
-    assert [m.as_str() for m in par2.amendment_markers] == ["32026R1744:DELETED"]
+    assert par2.amendment_markers == []  # the deletion is not attributed to paragraph 2
+    assert "32026R1744:DELETED" in [m.as_str() for m in art.amendment_markers]
     assert [m.as_str() for m in par4.amendment_markers] == ["32026R1744:REPLACED"]
     assert art.children[0].amendment_markers == []
 
