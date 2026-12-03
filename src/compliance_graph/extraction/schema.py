@@ -42,9 +42,12 @@ class ExtractedRequirement(BaseModel):
     actor: Actor = Field(description="The party the requirement obliges, permits or addresses.")
     actor_explicit: bool = Field(
         description=(
-            "true if the quoted text itself names the obliged party; false if the text is "
-            "phrased on the product ('High-risk AI systems shall ...', 'Devices shall ...') and "
-            "the actor follows from the regulation's general responsibility rule."
+            "true if the provision text names the obliged party for this requirement, also "
+            "when it is named only in the introductory words of a list ('manufacturers "
+            "shall: (a) ...'); false if the text is phrased on the product or a document "
+            "('High-risk AI systems shall ...', 'Devices shall ...', 'The documentation shall "
+            "contain ...') and the actor follows from the regulation's general responsibility "
+            "rule."
         )
     )
     modality: Modality = Field(

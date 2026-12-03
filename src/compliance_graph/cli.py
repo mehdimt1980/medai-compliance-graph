@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from pathlib import Path
 from typing import Annotated
 
 import typer
@@ -172,6 +173,92 @@ def extract(
         for failed in record.failures:
             typer.echo(f"FAILED {failed.path}: {failed.error}", err=True)
         raise typer.Exit(1)
+
+
+def _embedder(settings):
+    from compliance_graph.evaluation.embeddings import E5Embedder
+
+    return E5Embedder(settings.embedding_model, cache_dir=settings.data_dir.parent / "models")
+
+
+@app.command("calibrate-matcher")
+def calibrate_matcher() -> None:
+    """Choose the semantic matching threshold on hand-labelled statement pairs."""
+    from compliance_graph.config import get_settings
+    from compliance_graph.evaluation.matching import calibrate, load_pairs, save_calibration
+
+    settings = get_settings()
+    gold_dir = settings.evals_dir / "gold"
+    calibration = calibrate(load_pairs(gold_dir), _embedder(settings))
+    path = save_calibration(calibration, gold_dir)
+    typer.echo(
+        f"τ = {calibration.threshold:.3f} (F1 {calibration.f1:.2f}, P {calibration.precision:.2f},"
+        f" R {calibration.recall:.2f}); lowest positive {calibration.min_positive_score:.3f}, "
+        f"highest negative {calibration.max_negative_score:.3f} -> {path.name}"
+    )
+
+
+@app.command("eval-extraction")
+def eval_extraction(
+    record: Annotated[
+        list[Path] | None,
+        typer.Option(help="Extraction run file(s); default: newest per regulation"),
+    ] = None,
+) -> None:
+    """Score extracted requirements against the gold set; writes a markdown report."""
+    import json
+    from datetime import UTC, datetime
+
+    from compliance_graph import ingest
+    from compliance_graph.config import get_settings
+    from compliance_graph.evaluation.gold import load_gold_set
+    from compliance_graph.evaluation.matching import load_calibration
+    from compliance_graph.evaluation.metrics import evaluate_provision, totals
+    from compliance_graph.evaluation.report import render_report
+    from compliance_graph.extraction.extractor import git_rev, load_record
+
+    settings = get_settings()
+    gold_dir = settings.evals_dir / "gold"
+    gold = load_gold_set(gold_dir)
+    calibration = load_calibration(gold_dir)
+    if calibration.embedding_model != settings.embedding_model:
+        raise typer.BadParameter("Threshold was calibrated for another embedding model.")
+
+    extractions = settings.data_dir / "extractions"
+    paths = record or []
+    if not paths:
+        for key in sorted({g.regulation for g in gold.provisions}):
+            candidates = sorted(extractions.glob(f"*-{key}-*.json"))
+            if not candidates:
+                raise typer.BadParameter(f"No extraction run for {key}; run `cgraph extract`.")
+            paths.append(candidates[-1])
+    records = {r.regulation_key: r for r in (load_record(p) for p in paths)}
+
+    embedder = _embedder(settings)
+    results = []
+    for g in gold.provisions:
+        run = records.get(g.regulation)
+        if run is None:
+            raise typer.BadParameter(f"No extraction run given for {g.regulation}")
+        version = ingest.load_processed(settings.processed_dir, run.celex)
+        results.append(evaluate_provision(g, version, run, embedder, calibration.threshold))
+
+    report = render_report(results, list(records.values()), gold, calibration, git_rev())
+    models = "+".join(sorted({r.model for r in records.values()}))
+    stamp = datetime.now(UTC).strftime("%Y-%m-%d_%H%M")
+    out_dir = settings.evals_dir / "results"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    base = out_dir / f"{stamp}_extraction_{models.replace('/', '_').replace(':', '_')}"
+    base.with_suffix(".md").write_text(report, encoding="utf-8")
+    base.with_suffix(".json").write_text(
+        json.dumps([r.model_dump() for r in results], ensure_ascii=False, indent=1) + "\n",
+        encoding="utf-8",
+    )
+    t = totals(results)
+    typer.echo(
+        f"P {t.precision:.2f}  R {t.recall:.2f}  F1 {t.f1:.2f}  "
+        f"actor {t.actor_accuracy}  modality {t.modality_accuracy}  -> {base.name}.md"
+    )
 
 
 @app.command()

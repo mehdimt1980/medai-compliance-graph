@@ -123,6 +123,7 @@ def test_extraction_retries_with_feedback_then_stores_provenance(version, tmp_pa
     record = run_extraction(version, SPEC, provider, tmp_path, max_retries=1, only=["art_9.par_1"])
     (unit,) = record.units
     assert unit.error is None and unit.attempts == 2
+    assert (unit.first_attempt_quotes, unit.first_attempt_verbatim) == (1, 0)
     (stored,) = unit.requirements
     assert stored.quoted_path == "Art. 9(1)"
     assert stored.quote_start == 0 and stored.quote_end == len(good)

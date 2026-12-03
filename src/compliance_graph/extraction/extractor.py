@@ -13,11 +13,16 @@ from pydantic import BaseModel
 
 from compliance_graph import prompts
 from compliance_graph.config import PROJECT_ROOT
-from compliance_graph.extraction.quotes import locate, narrowest_provision, quote_problems
+from compliance_graph.extraction.quotes import (
+    is_verbatim,
+    locate,
+    narrowest_provision,
+    quote_problems,
+)
 from compliance_graph.extraction.schema import ExtractionResult, requirement_uid
 from compliance_graph.extraction.units import ExtractionUnit, extraction_units
 from compliance_graph.graph.load import provision_uid
-from compliance_graph.llm import StructuredOutputError, call_structured
+from compliance_graph.llm import AttemptRecord, StructuredOutputError, call_structured
 from compliance_graph.parsing.model import ParsedRegulationVersion
 from compliance_graph.providers.base import LLMProvider, ProviderError
 from compliance_graph.sources.registry import RegulationSpec
@@ -51,6 +56,9 @@ class UnitOutcome(BaseModel):
     text_sha256: str
     cached: bool
     attempts: int
+    # Quote grounding before any feedback retry: how often the model copies verbatim unaided.
+    first_attempt_quotes: int = 0
+    first_attempt_verbatim: int = 0
     error: str | None = None
     requirements: list[StoredRequirement] = []
 
@@ -142,7 +150,7 @@ def extract_unit(
     provider: LLMProvider,
     *,
     max_retries: int,
-) -> tuple[ExtractionResult, int]:
+) -> tuple[ExtractionResult, list[AttemptRecord]]:
     implicit = f"the {spec.implicit_actor.actor}" if spec.implicit_actor else "the regulated party"
     system = prompts.render("extract_system", implicit_actor=implicit)
     user = prompts.render(
@@ -160,7 +168,20 @@ def extract_unit(
         max_retries=max_retries,
         check=lambda r: quote_problems(r, unit.text, unit.uid),
     )
-    return result.value, len(result.attempts)
+    return result.value, result.attempts
+
+
+def first_attempt_quote_stats(attempts: list[AttemptRecord], text: str) -> tuple[int, int]:
+    """(quotes, verbatim quotes) in the first answer, before any feedback."""
+    if not attempts:
+        return 0, 0
+    try:
+        data = json.loads(attempts[0].raw)
+        quotes = [r["source_quote"] for r in data["requirements"] if isinstance(r, dict)]
+    except (ValueError, KeyError, TypeError):
+        return 0, 0
+    quotes = [q for q in quotes if isinstance(q, str)]
+    return len(quotes), sum(1 for q in quotes if is_verbatim(q, text))
 
 
 def run_extraction(
@@ -209,14 +230,20 @@ def run_extraction(
                 if quote_problems(result, unit.text, unit.uid):
                     raise StructuredOutputError("cached result no longer matches the text", [])
                 outcome.cached, outcome.attempts = True, cached["attempts"]
+                outcome.first_attempt_quotes, outcome.first_attempt_verbatim = cached["first"]
             else:
-                result, outcome.attempts = extract_unit(
-                    unit, spec, provider, max_retries=max_retries
-                )
+                result, attempts = extract_unit(unit, spec, provider, max_retries=max_retries)
+                outcome.attempts = len(attempts)
+                first = first_attempt_quote_stats(attempts, unit.text)
+                outcome.first_attempt_quotes, outcome.first_attempt_verbatim = first
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_text(
                     json.dumps(
-                        {"result": result.model_dump(), "attempts": outcome.attempts},
+                        {
+                            "result": result.model_dump(),
+                            "attempts": outcome.attempts,
+                            "first": list(first),
+                        },
                         ensure_ascii=False,
                         indent=1,
                     ),
@@ -225,7 +252,10 @@ def run_extraction(
             outcome.requirements = _to_stored(result, unit, spec, version.celex)
         except (StructuredOutputError, ProviderError) as exc:
             outcome.error = str(exc)
-            outcome.attempts = outcome.attempts or len(getattr(exc, "attempts", []))
+            failed_attempts = getattr(exc, "attempts", [])
+            outcome.attempts = outcome.attempts or len(failed_attempts)
+            first = first_attempt_quote_stats(failed_attempts, unit.text)
+            outcome.first_attempt_quotes, outcome.first_attempt_verbatim = first
         record.units.append(outcome)
         if on_unit is not None:
             on_unit(outcome)

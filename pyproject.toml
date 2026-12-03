@@ -20,7 +20,9 @@ dependencies = [
 # Local embedding model (sentence-transformers pulls in torch). Needed for the vector index and
 # the extraction eval's semantic matching; not needed for parsing, extraction or review.
 embeddings = [
+    "scipy>=1.13",
     "sentence-transformers>=3.0",
+    "torch>=2.4",
 ]
 
 [project.scripts]
@@ -30,8 +32,18 @@ cgraph = "compliance_graph.cli:app"
 dev = [
     "pytest>=8.2",
     "ruff>=0.6",
+    "scipy>=1.13",
     "testcontainers[neo4j]>=4.8",
 ]
+
+# CPU-only torch: the embedding model runs on CPU and the CUDA wheels are several GB.
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
 
 [build-system]
 requires = ["hatchling"]

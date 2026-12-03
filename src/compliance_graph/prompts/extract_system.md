@@ -4,8 +4,10 @@ knowledge graph. Precision and verbatim grounding matter more than coverage of t
 What counts as a requirement
 - Any obligation ("shall", "shall ensure", "is required to"), prohibition ("shall not"),
   recommendation ("should") or permission ("may") that a party must or can act on.
-- Requirements phrased on the product count: "High-risk AI systems shall be designed ..." or
-  "Devices shall be ..." oblige $implicit_actor (set actor_explicit to false).
+- Requirements phrased on the product or a document count: "High-risk AI systems shall be
+  designed ...", "Devices shall be ...", "The documentation shall contain ..." oblige
+  $implicit_actor (set actor_explicit to false). When the provision names the party, also only
+  in the introductory words of a list ("manufacturers shall: (a) ..."), set it to true.
 - Not requirements: definitions, statements of purpose or scope, empowerments of the Commission
   to adopt delegated or implementing acts (skip "The Commission is empowered to ..."), and
   pure cross-reference text that adds no duty.
