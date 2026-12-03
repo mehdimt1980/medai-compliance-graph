@@ -1,0 +1,336 @@
+"""`cgraph product ...`: technical file, evidence linking, gap analysis (Phase 2)."""
+
+from __future__ import annotations
+
+import json
+from collections.abc import Callable
+from datetime import UTC, datetime
+from pathlib import Path
+from typing import Annotated, Any
+
+import typer
+
+product_app = typer.Typer(
+    help="Technical file, evidence linking and gap analysis for the assessed product.",
+    no_args_is_help=True,
+)
+
+ProviderOpt = Annotated[
+    str | None, typer.Option(help="anthropic or ollama (default: CGRAPH_PROVIDER)")
+]
+ExportOpt = Annotated[
+    Path | None, typer.Option(help="Only write the rendered prompts to this JSONL file")
+]
+AnswersOpt = Annotated[
+    Path | None, typer.Option(help="Replay answers from this JSON file (key -> answer)")
+]
+CheckOpt = Annotated[
+    Path | None,
+    typer.Option(help="With --answers: only validate them and write retry feedback here"),
+]
+SourceOpt = Annotated[str, typer.Option(help="Provider name recorded for replayed answers")]
+ModelOpt = Annotated[str | None, typer.Option(help="Model that produced the replayed answers")]
+
+
+def _settings():
+    from compliance_graph.config import get_settings
+
+    return get_settings()
+
+
+def _versions(settings) -> dict:
+    from compliance_graph import ingest
+    from compliance_graph.sources.registry import get_spec
+
+    out = {}
+    for key in ("ai_act", "mdr"):
+        celex = ingest.latest_processed(get_spec(key), settings.processed_dir)
+        if celex is None:
+            raise typer.BadParameter(f"Run `cgraph ingest -r {key}` first.")
+        out[key] = ingest.load_processed(settings.processed_dir, celex)
+    return out
+
+
+@product_app.command("load")
+def load() -> None:
+    """Load the technical file (all versions) and the assessment into Neo4j."""
+    from compliance_graph.config import PROJECT_ROOT
+    from compliance_graph.graph.db import open_driver
+    from compliance_graph.graph.product_load import load_technical_file as store
+    from compliance_graph.product.assessment import load_assessment, resolve, store_assessment
+    from compliance_graph.product.documents import load_technical_file
+
+    settings = _settings()
+    docs = load_technical_file(settings.product_dir, PROJECT_ROOT)
+    assessment = load_assessment(settings.product_dir / "assessment.json")
+    section_ids = {s.id for d in docs for s in d.sections}
+    cited_p, cited_s, scope = resolve(assessment, _versions(settings), section_ids)
+    with open_driver(settings) as driver:
+        stats = store(driver, settings.neo4j_database, docs)
+        store_assessment(driver, settings.neo4j_database, assessment, cited_p, cited_s, scope)
+    typer.echo(
+        f"Loaded {stats['documents']} documents / {stats['sections']} sections; assessment "
+        f"{assessment.id} cites {len(cited_p)} provisions and {len(cited_s)} sections, "
+        f"scope {len(scope)} provisions."
+    )
+
+
+@product_app.command("embed")
+def embed() -> None:
+    """Embed in-scope requirements and technical-file sections (stored in Neo4j)."""
+    from compliance_graph.cli import _embedder
+    from compliance_graph.evidence.candidates import embed_scope
+    from compliance_graph.graph.db import open_driver
+
+    settings = _settings()
+    with open_driver(settings) as driver:
+        stats = embed_scope(
+            driver, settings.neo4j_database, settings.assessment_id, _embedder(settings)
+        )
+    typer.echo(f"Embedded {stats}")
+
+
+def _run_judging(
+    name: str,
+    tasks: list,
+    prompt_names: tuple[str, ...],
+    *,
+    provider: str | None,
+    export: Path | None,
+    answers: Path | None,
+    check: Path | None,
+    answers_source: str,
+    answers_model: str | None,
+    store: Callable[[Any, list], dict],
+) -> None:
+    from compliance_graph import prompts
+    from compliance_graph.evidence.judging import RunInfo
+    from compliance_graph.extraction.extractor import git_rev
+    from compliance_graph.providers import make_provider
+    from compliance_graph.tasks import check_answers, export_tasks, run_tasks
+
+    settings = _settings()
+    if export is not None:
+        typer.echo(f"Wrote {export_tasks(tasks, export)} {name} prompts to {export}")
+        return
+    if check is not None:
+        if answers is None:
+            raise typer.BadParameter("--check needs --answers")
+        feedback = check_answers(tasks, json.loads(answers.read_text(encoding="utf-8")))
+        failing = {k: v for k, v in feedback.items() if v is not None}
+        check.write_text(json.dumps(failing, ensure_ascii=False, indent=2) + "\n", "utf-8")
+        missing = sum(1 for v in failing.values() if v == "missing")
+        typer.echo(
+            f"{len(tasks)} tasks: {len(failing) - missing} failing, {missing} missing -> {check}"
+        )
+        return
+    if answers is not None:
+        from compliance_graph.providers.replay_provider import ReplayProvider
+
+        if not answers_model:
+            raise typer.BadParameter("--answers-model is required with --answers")
+        llm = ReplayProvider.from_file(answers, name=answers_source, model=answers_model)
+    else:
+        llm = make_provider(settings, provider)
+
+    started = datetime.now(UTC)
+    prompt_sha = prompts.fingerprint(*prompt_names)
+    run = RunInfo(
+        run_id=f"{started:%Y%m%dT%H%M%SZ}-{name}-{prompt_sha[:6]}",
+        task=name,
+        provider=llm.name,
+        model=llm.model,
+        prompt_sha=prompt_sha,
+        git_rev=git_rev(),
+        started_at=started,
+    )
+    typer.echo(f"Judging {len(tasks)} {name} tasks with {llm.name}:{llm.model}")
+    outcomes = run_tasks(tasks, llm, settings.cache_dir, name, max_retries=settings.max_retries)
+    out_dir = settings.data_dir / "judgements"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    record = {
+        **run.model_dump(mode="json"),
+        "outcomes": [
+            {
+                "key": o.key,
+                "value": o.value.model_dump() if o.value is not None else None,
+                "attempts": o.attempts,
+                "cached": o.cached,
+                "first_attempt_valid": o.first_attempt_valid,
+                "error": o.error,
+            }
+            for o in outcomes
+        ],
+    }
+    path = out_dir / f"{run.run_id}__{llm.model.replace('/', '_').replace(':', '_')}.json"
+    path.write_text(json.dumps(record, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    stats = store(run, outcomes)
+    failed = [o for o in outcomes if o.error]
+    first_ok = sum(o.first_attempt_valid for o in outcomes)
+    typer.echo(
+        f"{stats}; first attempt valid {first_ok}/{len(outcomes)}, failed {len(failed)} -> "
+        f"{path.relative_to(settings.data_dir.parent)}"
+    )
+    for o in failed:
+        typer.echo(f"FAILED {o.key}: {o.error}", err=True)
+    if failed:
+        raise typer.Exit(1)
+
+
+@product_app.command("link-evidence")
+def link_evidence(
+    k: Annotated[int, typer.Option(help="Candidate sections per requirement")] = 5,
+    provider: ProviderOpt = None,
+    export: ExportOpt = None,
+    answers: AnswersOpt = None,
+    check: CheckOpt = None,
+    answers_source: SourceOpt = "claude-code-agent",
+    answers_model: ModelOpt = None,
+) -> None:
+    """Propose EVIDENCES links: vector candidates, then an LLM judgement per requirement."""
+    from compliance_graph.evidence.candidates import evidence_candidates
+    from compliance_graph.evidence.judging import (
+        EVIDENCE_PROMPTS,
+        evidence_links,
+        evidence_task,
+        store_evidence,
+    )
+    from compliance_graph.graph.db import open_driver
+
+    settings = _settings()
+    product = settings.product_dir.name
+    with open_driver(settings) as driver:
+        db = settings.neo4j_database
+        candidates = evidence_candidates(driver, db, settings.assessment_id, k)
+        if not candidates:
+            raise typer.BadParameter("No in-scope requirements: run `product load` and `embed`.")
+        tasks = [evidence_task(c, _product_name(driver, db, product)) for c in candidates]
+        _run_judging(
+            "evidence",
+            tasks,
+            EVIDENCE_PROMPTS,
+            provider=provider,
+            export=export,
+            answers=answers,
+            check=check,
+            answers_source=answers_source,
+            answers_model=answers_model,
+            store=lambda run, outcomes: store_evidence(
+                driver, db, run, outcomes, evidence_links(candidates, outcomes)
+            ),
+        )
+
+
+@product_app.command("find-contradictions")
+def find_contradictions(
+    per_section: Annotated[int, typer.Option(help="Most similar sections to check")] = 3,
+    min_score: Annotated[float, typer.Option(help="Minimum similarity of a pair")] = 0.0,
+    provider: ProviderOpt = None,
+    export: ExportOpt = None,
+    answers: AnswersOpt = None,
+    check: CheckOpt = None,
+    answers_source: SourceOpt = "claude-code-agent",
+    answers_model: ModelOpt = None,
+) -> None:
+    """Check pairs of similar sections from different current documents for contradictions."""
+    from compliance_graph.evidence.candidates import contradiction_candidates
+    from compliance_graph.evidence.judging import (
+        CONTRADICTION_PROMPTS,
+        contradiction_task,
+        store_contradictions,
+    )
+    from compliance_graph.graph.db import open_driver
+
+    settings = _settings()
+    with open_driver(settings) as driver:
+        db = settings.neo4j_database
+        pairs = contradiction_candidates(driver, db, per_section, min_score)
+        name = _product_name(driver, db, settings.product_dir.name)
+        tasks = [contradiction_task(p, name) for p in pairs]
+        _run_judging(
+            "contradiction",
+            tasks,
+            CONTRADICTION_PROMPTS,
+            provider=provider,
+            export=export,
+            answers=answers,
+            check=check,
+            answers_source=answers_source,
+            answers_model=answers_model,
+            store=lambda run, outcomes: store_contradictions(driver, db, run, outcomes),
+        )
+
+
+def _product_name(driver, database: str, fallback: str) -> str:
+    records, _, _ = driver.execute_query(
+        "MATCH (p:Product) RETURN p.name AS name LIMIT 1", database_=database
+    )
+    return records[0]["name"] if records else fallback
+
+
+def _judging_models(driver, database: str) -> list[str]:
+    records, _, _ = driver.execute_query(
+        "MATCH (r:JudgingRun) RETURN DISTINCT r.task + ': ' + r.provider + ':' + r.model AS m "
+        "ORDER BY m",
+        database_=database,
+    )
+    return [r["m"] for r in records]
+
+
+@product_app.command("gap-report")
+def gap_report(
+    out: Annotated[Path | None, typer.Option(help="Markdown output path")] = None,
+) -> None:
+    """Write the gap / outdated / contradiction report for the assessment."""
+    from compliance_graph.analysis.gaps import contradictions, requirement_statuses
+    from compliance_graph.analysis.report import render_gap_report
+    from compliance_graph.graph.db import open_driver
+    from compliance_graph.product.assessment import load_assessment
+
+    settings = _settings()
+    assessment = load_assessment(settings.product_dir / "assessment.json")
+    with open_driver(settings) as driver:
+        db = settings.neo4j_database
+        statuses = requirement_statuses(driver, db, assessment.id)
+        found = contradictions(driver, db, assessment.product)
+        models = _judging_models(driver, db)
+    path = out or settings.data_dir.parent / "reports" / f"{settings.product_dir.name}_gaps.md"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(render_gap_report(assessment, statuses, found, models), encoding="utf-8")
+    counts: dict[str, int] = {}
+    for s in statuses:
+        counts[s.status] = counts.get(s.status, 0) + 1
+    typer.echo(f"{len(statuses)} requirements {counts}; {len(found)} contradictions -> {path}")
+
+
+@product_app.command("eval")
+def eval_planted() -> None:
+    """Score the gap analysis against the planted answer key (synthetic file only)."""
+    from compliance_graph.analysis.gaps import contradictions, requirement_statuses
+    from compliance_graph.evaluation.planted import (
+        evaluate,
+        load_answer_key,
+        render_planted_report,
+    )
+    from compliance_graph.extraction.extractor import git_rev
+    from compliance_graph.graph.db import open_driver
+
+    settings = _settings()
+    key = load_answer_key(settings.evals_dir / "planted" / "answer_key.json")
+    with open_driver(settings) as driver:
+        db = settings.neo4j_database
+        statuses = requirement_statuses(driver, db, settings.assessment_id)
+        found = contradictions(driver, db, key.product)
+        models = _judging_models(driver, db)
+    result = evaluate(key, statuses, found)
+    stamp = datetime.now(UTC).strftime("%Y-%m-%d_%H%M")
+    out_dir = settings.evals_dir / "results"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    base = out_dir / f"{stamp}_planted_gaps"
+    base.with_suffix(".md").write_text(
+        render_planted_report(result, models, git_rev()), encoding="utf-8"
+    )
+    base.with_suffix(".json").write_text(result.model_dump_json(indent=1) + "\n", "utf-8")
+    detected = sum(r.correct for r in result.entries if r.kind == "gap")
+    total = sum(1 for r in result.entries if r.kind == "gap")
+    typer.echo(f"planted gaps detected {detected}/{total} -> {base.name}.md")

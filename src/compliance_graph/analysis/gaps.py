@@ -1,0 +1,128 @@
+"""Gap, outdated-evidence and contradiction analysis over the graph (read-only queries).
+
+Status of each in-scope requirement (requirements that were rejected or superseded in review
+are excluded; rejected evidence links are ignored):
+
+- covered       a section of a *current* document fully evidences it
+- partial       only partial evidence in current documents
+- outdated      evidence exists only in superseded document versions
+- gap           judged, and no evidence in any version
+- not_assessed  never judged by an evidence-linking run (so no claim either way)
+"""
+
+from __future__ import annotations
+
+from typing import Literal
+
+from neo4j import Driver
+from pydantic import BaseModel
+
+Status = Literal["covered", "partial", "outdated", "gap", "not_assessed"]
+STATUS_ORDER: tuple[Status, ...] = ("gap", "outdated", "partial", "covered", "not_assessed")
+
+
+class EvidenceRef(BaseModel):
+    section: str
+    label: str
+    heading: str
+    strength: str
+    quote: str | None
+    rationale: str | None
+    status: str
+    current: bool
+    superseded_by: str | None
+
+
+class RequirementStatus(BaseModel):
+    uid: str
+    regulation: str
+    unit_path: str
+    quoted_path: str
+    canonical_id: str
+    statement: str
+    source_quote: str
+    actor: str
+    modality: str
+    review_status: str
+    judged: bool
+    evidence: list[EvidenceRef]
+    status: Status
+
+
+class Contradiction(BaseModel):
+    a: str
+    a_label: str
+    b: str
+    b_label: str
+    quote_a: str | None
+    quote_b: str | None
+    rationale: str | None
+    status: str
+    model: str | None
+
+
+def classify(judged: bool, evidence: list[EvidenceRef]) -> Status:
+    if not judged:
+        return "not_assessed"
+    usable = [e for e in evidence if e.status != "rejected"]
+    if any(e.current and e.strength == "full" for e in usable):
+        return "covered"
+    if any(e.current for e in usable):
+        return "partial"
+    if usable:
+        return "outdated"
+    return "gap"
+
+
+def requirement_statuses(driver: Driver, database: str, assessment: str) -> list[RequirementStatus]:
+    records, _, _ = driver.execute_query(
+        """
+        MATCH (a:Assessment {id: $assessment})-[scope:IN_SCOPE]->(unit:Provision)
+              -[:STATES]->(r:Requirement)
+        WHERE r.review_status IN ['proposed', 'accepted']
+        MATCH (r)-[:QUOTES]->(q:Provision)
+        OPTIONAL MATCH (run:JudgingRun)-[:JUDGED {ok: true}]->(r)
+        WITH scope, unit, r, q, count(run) > 0 AS judged
+        OPTIONAL MATCH (d:Document)-[:HAS_SECTION]->(s:Section)-[e:EVIDENCES]->(r)
+        OPTIONAL MATCH (newer:Document)-[:SUPERSEDES]->(d)
+        WITH scope, unit, r, q, judged,
+             collect(CASE WHEN s IS NULL THEN NULL ELSE {
+               section: s.id, label: s.label, heading: s.heading, strength: e.strength,
+               quote: e.quote, rationale: e.rationale, status: e.status,
+               current: d.valid_to IS NULL, superseded_by: newer.id} END) AS evidence
+        RETURN r.uid AS uid, unit.regulation AS regulation, unit.path AS unit_path,
+               q.path AS quoted_path, q.canonical_id AS canonical_id,
+               r.statement AS statement, r.source_quote AS source_quote, r.actor AS actor,
+               r.modality AS modality, r.review_status AS review_status, judged, evidence
+        ORDER BY scope.order, r.quote_start
+        """,
+        assessment=assessment,
+        database_=database,
+        routing_="r",
+    )
+    out = []
+    for rec in records:
+        data = dict(rec)
+        evidence = [EvidenceRef(**e) for e in data.pop("evidence")]
+        out.append(
+            RequirementStatus(**data, evidence=evidence, status=classify(data["judged"], evidence))
+        )
+    return out
+
+
+def contradictions(driver: Driver, database: str, product: str) -> list[Contradiction]:
+    records, _, _ = driver.execute_query(
+        """
+        MATCH (:Product {name: $product})-[:DOCUMENTED_BY]->(:Document)-[:HAS_SECTION]->(a)
+        MATCH (a:Section)-[c:CONTRADICTS]->(b:Section)
+        WHERE c.status <> 'rejected'
+        RETURN a.id AS a, a.label AS a_label, b.id AS b, b.label AS b_label,
+               c.quote_a AS quote_a, c.quote_b AS quote_b, c.rationale AS rationale,
+               c.status AS status, c.model AS model
+        ORDER BY a, b
+        """,
+        product=product,
+        database_=database,
+        routing_="r",
+    )
+    return [Contradiction(**dict(r)) for r in records]

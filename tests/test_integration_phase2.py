@@ -1,0 +1,290 @@
+"""Phase 2 end-to-end against a throwaway Neo4j: technical file, vector retrieval, evidence,
+statuses and contradictions."""
+
+import hashlib
+import json
+import math
+import re
+from pathlib import Path
+
+import pytest
+
+from compliance_graph.analysis.gaps import contradictions, requirement_statuses
+from compliance_graph.evidence.candidates import (
+    contradiction_candidates,
+    embed_scope,
+    evidence_candidates,
+)
+from compliance_graph.evidence.judging import (
+    RunInfo,
+    contradiction_task,
+    evidence_links,
+    evidence_task,
+    store_contradictions,
+    store_evidence,
+)
+from compliance_graph.extraction.extractor import run_extraction
+from compliance_graph.graph.load import load_regulation_version
+from compliance_graph.graph.product_load import load_technical_file as store_docs
+from compliance_graph.graph.requirements import store_extraction_run
+from compliance_graph.graph.schema import apply_schema
+from compliance_graph.parsing.consolidated import parse_regulation
+from compliance_graph.product.assessment import Assessment, resolve, store_assessment
+from compliance_graph.product.documents import load_technical_file
+from compliance_graph.providers.fake_provider import FakeProvider
+from compliance_graph.sources.cellar import RawDocumentMeta
+from compliance_graph.sources.registry import ImplicitActor, RegulationSpec, ScopeItem
+from compliance_graph.tasks import run_tasks
+
+pytestmark = pytest.mark.integration
+
+FIXTURE = Path(__file__).parent / "fixtures" / "consolidated_sample.xhtml"
+DB = "neo4j"
+SPEC = RegulationSpec(
+    key="ai_act",
+    celex_base="32024R1689",
+    short_name="AI Act",
+    scope=(ScopeItem("art_9"),),
+    implicit_actor=ImplicitActor(actor="provider", basis="art_9.par_1"),
+)
+
+
+class HashEmbedder:
+    """Deterministic 768-d bag-of-words embedding (word hashes), enough for retrieval tests."""
+
+    name = "hash-768"
+
+    def embed(self, texts: list[str], prefix: str = "query: ") -> list[list[float]]:
+        out = []
+        for text in texts:
+            v = [0.0] * 768
+            for word in re.findall(r"[a-z]+", text.lower()):
+                v[int(hashlib.md5(word.encode()).hexdigest(), 16) % 768] += 1.0
+            norm = math.sqrt(sum(x * x for x in v)) or 1.0
+            out.append([x / norm for x in v])
+        return out
+
+
+DOCS = {
+    "R_v1.md": (
+        "R-1",
+        "1.0",
+        "2026-01-01",
+        None,
+        [
+            ("Risk management", "A risk management system is established and maintained."),
+            (
+                "Post-market",
+                "Post-market data on the estimation and evaluation of the risks is reviewed.",
+            ),
+        ],
+    ),
+    "R_v2.md": (
+        "R-1",
+        "1.1",
+        "2026-06-01",
+        "1.0",
+        [
+            ("Risk management", "A risk management system is established and maintained."),
+        ],
+    ),
+    "P_v1.md": (
+        "P-1",
+        "1.0",
+        "2026-01-01",
+        None,
+        [
+            ("Intended purpose", "The software is not used for treatment decisions."),
+        ],
+    ),
+    "U_v1.md": (
+        "U-1",
+        "1.0",
+        "2026-01-01",
+        None,
+        [
+            ("What it does", "Suggestions are used for treatment decisions by the physician."),
+        ],
+    ),
+}
+
+
+def write_docs(directory: Path) -> None:
+    for name, (key, version, start, supersedes, sections) in DOCS.items():
+        front = (
+            f"synthetic: true\nproduct: TestProduct\ndoc_key: {key}\ntitle: {key}\n"
+            f"doc_type: test\nversion: {version}\nvalid_from: {start}"
+            + (f"\nsupersedes: {supersedes}" if supersedes else "")
+        )
+        body = "\n".join(f"## {i}. {h}\n{t}\n" for i, (h, t) in enumerate(sections, 1))
+        (directory / name).write_text(f"---\n{front}\n---\n{body}", encoding="utf-8")
+
+
+@pytest.fixture(scope="module")
+def driver():
+    testcontainers = pytest.importorskip("testcontainers.neo4j")
+    try:
+        container = testcontainers.Neo4jContainer("neo4j:5.26-community")
+        container.start()
+    except Exception as exc:
+        pytest.skip(f"Docker/Neo4j not available: {exc}")
+    try:
+        drv = container.get_driver()
+        yield drv
+        drv.close()
+    finally:
+        container.stop()
+
+
+def extract_answer(system: str, messages) -> str:
+    text = messages[0].content
+    quotes = [
+        "A risk management system shall be established",
+        "the estimation and evaluation of the risks",
+        "the identification and analysis of the known risks",
+    ]
+    reqs = [
+        {
+            "statement": f"The provider shall ensure: {q}.",
+            "actor": "provider",
+            "actor_explicit": False,
+            "modality": "shall",
+            "source_quote": q,
+            "references": [],
+        }
+        for q in quotes
+        if q in text
+    ]
+    return json.dumps({"requirements": reqs})
+
+
+def evidence_answer(system: str, messages) -> str:
+    user = messages[0].content
+    requirement = user.split("CANDIDATE SECTIONS")[0]  # judge on the requirement only
+    labels = re.findall(r"^\[(S\d+)\] (\S+ v\S+ §\d+) — ([^\n]+)\n<<<\n([^\n]+)", user, re.M)
+    judgements = []
+    for label, _, _, text in labels:
+        verdict, quote = "none", None
+        if "system shall be established" in requirement and "is established" in text:
+            verdict, quote = "full", "A risk management system is established"
+        if "estimation and evaluation" in requirement and text.startswith("Post-market"):
+            verdict, quote = "full", "estimation and evaluation of the risks"
+        judgements.append(
+            {
+                "section": label,
+                "verdict": verdict,
+                "quote": quote,
+                "rationale": "test reason",
+                "confidence": 0.9,
+            }
+        )
+    return json.dumps({"judgements": judgements})
+
+
+def contradiction_answer(system: str, messages) -> str:
+    user = messages[0].content
+    if "not used for treatment decisions" in user and "used for treatment decisions by" in user:
+        a_first = user.index("not used for") < user.index("Suggestions are")
+        qa, qb = "not used for treatment decisions", "used for treatment decisions by the physician"
+        return json.dumps(
+            {
+                "contradicts": True,
+                "quote_a": qa if a_first else qb,
+                "quote_b": qb if a_first else qa,
+                "rationale": "opposite uses",
+                "confidence": 0.9,
+            }
+        )
+    return json.dumps(
+        {
+            "contradicts": False,
+            "quote_a": None,
+            "quote_b": None,
+            "rationale": "unrelated",
+            "confidence": 0.9,
+        }
+    )
+
+
+def test_phase2_pipeline(driver, tmp_path) -> None:
+    apply_schema(driver, DB, 768)
+    meta = RawDocumentMeta(
+        celex="02024R1689-20260101",
+        celex_base="32024R1689",
+        title="t",
+        source_url="u",
+        cellar_url="c",
+        content_type="application/xhtml+xml",
+        retrieved_at="2026-12-03T00:00:00Z",
+        sha256="0" * 64,
+        amending_acts=[],
+    )
+    version, issues = parse_regulation(FIXTURE.read_bytes(), SPEC, meta)
+    assert issues == []
+    load_regulation_version(driver, DB, version)
+    record = run_extraction(version, SPEC, FakeProvider(respond=extract_answer), tmp_path / "c")
+    assert len(record.requirements) == 3
+    store_extraction_run(driver, DB, record)
+
+    docs_dir = tmp_path / "docs"
+    docs_dir.mkdir()
+    write_docs(docs_dir)
+    docs = load_technical_file(docs_dir)
+    store_docs(driver, DB, docs)
+    store_docs(driver, DB, docs)  # idempotent
+    assessment = Assessment(
+        id="ASM-T",
+        synthetic=True,
+        product="TestProduct",
+        question="q",
+        assumptions=["A1"],
+        reasoning=[{"text": "t", "cites": ["ai_act:art_9.par_1", "section:P-1@1.0#1"]}],
+        conclusion="c",
+        scope={"ai_act": ["art_9.par_1", "art_9.par_2"]},
+    )
+    cited_p, cited_s, scope = resolve(
+        assessment, {"ai_act": version}, {s.id for d in docs for s in d.sections}
+    )
+    store_assessment(driver, DB, assessment, cited_p, cited_s, scope)
+
+    embedder = HashEmbedder()
+    assert embed_scope(driver, DB, "ASM-T", embedder) == {"requirements": 3, "sections": 5}
+    assert embed_scope(driver, DB, "ASM-T", embedder) == {"requirements": 0, "sections": 0}
+
+    candidates = evidence_candidates(driver, DB, "ASM-T", k=3)
+    assert len(candidates) == 3 and all(len(c.sections) == 3 for c in candidates)
+    tasks = [evidence_task(c, "TestProduct") for c in candidates]
+    outcomes = run_tasks(tasks, FakeProvider(respond=evidence_answer), tmp_path / "c", "ev")
+    assert all(o.error is None for o in outcomes)
+    run = RunInfo(
+        run_id="run-ev",
+        task="evidence",
+        provider="fake",
+        model="fake-model",
+        prompt_sha="p",
+        git_rev="g",
+        started_at="2026-12-03T00:00:00Z",
+    )
+    stats = store_evidence(driver, DB, run, outcomes, evidence_links(candidates, outcomes))
+    assert stats["new"] == stats["links"] >= 3
+
+    statuses = {s.quoted_path: s.status for s in requirement_statuses(driver, DB, "ASM-T")}
+    assert statuses == {
+        "Art. 9(1)": "covered",  # current R-1 v1.1 §1
+        "Art. 9(2)(b)": "outdated",  # only in superseded R-1 v1.0 §2
+        "Art. 9(2)(a)": "gap",
+    }
+
+    pairs = contradiction_candidates(driver, DB, per_section=3, min_score=0.0)
+    assert all(p.a.id.split("@")[0] != p.b.id.split("@")[0] for p in pairs)
+    assert not any("R-1@1.0" in p.key for p in pairs)  # superseded sections are not compared
+    c_outcomes = run_tasks(
+        [contradiction_task(p, "TestProduct") for p in pairs],
+        FakeProvider(respond=contradiction_answer),
+        tmp_path / "c",
+        "contra",
+    )
+    run_c = run.model_copy(update={"run_id": "run-c", "task": "contradiction"})
+    assert store_contradictions(driver, DB, run_c, c_outcomes)["contradictions"] == 1
+    (found,) = contradictions(driver, DB, "TestProduct")
+    assert {found.a_label, found.b_label} == {"P-1 v1.0 §1", "U-1 v1.0 §1"}

@@ -7,10 +7,15 @@ from typing import Annotated
 
 import typer
 
+from compliance_graph.cli_product import product_app
+
 app = typer.Typer(
     help="MedAI Compliance Graph (research prototype, not legal or regulatory advice).",
     no_args_is_help=True,
 )
+
+
+app.add_typer(product_app, name="product")
 
 
 @app.callback()
