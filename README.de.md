@@ -37,11 +37,17 @@ derzeit auf Englisch.
   Anforderung ist dann *covered* (abgedeckt), *partial* (teilweise), *outdated* (Nachweis nur
   in einer abgelösten Dokumentversion), *gap* (Lücke) oder *not applicable* (nicht anwendbar).
   Widersprüche zwischen Dokumenten werden ebenfalls markiert.
+- **Modell- und Datensatzversionen.** Ein Register führt jede Modell- und Datensatzversion
+  und die Abschnitte, die Ergebnisse für genau eine Version angeben (gemessene Genauigkeit,
+  Umfang und Herkunft eines Datensatzes). Erscheint eine neuere Version, sind Nachweise aus
+  diesen Abschnitten *veraltet* (stale): Die Anforderung wird *outdated*, mit Begründung, ohne
+  dass jemand die Dokumente neu lesen muss. Abschnitte, die einen Prozess beschreiben
+  („Genauigkeit wird je Release gemessen“), bleiben gültig.
 - **Zu einem Stichtag, und „was wäre, wenn“.** Zeigt für jedes Datum das geltende Recht, die
   gültigen Dokumente und die Geltungsbeginne; die Daten sind gegen den gespeicherten
   Rechtstext geprüft. Die Einstufung des Produkts ist eine ausdrückliche, belegte *Bewertung*.
   Ändert man ihre Annahme (die Zweckbestimmung), sieht man, was sich ändert.
-- **Fragen an den Graphen.** Ein Agent mit Werkzeugaufrufen antwortet aus 12 lesenden
+- **Fragen an den Graphen.** Ein Agent mit Werkzeugaufrufen antwortet aus 13 lesenden
   Graph-Werkzeugen, darunter eine graphbewusste semantische Suche (GraphRAG). Jede Antwort muss
   IDs zitieren, die die Werkzeuge geliefert haben. Dieselben Werkzeuge stehen über **MCP**
   bereit.
@@ -82,7 +88,7 @@ flowchart LR
     end
     NEO[("Neo4j 5.26<br/>Graph + Vektor- und<br/>Volltextindizes")]
     subgraph READ["Lesepfad"]
-        TOOLS["12 lesende Werkzeuge<br/>feste Cypher-Abfragen + abgesichertes read_cypher"]
+        TOOLS["13 lesende Werkzeuge<br/>feste Cypher-Abfragen + abgesichertes read_cypher"]
         AGENT["Agent<br/>belegte Endantwort"]
         MCP["MCP-Server"]
         UI["Streamlit-Oberfläche"]
@@ -116,6 +122,8 @@ Requirement ─OVERLAPS_WITH→ Requirement (AI Act ↔ MDR)  Requirement ─REV
 Product ─DOCUMENTED_BY→ Document ─HAS_SECTION→ Section ─EVIDENCES {strength, quote, status}→ Requirement
 Document ─SUPERSEDES→ Document                          Section ─CONTRADICTS→ Section
 Assessment ─CITES→ Provision|Section, ─IN_SCOPE→ Provision, ─ABOUT→ Product
+Product ─USES→ Artifact (Modell-/Datensatzversion) ─SUPERSEDES→ Artifact, ─EVALUATED_ON→ Artifact
+Section ─DESCRIBES→ Artifact            (Ergebnisse für genau diese Version; veraltet, sobald ersetzt)
 ApplicationRule ─STATED_IN→ Provision (Datum gegen den zitierten Text geprüft)
 ```
 
@@ -130,8 +138,8 @@ Modellfamilie (OpenAI `gpt-6-luna`):
 |---|---|---|
 | Anforderungsextraktion, F1 auf 55 Gold-Anforderungen (semantisch / Zitatüberlappung) | 0,99 / 0,90 ¹ | **0,89 / 0,86** |
 | Eingebaute Lücken gefunden (großzügig / streng) | 5/5 / 5/5 | 4/5 / 2/5 |
-| Veraltete Nachweise gefunden | 3/3 | 2/3 |
-| Dokumentierte Maßnahmen nicht als Lücke gemeldet | 17/20 | 15/20 |
+| Veraltete Nachweise gefunden (abgelöstes Dokument oder ersetzter Datensatz) ² | 5/5 | 3/5 |
+| Dokumentierte Maßnahmen nicht als Lücke gemeldet | 16/19 | 14/19 |
 | Eingebauter Widerspruch gefunden | 1/1 | 1/1 |
 | Überschneidungen KI-Verordnung ↔ MDR gefunden (Gold-Paare) | 10/11 | – |
 | Agent: bestandene Fragen (12 Fakten, 5 Sicherheit) | 17/17 | 15, 16, 14 (drei Läufe) |
@@ -151,6 +159,9 @@ Modellfamilie (OpenAI `gpt-6-luna`):
 Element entspricht 5–9 Prozentpunkten), und die Dokumentation ist synthetisch. Die Zahlen
 zeigen, dass die Pipeline funktioniert; sie schätzen nicht die Genauigkeit auf echter
 technischer Dokumentation.
+² Lösungsschlüssel v2: Zwei der fünf Fälle stammen aus einem Datensatz-Release im Register.
+GPT übersieht einen davon, weil es zusätzlich einen schwachen aktuellen *partial*-Nachweis
+verknüpft hat (siehe Grenzen).
 ³ Nach Korrektur dessen, was der erste Lauf fand (30/49); siehe
 [`evals/REPORT.md`](evals/REPORT.md).
 
@@ -241,6 +252,11 @@ Oberfläche lauscht nur auf `localhost`.
 
   Die Antwort des Agenten darf nur IDs zitieren, die seine eigenen Werkzeugaufrufe geliefert
   haben, sonst schlägt sie hörbar fehl.
+- **Nachweise hängen an Versionen.** Ein Nachweis zeigt auf einen Abschnitt einer
+  Dokumentversion, und dieser Abschnitt kann an die Modell- und Datensatzversionen gebunden
+  sein, über die er berichtet. Eine neue Dokumentversion, ein Modell- oder Datensatz-Release
+  ändert den Status daher von selbst; unveränderte Abschnitte übernehmen ihre Nachweise über
+  den Text-Hash.
 - **GraphRAG, nüchtern.** `semantic_search` verbindet Vektor- und BM25-Suche per
   Reciprocal-Rank-Fusion und liefert jeden Treffer mit seiner direkten Graph-Umgebung:
   Vorschrift, Nachweise und Überschneidungen für eine Anforderung; Dokumentversion und belegte
@@ -263,9 +279,12 @@ Details je Phase: [`docs/phases.md`](docs/phases.md). MCP-Einrichtung und Sicher
   Verzerrung, beseitigt sie aber nicht.
 - **Außer dem Goldstandard ist noch nichts von Menschen geprüft.** Alle 282 extrahierten
   Anforderungen und alle Nachweisverknüpfungen sind `proposed`.
-- **Statusregeln.** Eine Anforderung, deren vollständiger Nachweis entfernt wurde und die
-  noch einen schwachen aktuellen *partial*-Nachweis hat, erscheint als *partial*, nicht als
-  *outdated*.
+- **Statusregeln.** Eine Anforderung, deren vollständiger Nachweis entfernt oder veraltet ist
+  und die noch einen schwachen aktuellen *partial*-Nachweis hat, erscheint als *partial*, nicht
+  als *outdated*. Bei den GPT-Bewertungen trifft das einen der Datensatz-Fälle.
+- **Versionsbezüge werden erklärt, nicht erkannt.** Welche Abschnitte Ergebnisse für welche
+  Modell- oder Datensatzversion angeben, trägt ein Mensch im Register ein; nichts liest
+  Modellversionen aus den Dokumenten heraus.
 - **Suchlücken.** Der Nachweis für Art. 14 Abs. 4 Buchst. d und ein Überschneidungspaar
   wurden nie gefunden. Geänderte Abschnitte abgelöster Dokumente werden nur geprüft, wenn die
   Suche sie liefert.

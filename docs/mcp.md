@@ -44,6 +44,7 @@ Claude Desktop or another client (`mcpServers` configuration):
 | `overlaps` | AI Act requirements overlapping MDR requirements |
 | `applicability` | Whether the AI Act requirements apply on a date, per the text in force then |
 | `version_changes` | Changed, added and removed provisions between text versions, with reasons |
+| `artifact_versions` | Model and dataset versions: release dates, what replaced them, the dataset a model was evaluated on, and the sections that state results for that exact version |
 | `read_cypher` | Guarded read-only Cypher for questions the other tools do not cover |
 
 Resource template: `provision://{regulation}/{canonical_id}`, e.g.

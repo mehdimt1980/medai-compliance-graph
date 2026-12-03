@@ -33,11 +33,16 @@ project, with planted gaps, outdated evidence and one contradiction to test the 
   the technical file to the requirements they evidence. Each requirement is then *covered*,
   *partial*, *outdated* (evidence only in a superseded document version), a *gap*, or
   *not applicable*. Contradictions between documents are flagged too.
+- **Model and dataset versions.** A registry lists every model and dataset version and the
+  sections that report results for an exact version (measured accuracy, dataset size and
+  origin). When a newer version is released, evidence from those sections is *stale*: the
+  requirement becomes *outdated*, with the reason, without anyone rereading the documents.
+  Sections that describe a process ("accuracy is measured per release") stay valid.
 - **As of a date, and what if.** Shows the law in force, the documents valid, and the
   application dates on any date; the dates are verified against the stored legal text. The
   product classification is an explicit, cited *assessment*. Changing its assumption (the
   intended purpose) shows what changes.
-- **Ask the graph.** A tool-calling agent answers from 12 read-only graph tools, including
+- **Ask the graph.** A tool-calling agent answers from 13 read-only graph tools, including
   graph-aware semantic search (GraphRAG). Every answer must cite ids that the tools returned.
   The same tools are served over **MCP**.
 - **Traceability matrix (Excel).** The deliverable a regulatory-affairs team works in: one row
@@ -76,7 +81,7 @@ flowchart LR
     end
     NEO[("Neo4j 5.26<br/>graph + vector +<br/>full-text indexes")]
     subgraph READ["Read path"]
-        TOOLS["12 read-only tools<br/>fixed Cypher + guarded read_cypher"]
+        TOOLS["13 read-only tools<br/>fixed Cypher + guarded read_cypher"]
         AGENT["Agent<br/>grounded final_answer"]
         MCP["MCP server"]
         UI["Streamlit UI"]
@@ -110,6 +115,8 @@ Requirement ─OVERLAPS_WITH→ Requirement (AI Act ↔ MDR)  Requirement ─REV
 Product ─DOCUMENTED_BY→ Document ─HAS_SECTION→ Section ─EVIDENCES {strength, quote, status}→ Requirement
 Document ─SUPERSEDES→ Document                          Section ─CONTRADICTS→ Section
 Assessment ─CITES→ Provision|Section, ─IN_SCOPE→ Provision, ─ABOUT→ Product
+Product ─USES→ Artifact (model/dataset version) ─SUPERSEDES→ Artifact, ─EVALUATED_ON→ Artifact
+Section ─DESCRIBES→ Artifact            (results for that exact version; stale once replaced)
 ApplicationRule ─STATED_IN→ Provision (date verified against the quoted text)
 ```
 
@@ -123,8 +130,8 @@ with a second model family (OpenAI `gpt-6-luna`):
 |---|---|---|
 | Requirement extraction, F1 on 55 gold requirements (semantic / quote overlap) | 0.99 / 0.90 ¹ | **0.89 / 0.86** |
 | Planted gaps found (lenient / strict) | 5/5 / 5/5 | 4/5 / 2/5 |
-| Outdated evidence found | 3/3 | 2/3 |
-| Documented controls not reported as gaps | 17/20 | 15/20 |
+| Outdated evidence found (superseded document, or replaced dataset) ² | 5/5 | 3/5 |
+| Documented controls not reported as gaps | 16/19 | 14/19 |
 | Planted contradiction found | 1/1 | 1/1 |
 | AI Act ↔ MDR overlaps found (gold pairs) | 10/11 | – |
 | Agent: questions passed (12 fact, 5 safety) | 17/17 | 15, 16, 14 (three runs) |
@@ -143,6 +150,8 @@ with a second model family (OpenAI `gpt-6-luna`):
 ¹ Same model family as the gold set, so inflated. The sets are small (one item is 5–9
 points), and the technical file is synthetic. These numbers show that the pipeline works; they
 do not estimate accuracy on real technical files.
+² Answer key v2: two of the five come from a dataset release in the registry. GPT misses one of
+them because it also linked weak *partial* current evidence (see limitations).
 ³ After fixing what the first run found (30/49); see [`evals/REPORT.md`](evals/REPORT.md).
 
 ## Quick start
@@ -223,6 +232,10 @@ are enabled with `CGRAPH_UI_ALLOW_REVIEW=true`. The UI binds to `localhost`.
   - a read transaction.
 
   The agent's answer must cite only ids that its own tool calls returned, or it fails loudly.
+- **Evidence is tied to versions.** Evidence points to one section of one document version, and
+  that section can be tied to the model and dataset versions it reports on. A new document
+  version, model release or dataset release therefore changes statuses on its own; unchanged
+  sections carry their evidence over by text hash.
 - **GraphRAG, plainly.** `semantic_search` fuses vector and BM25 search with reciprocal-rank
   fusion and returns each hit with its one-hop graph neighbourhood: provision, evidence and
   overlaps for a requirement; document version and evidenced requirements for a section. It
@@ -243,8 +256,12 @@ More detail per phase: [`docs/phases.md`](docs/phases.md). MCP setup and securit
   extraction and judging. The second model family reduces, but does not remove, this bias.
 - **Nothing is human-reviewed yet beyond the gold set.** All 282 extracted requirements and all
   evidence links are `proposed`.
-- **Status rules.** A requirement with removed full evidence and a weak current *partial* link
-  shows as *partial*, not *outdated*.
+- **Status rules.** A requirement with removed or stale full evidence and a weak current
+  *partial* link shows as *partial*, not *outdated*. GPT's judgements hit this on one of the
+  dataset-release cases.
+- **Version links are declared, not detected.** Which sections report results for which model
+  or dataset version is written in the registry by a person; nothing reads model versions out
+  of the documents.
 - **Retrieval misses.** Evidence for Art. 14(4)(d) and one overlap pair were never retrieved.
   Changed sections of superseded documents are judged only if retrieval surfaces them.
 - **Modelling gaps.** Conditional obligations ("SMEs that opt … shall") are not modelled. MDR

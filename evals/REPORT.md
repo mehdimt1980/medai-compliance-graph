@@ -30,8 +30,8 @@ and the code revision.
 | | Actor / modality accuracy on matched pairs | 100% / 100% | 96% / 100% |
 | | Quotes verbatim on the first try (after one feedback retry) | 100% (100%) | 84% (100%) |
 | [Planted gaps](#2-planted-gaps-and-contradiction) | Gaps found / strict | 5/5 / 5/5 | 4/5 / 2/5 |
-| | Outdated evidence found | 3/3 | 2/3 |
-| | Documented controls covered (no false gap) | 17/20 | 15/20 |
+| | Outdated evidence found (answer key v2) | 5/5 | 3/5 |
+| | Documented controls covered (no false gap) | 16/19 | 14/19 |
 | | Planted contradiction found | 1/1 | 1/1 |
 | [Overlaps](#3-ai-act--mdr-overlaps) | Gold overlap pairs found | 10/11 | – |
 | | Gold non-overlap pairs judged as overlap | 0/4 ² | – |
@@ -69,22 +69,30 @@ verbatim check, so the retry is needed.
 
 ## 2. Planted gaps and contradiction
 
-Reports:
-[Claude](results/2026-12-03_1105_planted_gaps.md),
-[gpt-6-luna](results/2026-12-03_1216_planted_gaps_gpt-6-luna.md) (judged offline with
-`--no-store`, so the graph keeps the Claude links).
+Reports (answer key v2):
+[Claude](results/2026-12-03_1422_planted_gaps.md),
+[gpt-6-luna](results/2026-12-03_1422_planted_gaps_gpt-6-luna.md) (judged offline with
+`--no-store`, so the graph keeps the Claude links). Under answer key v1, before the model and
+dataset registry: [Claude](results/2026-12-03_1105_planted_gaps.md) 5/5, 3/3, 17/20, 1/1;
+[gpt-6-luna](results/2026-12-03_1216_planted_gaps_gpt-6-luna.md) 4/5, 2/3, 15/20, 1/1.
 
 **Setup.** The synthetic technical file (8 documents, 9 versions) plants 5 gaps, 3
 requirements whose evidence exists only in a superseded document version, 20 documented
 controls that must not show up as gaps, and one contradiction (the IFU describes diagnosis
-suggestions for treatment decisions; the intended purpose excludes them). Answer-key entries
+suggestions for treatment decisions; the intended purpose excludes them). Answer key v2 adds a
+model and dataset registry: the test set was extended to v2.0 on 2026-11-15, but the data
+governance sections still describe v1.0, so two more requirements must come out *outdated*
+(one of them moved from the controls). A model release (note generator v1.1) makes the IFU's
+performance figures stale without changing any status, because other current evidence remains.
+The evidence judgements are the same as under v1; only the status rule and the key changed. Answer-key entries
 are anchored on legal-text positions, not on extraction ids. Judges never saw the key.
 
 **Findings.**
 - Both judges found the contradiction.
 - GPT linked more partial evidence: 4/5 gaps in the lenient count, but only 2/5 strict.
-- GPT missed one outdated requirement because a weak *partial* link to a current section hides
-  it. This is a known weakness of the status rules: partial beats outdated.
+- GPT missed two outdated requirements (one from a superseded document, one from the dataset
+  release) because a weak *partial* link to a current section hides them. This is a known
+  weakness of the status rules: partial beats outdated.
 - The 3 to 5 false gaps per judge are retrieval or judging misses on documented controls. One
   example is the Art. 14(4)(e) reading of "intervene … or interrupt", which is ambiguous.
 

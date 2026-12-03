@@ -94,7 +94,7 @@ Status (2026-12-03): Phases 1-5 done.
   verified against stored text); `law asof`; `product diff-docs`; AI Act<->MDR OVERLAPS_WITH
   (gold 10/11, negatives never reached the judge); what-if assessment ASM-DA-002 (Rule 11,
   MDR Art. 2(12)); `product review-links`.
-- Phase 4: tools/catalog.py (12 read-only tools, closed schemas, citable ids) + tools/guard.py
+- Phase 4: tools/catalog.py (13 read-only tools incl. artifact_versions, closed schemas, citable ids) + tools/guard.py
   (static checks, EXPLAIN query_type == "r", read transaction; LOAD CSV counts as read in
   Neo4j, so it is blocked statically); agent.py (final_answer must cite ids returned by tools;
   one retry, then AgentError); mcp_server.py (MCP SDK 2.x low-level Server; `cgraph mcp`);
@@ -123,6 +123,12 @@ Status (2026-12-03): Phases 1-5 done.
   isolated (evidence/contradiction candidates, statuses, carry-over, matrix, as-of documents scoped
   by the assessment's Product; doc-id clash across products refused). Import round-trip eval
   49/49 Word and PDF after fixes found by its first run (PDF 30/49 first).
+- Model/dataset versions: product/artifacts.py reads artifacts.json (versions, SUPERSEDES,
+  EVALUATED_ON, sections that DESCRIBES an exact version; carried to identical text). Evidence
+  from a section describing a superseded version is stale (EvidenceRef.stale, .valid) ->
+  outdated, as of a date. Synthetic scenario: note-generator v1.1 (2026-11-01), test set v2.0
+  (2026-11-15). Answer key v2 (changelog in the file): C05 -> O4, new O5. Planted eval v2:
+  Claude 5/5, 5/5, 16/19, 1/1; GPT 4/5, 3/5, 14/19, 1/1.
 - Known weaknesses: an outdated requirement with a weak current "partial" link shows as
   partial, not outdated; retrieval misses (Art. 14(4)(d) evidence, P07 overlap pair); changed
   sections of superseded documents are only judged if retrieval surfaced them; conditional
