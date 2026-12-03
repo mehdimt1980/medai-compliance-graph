@@ -174,7 +174,17 @@ def eval_agent(
         encoding="utf-8",
     )
     (out.with_suffix(".json")).write_text(
-        json.dumps([r.model_dump() for r in results], ensure_ascii=False, indent=1) + "\n",
+        json.dumps(
+            {
+                "agent": label,
+                "scores": [r.model_dump() for r in results],
+                # The answers themselves, so every score can be checked against the text.
+                "answers": [a.model_dump() for a in produced],
+            },
+            ensure_ascii=False,
+            indent=1,
+        )
+        + "\n",
         encoding="utf-8",
     )
     passed = sum(r.passed for r in results)
