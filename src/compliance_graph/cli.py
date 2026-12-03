@@ -174,5 +174,54 @@ def extract(
         raise typer.Exit(1)
 
 
+@app.command()
+def review(
+    regulation: Annotated[
+        str | None, typer.Option("--regulation", "-r", help="ai_act or mdr (default: all)")
+    ] = None,
+    reviewer: Annotated[
+        str | None, typer.Option(help="Name stored on review events (default: git user.name)")
+    ] = None,
+    limit: Annotated[int | None, typer.Option(help="Review at most this many")] = None,
+) -> None:
+    """Accept, edit or reject proposed requirements one by one."""
+    from rich.console import Console
+
+    from compliance_graph.config import get_settings
+    from compliance_graph.graph.db import open_driver
+    from compliance_graph.review import store
+    from compliance_graph.review.session import default_reviewer, run_review
+    from compliance_graph.sources.registry import get_spec
+
+    settings = get_settings()
+    name = default_reviewer(reviewer or settings.reviewer)
+    short_name = get_spec(regulation).short_name if regulation else None
+    console = Console()
+
+    with open_driver(settings) as driver:
+        db = settings.neo4j_database
+        items = store.fetch_queue(driver, db, short_name, limit)
+        if not items:
+            console.print("No proposed requirements to review.")
+            return
+        console.print(f"Reviewing {len(items)} proposed requirement(s) as {name!r}.")
+
+        class Backend:
+            def decide(self, item, decision, note):
+                store.record_decision(driver, db, item.uid, decision, name, note)
+
+            def edit(self, item, edit, note):
+                return store.record_edit(driver, db, item, edit, name, note)
+
+        def ask(question: str, default: str | None) -> str:
+            return typer.prompt(question, default=default or "", show_default=bool(default))
+
+        summary = run_review(items, Backend(), ask, console)
+    console.print(
+        f"accepted {summary.accepted}, edited {summary.edited}, rejected {summary.rejected}, "
+        f"skipped {summary.skipped}, errors {len(summary.errors)}"
+    )
+
+
 if __name__ == "__main__":
     app()
