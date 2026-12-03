@@ -244,6 +244,11 @@ def test_metrics_and_report() -> None:
     report = render_report([result], [record], gold_set, calibration, "abc123")
     assert "| **All** | 1 | 2 | 2 | 1 | 50.0% | 50.0% | 50.0% |" in report
     assert "missed" in report and "unmatched prediction" in report
+    assert "Independence caveat" not in report
+    gold_by_claude = gold_set.model_copy(update={"annotator": "Claude"})
+    claude_record = record.model_copy(update={"model": "claude-opus-5-5"})
+    caveat = render_report([result], [claude_record], gold_by_claude, calibration, "abc")
+    assert "Independence caveat" in caveat
 
 
 def test_unextracted_gold_provision_is_an_error() -> None:

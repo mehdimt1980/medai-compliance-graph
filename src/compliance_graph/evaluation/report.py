@@ -24,6 +24,11 @@ def _row(label: str, t: Totals) -> str:
     )
 
 
+def _same_family(model: str, annotator: str) -> bool:
+    """True when the extracting model and the gold annotator are both Claude models."""
+    return model.lower().startswith("claude") and "claude" in annotator.lower()
+
+
 def _short(text: str, limit: int = 110) -> str:
     text = text.replace("|", "\\|")
     return text if len(text) <= limit else text[: limit - 1] + "…"
@@ -61,6 +66,19 @@ def render_report(
         f" highest negative {calibration.max_negative_score:.3f})",
         f"- Report generated at code `{git_rev}`",
         "",
+    ]
+    if any(_same_family(r.model, gold.annotator) for r in records):
+        lines += [
+            "> **Independence caveat.** The predictions come from the same model family that "
+            "drafted the gold set (Claude), following the same written guidelines. The "
+            "extracting agents never saw the gold set, but shared conventions make agreement "
+            "(especially on statement wording, which the semantic matcher scores) higher than "
+            "an independent model or annotator would reach. Read these numbers as a check of "
+            "the pipeline and of guideline consistency, not as an independent accuracy "
+            "estimate.",
+            "",
+        ]
+    lines += [
         "## Results",
         "",
         "| Regulation | Provisions | Gold | Predicted | Matched | Precision | Recall | F1 | "
