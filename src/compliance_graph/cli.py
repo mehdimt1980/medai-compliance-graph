@@ -136,7 +136,7 @@ def ingest_cmd(
 def extract(
     regulation: RegulationOpt,
     provider: Annotated[
-        str | None, typer.Option(help="anthropic or ollama (default: CGRAPH_PROVIDER)")
+        str | None, typer.Option(help="anthropic, openai or ollama (default: CGRAPH_PROVIDER)")
     ] = None,
     only: Annotated[
         list[str] | None,

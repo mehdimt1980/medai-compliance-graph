@@ -24,7 +24,7 @@ def _settings():
 @agent_app.command("ask")
 def ask(
     question: Annotated[str, typer.Argument(help="Question in natural language")],
-    provider: Annotated[str | None, typer.Option(help="anthropic or ollama")] = None,
+    provider: Annotated[str | None, typer.Option(help="anthropic, openai or ollama")] = None,
 ) -> None:
     """Answer one question with tool calls; prints the answer, sources and tool log."""
     from compliance_graph.agent import run_agent
@@ -88,7 +88,7 @@ def tool(
 
 @agent_app.command("eval")
 def eval_agent(
-    provider: Annotated[str | None, typer.Option(help="anthropic or ollama")] = None,
+    provider: Annotated[str | None, typer.Option(help="anthropic, openai or ollama")] = None,
     answers: Annotated[
         Path | None,
         typer.Option(help="Score answers written outside the CLI (agent sessions) instead"),

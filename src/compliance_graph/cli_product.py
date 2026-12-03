@@ -17,7 +17,7 @@ product_app = typer.Typer(
 )
 
 ProviderOpt = Annotated[
-    str | None, typer.Option(help="anthropic or ollama (default: CGRAPH_PROVIDER)")
+    str | None, typer.Option(help="anthropic, openai or ollama (default: CGRAPH_PROVIDER)")
 ]
 ExportOpt = Annotated[
     Path | None, typer.Option(help="Only write the rendered prompts to this JSONL file")

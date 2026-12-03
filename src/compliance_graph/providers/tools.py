@@ -146,6 +146,85 @@ class OllamaToolProvider:
         return ToolTurn(text=message.get("content") or "", tool_calls=calls)
 
 
+class OpenAIToolProvider:
+    """OpenAI Responses API (function tools are not available with reasoning models on Chat
+    Completions)."""
+
+    name = "openai"
+
+    def __init__(self, model: str, api_key: str | None, max_tokens: int = 4096, client=None):
+        import openai
+
+        self.model = model
+        self.max_tokens = max_tokens
+        self._errors = openai.APIError
+        if client is None:
+            if not api_key:
+                raise ProviderError("OPENAI_API_KEY is not set.")
+            client = openai.OpenAI(api_key=api_key, max_retries=2)
+        self._client = client
+
+    @staticmethod
+    def to_input(messages: list[dict[str, Any]]) -> list[dict[str, Any]]:
+        items: list[dict[str, Any]] = []
+        for m in messages:
+            for b in m["content"]:
+                if b["type"] == "text":
+                    items.append({"role": m["role"], "content": b["text"]})
+                elif b["type"] == "tool_use":
+                    items.append(
+                        {
+                            "type": "function_call",
+                            "call_id": b["id"],
+                            "name": b["name"],
+                            "arguments": json.dumps(b["input"], ensure_ascii=False),
+                        }
+                    )
+                elif b["type"] == "tool_result":
+                    items.append(
+                        {
+                            "type": "function_call_output",
+                            "call_id": b["tool_use_id"],
+                            "output": b["content"],
+                        }
+                    )
+        return items
+
+    def complete_tools(self, system, messages, tools) -> ToolTurn:
+        try:
+            response = self._client.responses.create(
+                model=self.model,
+                instructions=system,
+                input=self.to_input(messages),
+                tools=[
+                    {
+                        "type": "function",
+                        "name": t["name"],
+                        "description": t["description"],
+                        "parameters": t["input_schema"],
+                        "strict": False,
+                    }
+                    for t in tools
+                ],
+                max_output_tokens=self.max_tokens,
+            )
+        except self._errors as exc:
+            raise ProviderError(f"OpenAI API error: {exc}") from exc
+        turn = ToolTurn()
+        for item in response.output:
+            if item.type == "function_call":
+                try:
+                    args = json.loads(item.arguments or "{}")
+                except json.JSONDecodeError:
+                    args = {"_unparseable_arguments": item.arguments}
+                turn.tool_calls.append(ToolCall(item.call_id, item.name, args))
+            elif item.type == "message":
+                turn.text += "".join(
+                    getattr(c, "text", "") for c in item.content if getattr(c, "text", None)
+                )
+        return turn
+
+
 class FakeToolProvider:
     """Scripted turns for tests: ``respond(messages) -> ToolTurn``."""
 
@@ -167,4 +246,6 @@ def make_tool_provider(settings, name: str | None = None) -> ToolProvider:
         return AnthropicToolProvider(settings.anthropic_model, settings.anthropic_api_key)
     if name == "ollama":
         return OllamaToolProvider(settings.ollama_model, settings.ollama_base_url)
+    if name == "openai":
+        return OpenAIToolProvider(settings.openai_model, settings.openai_api_key)
     raise ProviderError(f"Unknown provider {name!r}")

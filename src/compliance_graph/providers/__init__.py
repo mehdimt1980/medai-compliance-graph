@@ -27,4 +27,13 @@ def make_provider(settings: Settings, name: str | None = None) -> LLMProvider:
             base_url=settings.ollama_base_url,
             timeout_s=settings.request_timeout_s,
         )
-    raise ProviderError(f"Unknown provider {name!r}; use 'anthropic' or 'ollama'.")
+    if name == "openai":
+        from compliance_graph.providers.openai_provider import OpenAIProvider
+
+        return OpenAIProvider(
+            model=settings.openai_model,
+            api_key=settings.openai_api_key,
+            max_tokens=settings.max_tokens,
+            timeout_s=settings.request_timeout_s,
+        )
+    raise ProviderError(f"Unknown provider {name!r}; use 'anthropic', 'openai' or 'ollama'.")

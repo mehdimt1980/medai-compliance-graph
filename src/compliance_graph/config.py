@@ -22,10 +22,12 @@ class Settings(BaseSettings):
     neo4j_password: str = ""
     neo4j_database: str = "neo4j"
 
-    provider: Literal["anthropic", "ollama"] = "anthropic"
+    provider: Literal["anthropic", "openai", "ollama"] = "anthropic"
     # The Anthropic SDK's standard variable name, not CGRAPH_-prefixed.
     anthropic_api_key: str | None = Field(default=None, validation_alias="ANTHROPIC_API_KEY")
     anthropic_model: str = "claude-sonnet-5-5"
+    openai_api_key: str | None = Field(default=None, validation_alias="OPENAI_API_KEY")
+    openai_model: str = "gpt-6-luna"
     ollama_base_url: str = "http://localhost:11434"
     ollama_model: str = "qwen3.5:4b"
 
