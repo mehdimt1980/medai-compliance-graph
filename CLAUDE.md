@@ -112,7 +112,8 @@ Status (2026-12-03): Phases 1-5 done.
 - Phase 5: Streamlit UI (src/compliance_graph/ui/, `cgraph ui`, localhost, light theme;
   review buttons only with CGRAPH_UI_ALLOW_REVIEW=true); evals/REPORT.md (all evals);
   README rewritten (Mermaid architecture, results, limitations; phase notes in docs/phases.md);
-  docs/demo.gif from built-in-browser screenshots; scripts/rebuild_offline.sh rebuilds the graph
+  docs/demo.gif from built-in-browser screenshots; traceability matrix export (analysis/matrix.py,
+  `product export-matrix`, UI download; formula-injection guard); scripts/rebuild_offline.sh rebuilds the graph
   without API keys by replaying data/agent answers. Clean-clone test: all evals identical except
   HNSW effects (3/160 overlap candidates without recorded answer, two retrieval ranks shifted;
   embeddings bit-identical).
@@ -188,6 +189,7 @@ uv run cgraph product load && uv run cgraph product embed
 uv run cgraph product link-evidence --provider anthropic   # or --export / --answers ... --check
 uv run cgraph product find-contradictions --provider anthropic
 uv run cgraph product gap-report && uv run cgraph product eval
+uv run cgraph product export-matrix --as-of 2026-12-03   # Excel traceability matrix
 uv run cgraph law versions -r ai_act && uv run cgraph law rules
 uv run cgraph law asof --date 2027-09-01
 uv run cgraph product overlaps && uv run cgraph product eval-overlaps

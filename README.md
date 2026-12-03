@@ -38,6 +38,11 @@ project, with planted gaps, outdated evidence and one contradiction to test the 
 - **Ask the graph.** A tool-calling agent answers from 12 read-only graph tools, including
   graph-aware semantic search (GraphRAG). Every answer must cite ids that the tools returned.
   The same tools are served over **MCP**.
+- **Traceability matrix (Excel).** The deliverable a regulatory-affairs team works in: one row
+  per requirement with the verbatim legal text and its source, the evidence quotes, evidence
+  lost in superseded versions, the status on a date, AI Act ↔ MDR overlaps, and columns for
+  the reviewer's decision, comment, owner and due date. Example:
+  [`reports/traceability_ASM-DA-001_2026-12-03.xlsx`](reports/traceability_ASM-DA-001_2026-12-03.xlsx).
 - **UI.** A Streamlit app for the gap analysis, the graph view of each requirement, what-if
   comparisons, search, the agent and link review.
 
@@ -146,6 +151,7 @@ Then, for example:
 
 ```bash
 uv run cgraph product gap-report                       # reports/doku-assistent_gaps.md
+uv run cgraph product export-matrix --as-of 2026-12-03 # traceability matrix (.xlsx)
 uv run cgraph law asof --date 2027-09-01               # law, documents and dates on a day
 uv run cgraph product compare ASM-DA-001 ASM-DA-002    # what if the intended purpose changes
 uv run cgraph agent tool semantic_search '{"query": "switch the AI off"}'
@@ -195,6 +201,8 @@ are enabled with `CGRAPH_UI_ALLOW_REVIEW=true`. The UI binds to `localhost`.
   fusion and returns each hit with its one-hop graph neighbourhood: provision, evidence and
   overlaps for a requirement; document version and evidenced requirements for a section. It
   does not build community summaries.
+- **Model text never becomes a formula.** Text from documents or model output that starts like
+  an Excel formula (`=`, `+`, `-`, `@`) is written to the matrix as plain text.
 - **Validated LLM output.** All LLM output is validated with Pydantic plus semantic checks (for
   example, that quotes are verbatim). A failed answer is retried once with the error, then
   fails. Answers produced outside the CLI are replayed through the same checks.
