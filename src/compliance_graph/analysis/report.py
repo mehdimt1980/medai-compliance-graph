@@ -13,6 +13,7 @@ _TITLES = {
     "partial": "Partially evidenced",
     "covered": "Covered",
     "not_assessed": "Not assessed (no successful evidence judgement)",
+    "not_applicable": "Not applicable (other party's duty or a permission)",
 }
 
 
@@ -46,20 +47,23 @@ def render_gap_report(
         "",
         "## Summary",
         "",
-        "| Regulation | Requirements | Gap | Outdated | Partial | Covered | Not assessed |",
-        "|---|---:|---:|---:|---:|---:|---:|",
+        "| Regulation | Requirements | Gap | Outdated | Partial | Covered | Not assessed | "
+        "Not applicable |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|",
     ]
     for regulation in sorted({s.regulation for s in statuses}):
         subset = [s for s in statuses if s.regulation == regulation]
         c = Counter(s.status for s in subset)
         lines.append(
             f"| {regulation} | {len(subset)} | {c['gap']} | {c['outdated']} | {c['partial']} | "
-            f"{c['covered']} | {c['not_assessed']} |"
+            f"{c['covered']} | {c['not_assessed']} | {c['not_applicable']} |"
         )
     c = Counter(s.status for s in statuses)
     lines += [
         f"| **All** | {len(statuses)} | {c['gap']} | {c['outdated']} | {c['partial']} | "
-        f"{c['covered']} | {c['not_assessed']} |",
+        f"{c['covered']} | {c['not_assessed']} | {c['not_applicable']} |",
+        "",
+        f"Applicability: {assessment.applies_to.rationale}",
         "",
         f"Contradictions between current documents: **{len(contradictions)}**.",
         "",

@@ -240,6 +240,7 @@ def test_phase2_pipeline(driver, tmp_path) -> None:
         assumptions=["A1"],
         reasoning=[{"text": "t", "cites": ["ai_act:art_9.par_1", "section:P-1@1.0#1"]}],
         conclusion="c",
+        applies_to={"actors": ["provider"], "modalities": ["shall"], "rationale": "r"},
         scope={"ai_act": ["art_9.par_1", "art_9.par_2"]},
     )
     cited_p, cited_s, scope = resolve(
@@ -266,7 +267,9 @@ def test_phase2_pipeline(driver, tmp_path) -> None:
         started_at="2026-12-03T00:00:00Z",
     )
     stats = store_evidence(driver, DB, run, outcomes, evidence_links(candidates, outcomes))
-    assert stats["new"] == stats["links"] >= 3
+    # Unchanged sections of a superseded version are collapsed onto the current one, so Art. 9(1)
+    # links only to R-1 v1.1 §1, and Art. 9(2)(b) to the section that exists only in v1.0.
+    assert stats["new"] == stats["links"] == 2
 
     statuses = {s.quoted_path: s.status for s in requirement_statuses(driver, DB, "ASM-T")}
     assert statuses == {

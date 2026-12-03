@@ -31,6 +31,14 @@ class ReasoningStep(BaseModel):
     cites: list[str] = Field(min_length=1)  # "ai_act:<canonical_id>" or "section:<id>"
 
 
+class AppliesTo(BaseModel):
+    """Which requirements count for the gap analysis (others are reported as not applicable)."""
+
+    actors: list[str] = Field(min_length=1)
+    modalities: list[str] = Field(min_length=1)
+    rationale: str
+
+
 class Assessment(BaseModel):
     id: str
     synthetic: bool
@@ -39,6 +47,7 @@ class Assessment(BaseModel):
     assumptions: list[str] = Field(min_length=1)
     reasoning: list[ReasoningStep] = Field(min_length=1)
     conclusion: str
+    applies_to: AppliesTo
     scope: dict[RegulationKey, list[str]]
 
 
@@ -103,7 +112,9 @@ def store_assessment(
           ON CREATE SET a.created_at = $now
         SET a.question = $question, a.assumptions = $assumptions,
             a.reasoning = $reasoning, a.conclusion = $conclusion, a.recorded_at = $now,
-            a.method = 'human-authored (synthetic)'
+            a.method = 'human-authored (synthetic)',
+            a.applicable_actors = $actors, a.applicable_modalities = $modalities,
+            a.applicability_rationale = $applicability
         MERGE (a)-[:ABOUT]->(product)
         WITH a
         CALL (a) {
@@ -129,6 +140,9 @@ def store_assessment(
         assumptions=assessment.assumptions,
         reasoning=[f"{s.text} [{'; '.join(s.cites)}]" for s in assessment.reasoning],
         conclusion=assessment.conclusion,
+        actors=assessment.applies_to.actors,
+        modalities=assessment.applies_to.modalities,
+        applicability=assessment.applies_to.rationale,
         cited_provisions=cited_provisions,
         cited_sections=cited_sections,
         scope=scope,

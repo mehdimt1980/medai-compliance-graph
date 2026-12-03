@@ -174,6 +174,10 @@ def test_classify(judged, evidence_refs, expected) -> None:
     assert classify(judged, evidence_refs) == expected
 
 
+def test_requirements_outside_the_assessments_applicability_are_not_gaps() -> None:
+    assert classify(True, [], applicable=False) == "not_applicable"
+
+
 def status(uid: str, cid: str, quote: str, value: str, regulation: str = "AI Act"):
     return RequirementStatus(
         uid=uid,
@@ -187,6 +191,7 @@ def status(uid: str, cid: str, quote: str, value: str, regulation: str = "AI Act
         modality="shall",
         review_status="proposed",
         judged=True,
+        applicable=True,
         evidence=[],
         status=value,
     )

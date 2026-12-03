@@ -8,6 +8,8 @@ are excluded; rejected evidence links are ignored):
 - outdated      evidence exists only in superseded document versions
 - gap           judged, and no evidence in any version
 - not_assessed  never judged by an evidence-linking run (so no claim either way)
+- not_applicable the assessment does not apply it to this product: a duty of another party
+                (e.g. the Commission) or a permission ("may"), see Assessment.applies_to
 """
 
 from __future__ import annotations
@@ -17,8 +19,15 @@ from typing import Literal
 from neo4j import Driver
 from pydantic import BaseModel
 
-Status = Literal["covered", "partial", "outdated", "gap", "not_assessed"]
-STATUS_ORDER: tuple[Status, ...] = ("gap", "outdated", "partial", "covered", "not_assessed")
+Status = Literal["covered", "partial", "outdated", "gap", "not_assessed", "not_applicable"]
+STATUS_ORDER: tuple[Status, ...] = (
+    "gap",
+    "outdated",
+    "partial",
+    "covered",
+    "not_assessed",
+    "not_applicable",
+)
 
 
 class EvidenceRef(BaseModel):
@@ -45,6 +54,7 @@ class RequirementStatus(BaseModel):
     modality: str
     review_status: str
     judged: bool
+    applicable: bool
     evidence: list[EvidenceRef]
     status: Status
 
@@ -61,7 +71,9 @@ class Contradiction(BaseModel):
     model: str | None
 
 
-def classify(judged: bool, evidence: list[EvidenceRef]) -> Status:
+def classify(judged: bool, evidence: list[EvidenceRef], applicable: bool = True) -> Status:
+    if not applicable:
+        return "not_applicable"
     if not judged:
         return "not_assessed"
     usable = [e for e in evidence if e.status != "rejected"]
@@ -82,10 +94,10 @@ def requirement_statuses(driver: Driver, database: str, assessment: str) -> list
         WHERE r.review_status IN ['proposed', 'accepted']
         MATCH (r)-[:QUOTES]->(q:Provision)
         OPTIONAL MATCH (run:JudgingRun)-[:JUDGED {ok: true}]->(r)
-        WITH scope, unit, r, q, count(run) > 0 AS judged
+        WITH a, scope, unit, r, q, count(run) > 0 AS judged
         OPTIONAL MATCH (d:Document)-[:HAS_SECTION]->(s:Section)-[e:EVIDENCES]->(r)
         OPTIONAL MATCH (newer:Document)-[:SUPERSEDES]->(d)
-        WITH scope, unit, r, q, judged,
+        WITH a, scope, unit, r, q, judged,
              collect(CASE WHEN s IS NULL THEN NULL ELSE {
                section: s.id, label: s.label, heading: s.heading, strength: e.strength,
                quote: e.quote, rationale: e.rationale, status: e.status,
@@ -93,7 +105,9 @@ def requirement_statuses(driver: Driver, database: str, assessment: str) -> list
         RETURN r.uid AS uid, unit.regulation AS regulation, unit.path AS unit_path,
                q.path AS quoted_path, q.canonical_id AS canonical_id,
                r.statement AS statement, r.source_quote AS source_quote, r.actor AS actor,
-               r.modality AS modality, r.review_status AS review_status, judged, evidence
+               r.modality AS modality, r.review_status AS review_status, judged, evidence,
+               r.actor IN a.applicable_actors AND r.modality IN a.applicable_modalities
+                 AS applicable
         ORDER BY scope.order, r.quote_start
         """,
         assessment=assessment,
@@ -105,7 +119,11 @@ def requirement_statuses(driver: Driver, database: str, assessment: str) -> list
         data = dict(rec)
         evidence = [EvidenceRef(**e) for e in data.pop("evidence")]
         out.append(
-            RequirementStatus(**data, evidence=evidence, status=classify(data["judged"], evidence))
+            RequirementStatus(
+                **data,
+                evidence=evidence,
+                status=classify(data["judged"], evidence, data["applicable"]),
+            )
         )
     return out
 
