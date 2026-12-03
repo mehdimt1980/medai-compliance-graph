@@ -251,7 +251,7 @@ def test_fulltext_query_keeps_only_plain_words() -> None:
     from compliance_graph.evidence.candidates import fulltext_query
 
     query = fulltext_query('The provider shall: "log" events (AND) OR* name~2 title:x', "events")
-    assert query == "events name2 title"
+    assert query == "events name title"  # "name~2" splits into "name" and "2" (dropped)
     assert all(ch.isalnum() or ch == " " for ch in query)
 
 
