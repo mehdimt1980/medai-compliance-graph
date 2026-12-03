@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+build/
+dist/
+
+# Tooling
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Secrets
+.env
+
+# Raw downloads from Cellar/EUR-Lex (large, re-fetchable; parsed JSON is committed instead)
+data/raw/
+
+# LLM response cache (re-creatable, may be large)
+data/cache/
+
+# Local embedding model weights
+models/
+
+# Editors / OS
+.idea/
+.vscode/
+.DS_Store

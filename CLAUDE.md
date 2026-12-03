@@ -1,0 +1,127 @@
+# CLAUDE.md — project memory for MedAI Compliance Graph
+
+## Goal
+Portfolio project (GitHub: mehdimt1980) for healthcare-AI / enterprise-AI roles in Germany.
+A knowledge-graph copilot (Neo4j, GraphRAG, agents, MCP) that shows whether a medical AI
+product meets the EU AI Act (Regulation (EU) 2024/1689) and the MDR (Regulation (EU) 2017/745),
+and where it does not. The product under assessment is the sibling project Doku-Assistent
+(German clinical voice-to-documentation prototype); its technical file is synthetic (Phase 2).
+It must read as professional engineering: clean code, tests, small commits, honest README.
+
+## Hard constraints (never violate)
+- **Not legal advice.** README and UI say: research prototype, not legal or regulatory advice,
+  not a substitute for a notified body or regulatory expert.
+- **Official sources only.** Regulation texts come from the Publications Office (Cellar /
+  EUR-Lex). Every provision stores CELEX, source URL and retrieval time.
+- **Standards are copyrighted** (ISO 13485, ISO 14971, IEC 62304, …): number + title only,
+  never their text.
+- **No legal facts from memory.** Application dates, classification rules etc. must trace to a
+  stored provision. Unverified dates stay null with `validity_status: "unverified"`.
+  The AI Act is amended by Regulation (EU) 2026/1744 (Digital Omnibus on AI, 8 July 2026);
+  dates must come from the amended text, not from the 2024 original.
+- **Classification is an assessment, never a fact**: reasoned, cited, with the intended purpose
+  as an explicit assumption.
+- **Provenance everywhere**: every Requirement and evidence link has source span, extraction
+  method (llm / human), model, timestamp, review status.
+- **LLM layer**: one `LLMProvider` protocol; backends Anthropic (key via env) and Ollama; a
+  `FakeProvider` for tests. All output validated with Pydantic (+ semantic checks such as
+  verbatim quotes); retry once with the error, then fail loudly.
+- **Agent Cypher tools** (Phase 4) are read-only and parameterised; no string-built queries
+  from model output; write clauses blocked on the agent path.
+- **No secrets in the repo.** `.env` is git-ignored; `.env.example` documents every variable.
+- Tests run without network or API keys. Integration tests need Docker (testcontainers).
+- Code, docs and commit messages in English. Regulation texts in English for now.
+
+## Graph model
+```
+(:Regulation {celex_base, short_name, title})
+  -[:HAS_VERSION]->(:RegulationVersion {celex, kind: "oj"|"consolidated", version_date,
+                     source_url, cellar_url, retrieved_at, sha256})
+  -[:HAS_PROVISION]->(:Provision)          # top-level provisions of that version
+(:RegulationVersion)-[:AMENDED_BY {source}]->(:Regulation)   # metadata from Cellar
+(:Provision {uid, celex, regulation, canonical_id e.g. "art_9.par_2.pt_a",
+             path e.g. "Art. 9(2)(a)" / "Annex I §17.2", kind, number, heading,
+             text, full_text, text_sha256, valid_from, valid_to, validity_status})
+  -[:HAS_PART {order}]->(:Provision)
+(:Provision)-[:STATES]->(:Requirement)    # provision the extraction ran on
+(:Requirement)-[:QUOTES]->(:Provision)    # narrowest provision containing the quote
+(:Requirement {uid, statement, actor, modality, source_quote, quote_start, quote_end,
+               extraction_method: "llm"|"human", model, review_status:
+               proposed|accepted|rejected|superseded, created_at})
+  -[:EXTRACTED_IN]->(:ExtractionRun {run_id, provider, model, prompt_version, prompt_sha,
+                                      git_rev, started_at})
+  -[:REVIEWED]->(:ReviewEvent {decision, reviewer, at, note})
+(:Requirement)-[:REVISES]->(:Requirement) # human edit of an LLM requirement
+(:Requirement)-[:REFERENCES]->(:Provision|:Standard|:Guidance)
+(:Requirement)-[:OVERLAPS_WITH {rationale, confidence, method}]->(:Requirement)   # Phase 3
+(:Product)-[:DOCUMENTED_BY]->(:Document)-[:HAS_SECTION]->(:Section)              # Phase 2
+(:Section)-[:EVIDENCES {status, confidence, rationale, reviewed_by,
+                        valid_from, valid_to, recorded_at}]->(:Requirement)
+(:Document)-[:SUPERSEDES]->(:Document); (:Section)-[:CONTRADICTS]->(:Section)
+(:Assessment {id, question, conclusion, assumptions, created_at})-[:CITES]->(...)
+(:Standard {number, title}); (:Guidance {id, title, source_url})
+```
+- Provision `uid` = `<version celex>/<canonical_id>`; Requirement `uid` = hash of provision
+  uid + normalised quote + actor + modality (MERGE key → idempotent extraction).
+- Temporal rule: valid time (`valid_from/valid_to`) + recorded time (`recorded_at`). Never
+  delete; close intervals or mark superseded.
+- Actor enum: provider, deployer, manufacturer, authorised_representative, importer,
+  distributor, notified_body, member_state, commission, other.
+- Modality enum: shall, shall_not, should, may.
+
+## Phases
+1. Scaffold, Neo4j, schema, regulation ingestion, requirement extraction with provenance,
+   review CLI, extraction eval.
+2. Synthetic Doku-Assistent technical file (planted gaps + one contradiction), evidence
+   linking, gap/contradiction queries, planted-gap eval.
+3. Temporal "as of" queries, document versioning, cross-regulation overlaps, intended-purpose
+   re-assessment.
+4. Agent with read-only Cypher tools + MCP server.
+5. UI, full eval report, README with architecture diagram, results table, demo GIF.
+
+Work one phase at a time; stop and report at the end of each phase.
+
+## Layout
+```
+src/compliance_graph/
+  config.py        pydantic-settings, reads .env (CGRAPH_*)
+  sources/         regulation registry (CELEX, scope), Cellar fetch + amendment metadata
+  parsing/         EUR-Lex XHTML -> provision tree (numbering kept exactly), JSON model
+  graph/           driver, schema (constraints/indexes), loaders, requirement store
+  providers/       LLMProvider protocol + anthropic, ollama, fake
+  llm.py           call_structured: validate -> feedback retry -> fail loudly
+  prompts/         prompt templates (*.md)
+  extraction/      requirement schema, verbatim-quote check, extractor
+  review/          interactive review CLI
+  evaluation/      gold loading, semantic matching, metrics, markdown report
+  cli.py           Typer CLI `cgraph`
+data/raw/          raw Cellar downloads (git-ignored)
+data/processed/    parsed regulations as versioned JSON (committed; graph rebuilds offline)
+evals/gold/        hand-written gold requirements + matching calibration pairs
+evals/results/     committed markdown eval reports
+tests/             pytest; `-m integration` needs Docker
+```
+
+## Conventions
+- Python ≥ 3.11, uv, Pydantic v2, pytest, ruff (lint + format, line length 100).
+- Text normalisation only collapses whitespace / NBSP; never change quotes or dashes.
+- Cypher always parameterised; constraints and indexes created with `IF NOT EXISTS`.
+- Commits: small, imperative, conventional prefix (`feat:`, `test:`, `data:`, `docs:`,
+  `chore:`, `eval:`).
+- Run `uv run ruff check . && uv run ruff format --check . && uv run pytest` before committing.
+- Sandbox note: in this environment sandboxed shell commands fail (user-namespace restriction);
+  Docker and network commands run unsandboxed with approval.
+
+## Commands
+```bash
+uv sync                                   # add --extra embeddings for the vector/eval parts
+docker compose up -d                      # Neo4j 5.26 + APOC on bolt://localhost:7687
+uv run cgraph schema                      # constraints + indexes, idempotent
+uv run cgraph fetch --regulation ai_act   # download from Cellar into data/raw/
+uv run cgraph ingest --regulation ai_act  # parse -> data/processed/*.json -> Neo4j
+uv run cgraph extract --regulation ai_act --provider anthropic
+uv run cgraph review
+uv run cgraph eval-extraction
+uv run pytest -m "not integration"        # fast, offline
+uv run pytest -m integration              # needs Docker
+```
