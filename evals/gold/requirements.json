@@ -1,0 +1,480 @@
+{
+  "version": 1,
+  "status": "draft",
+  "annotator": "Claude (drafted from the consolidated texts; awaiting human review)",
+  "reviewed_by": null,
+  "guidelines": "evals/gold/README.md",
+  "provisions": [
+    {
+      "regulation": "ai_act",
+      "canonical_id": "art_9.par_2",
+      "path": "Art. 9(2)",
+      "requirements": [
+        {
+          "statement": "The provider shall plan and run the risk management system as a continuous iterative process throughout the entire lifecycle of the high-risk AI system, with regular systematic review and updating.",
+          "actor": "provider",
+          "actor_explicit": false,
+          "modality": "shall",
+          "source_quote": "The risk management system shall be understood as a continuous iterative process planned and run throughout the entire lifecycle of a high-risk AI system, requiring regular systematic review and updating"
+        },
+        {
+          "statement": "The risk management system shall include the identification and analysis of the known and reasonably foreseeable risks the high-risk AI system can pose to health, safety or fundamental rights when used in accordance with its intended purpose.",
+          "actor": "provider",
+          "actor_explicit": false,
+          "modality": "shall",
+          "source_quote": "the identification and analysis of the known and the reasonably foreseeable risks that the high-risk AI system can pose to health, safety or fundamental rights"
+        },
+        {
+          "statement": "The risk management system shall include the estimation and evaluation of the risks that may emerge when the high-risk AI system is used in accordance with its intended purpose and under conditions of reasonably foreseeable misuse.",
+          "actor": "provider",
+          "actor_explicit": false,
+          "modality": "shall",
+          "source_quote": "the estimation and evaluation of the risks that may emerge when the high-risk AI system is used in accordance with its intended purpose, and under conditions of reasonably foreseeable misuse"
+        },
+        {
+          "statement": "The risk management system shall include the evaluation of other risks possibly arising, based on the analysis of data from the post-market monitoring system.",
+          "actor": "provider",
+          "actor_explicit": false,
+          "modality": "shall",
+          "source_quote": "the evaluation of other risks possibly arising, based on the analysis of data gathered from the post-market monitoring system referred to in Article 72"
+        },
+        {
+          "statement": "The risk management system shall include the adoption of appropriate and targeted risk management measures designed to address the identified risks.",
+          "actor": "provider",
+          "actor_explicit": false,
+          "modality": "shall",
+          "source_quote": "the adoption of appropriate and targeted risk management measures designed to address the risks identified pursuant to point (a)"
+        }
+      ]
+    },
+    {
+      "regulation": "ai_act",
+      "canonical_id": "art_9.par_5",
+      "path": "Art. 9(5)",
+      "requirements": [
+        {
+          "statement": "The provider shall ensure that risk management measures keep the residual risk of each hazard and the overall residual risk of the high-risk AI system at a level judged acceptable.",
+          "actor": "provider",
+          "actor_explicit": false,
+          "modality": "shall",
+          "source_quote": "shall be such that the relevant residual risk associated with each hazard, as well as the overall residual risk of the high-risk AI systems is judged to be acceptable"
+        },
+        {
+          "statement": "The provider shall eliminate or reduce identified and evaluated risks as far as technically feasible through adequate design and development of the high-risk AI system.",
+          "actor": "provider",
+          "actor_explicit": false,
+          "modality": "shall",
+          "source_quote": "elimination or reduction of risks identified and evaluated pursuant to paragraph 2 in as far as technically feasible through adequate design and development of the high-risk AI system"
+        },
+        {
+          "statement": "Where appropriate, the provider shall implement adequate mitigation and control measures for risks that cannot be eliminated.",
+          "actor": "provider",
+          "actor_explicit": false,
+          "modality": "shall",
+          "source_quote": "where appropriate, implementation of adequate mitigation and control measures addressing risks that cannot be eliminated"
+        },
+        {
+          "statement": "The provider shall provide the information required pursuant to Article 13 and, where appropriate, training to deployers.",
+          "actor": "provider",
+          "actor_explicit": false,
+          "modality": "shall",
+          "source_quote": "provision of information required pursuant to Article 13 and, where appropriate, training to deployers"
+        },
+        {
+          "statement": "When eliminating or reducing risks related to use, the provider shall give due consideration to the deployer's technical knowledge, experience, education and expected training and to the presumable context of use.",
+          "actor": "provider",
+          "actor_explicit": false,
+          "modality": "shall",
+          "source_quote": "due consideration shall be given to the technical knowledge, experience, education, the training to be expected by the deployer, and the presumable context in which the system is intended to be used"
+        }
+      ]
+    },
+    {
+      "regulation": "ai_act",
+      "canonical_id": "art_11.par_1",
+      "path": "Art. 11(1)",
+      "requirements": [
+        {
+          "statement": "The provider shall draw up the technical documentation of the high-risk AI system before the system is placed on the market or put into service.",
+          "actor": "provider",
+          "actor_explicit": false,
+          "modality": "shall",
+          "source_quote": "The technical documentation of a high-risk AI system shall be drawn up before that system is placed on the market or put into service"
+        },
+        {
+          "statement": "The provider shall keep the technical documentation up to date.",
+          "actor": "provider",
+          "actor_explicit": false,
+          "modality": "shall",
+          "source_quote": "shall be kept up-to date"
+        },
+        {
+          "statement": "The provider shall draw up the technical documentation so that it demonstrates compliance with the requirements of Section 2 and gives national competent authorities and notified bodies the information needed to assess compliance in a clear and comprehensive form.",
+          "actor": "provider",
+          "actor_explicit": false,
+          "modality": "shall",
+          "source_quote": "That technical documentation shall be drawn up in such a way as to demonstrate that the high-risk AI system complies with the requirements set out in this Section and to provide national competent authorities and notified bodies with the necessary information in a clear and comprehensive form"
+        },
+        {
+          "statement": "The technical documentation shall contain, at a minimum, the elements set out in Annex IV.",
+          "actor": "provider",
+          "actor_explicit": false,
+          "modality": "shall",
+          "source_quote": "It shall contain, at a minimum, the elements set out in Annex IV"
+        },
+        {
+          "statement": "A provider that is an SME, including a start-up, or an SMC may provide the elements of the technical documentation specified in Annex IV in a simplified manner.",
+          "actor": "provider",
+          "actor_explicit": true,
+          "modality": "may",
+          "source_quote": "SMEs, including start-ups, and SMCs, may provide the elements of the technical documentation specified in Annex IV in a simplified manner",
+          "note": "The party is named as SMEs/SMCs, i.e. providers of a given size."
+        },
+        {
+          "statement": "The Commission shall establish a simplified technical documentation form targeted at the needs of SMEs, including start-ups, and SMCs.",
+          "actor": "commission",
+          "actor_explicit": true,
+          "modality": "shall",
+          "source_quote": "the Commission shall establish a simplified technical documentation form targeted at the needs of SMEs, including start-ups, and SMCs"
+        },
+        {
+          "statement": "A provider that is an SME, start-up or SMC and opts to provide the Annex IV information in a simplified manner shall use the Commission's simplified form.",
+          "actor": "provider",
+          "actor_explicit": true,
+          "modality": "shall",
+          "source_quote": "it shall use the form referred to in this paragraph"
+        },
+        {
+          "statement": "Notified bodies shall accept the simplified technical documentation form for the purposes of the conformity assessment.",
+          "actor": "notified_body",
+          "actor_explicit": true,
+          "modality": "shall",
+          "source_quote": "Notified bodies shall accept the form for the purposes of the conformity assessment"
+        }
+      ]
+    },
+    {
+      "regulation": "ai_act",
+      "canonical_id": "art_12.par_2",
+      "path": "Art. 12(2)",
+      "requirements": [
+        {
+          "statement": "The logging capabilities of the high-risk AI system shall enable the recording of events relevant for identifying situations that may result in the system presenting a risk within the meaning of Article 79(1) or in a substantial modification.",
+          "actor": "provider",
+          "actor_explicit": false,
+          "modality": "shall",
+          "source_quote": "identifying situations that may result in the high-risk AI system presenting a risk within the meaning of Article 79(1) or in a substantial modification"
+        },
+        {
+          "statement": "The logging capabilities of the high-risk AI system shall enable the recording of events relevant for facilitating the post-market monitoring referred to in Article 72.",
+          "actor": "provider",
+          "actor_explicit": false,
+          "modality": "shall",
+          "source_quote": "facilitating the post-market monitoring referred to in Article 72"
+        },
+        {
+          "statement": "The logging capabilities of the high-risk AI system shall enable the recording of events relevant for monitoring its operation as referred to in Article 26(5).",
+          "actor": "provider",
+          "actor_explicit": false,
+          "modality": "shall",
+          "source_quote": "monitoring the operation of high-risk AI systems referred to in Article 26(5)"
+        }
+      ]
+    },
+    {
+      "regulation": "ai_act",
+      "canonical_id": "art_13.par_1",
+      "path": "Art. 13(1)",
+      "requirements": [
+        {
+          "statement": "The provider shall design and develop the high-risk AI system so that its operation is sufficiently transparent for deployers to interpret its output and use it appropriately.",
+          "actor": "provider",
+          "actor_explicit": false,
+          "modality": "shall",
+          "source_quote": "High-risk AI systems shall be designed and developed in such a way as to ensure that their operation is sufficiently transparent to enable deployers to interpret a system’s output and use it appropriately"
+        },
+        {
+          "statement": "The provider shall ensure an appropriate type and degree of transparency with a view to compliance with the relevant obligations of the provider and deployer set out in Section 3.",
+          "actor": "provider",
+          "actor_explicit": false,
+          "modality": "shall",
+          "source_quote": "An appropriate type and degree of transparency shall be ensured with a view to achieving compliance with the relevant obligations of the provider and deployer set out in Section 3"
+        }
+      ]
+    },
+    {
+      "regulation": "ai_act",
+      "canonical_id": "art_14.par_4",
+      "path": "Art. 14(4)",
+      "requirements": [
+        {
+          "statement": "The provider shall provide the high-risk AI system to the deployer in such a way that the persons assigned human oversight can properly understand its relevant capacities and limitations and duly monitor its operation.",
+          "actor": "provider",
+          "actor_explicit": false,
+          "modality": "shall",
+          "source_quote": "to properly understand the relevant capacities and limitations of the high-risk AI system and be able to duly monitor its operation"
+        },
+        {
+          "statement": "The provider shall provide the high-risk AI system in such a way that the persons assigned human oversight can remain aware of the tendency of automatically relying or over-relying on its output (automation bias).",
+          "actor": "provider",
+          "actor_explicit": false,
+          "modality": "shall",
+          "source_quote": "to remain aware of the possible tendency of automatically relying or over-relying on the output produced by a high-risk AI system (automation bias)"
+        },
+        {
+          "statement": "The provider shall provide the high-risk AI system in such a way that the persons assigned human oversight can correctly interpret its output.",
+          "actor": "provider",
+          "actor_explicit": false,
+          "modality": "shall",
+          "source_quote": "to correctly interpret the high-risk AI system’s output"
+        },
+        {
+          "statement": "The provider shall provide the high-risk AI system in such a way that the persons assigned human oversight can decide not to use it or can disregard, override or reverse its output.",
+          "actor": "provider",
+          "actor_explicit": false,
+          "modality": "shall",
+          "source_quote": "to decide, in any particular situation, not to use the high-risk AI system or to otherwise disregard, override or reverse the output of the high-risk AI system"
+        },
+        {
+          "statement": "The provider shall provide the high-risk AI system in such a way that the persons assigned human oversight can intervene in its operation or interrupt it through a 'stop' button or similar procedure that brings it to a halt in a safe state.",
+          "actor": "provider",
+          "actor_explicit": false,
+          "modality": "shall",
+          "source_quote": "to intervene in the operation of the high-risk AI system or interrupt the system through a ‘stop’ button or a similar procedure that allows the system to come to a halt in a safe state"
+        }
+      ]
+    },
+    {
+      "regulation": "mdr",
+      "canonical_id": "anx_I.sec_1",
+      "path": "Annex I §1",
+      "requirements": [
+        {
+          "statement": "The manufacturer shall ensure that the device achieves the performance intended by the manufacturer.",
+          "actor": "manufacturer",
+          "actor_explicit": false,
+          "modality": "shall",
+          "source_quote": "Devices shall achieve the performance intended by their manufacturer"
+        },
+        {
+          "statement": "The manufacturer shall design and manufacture the device so that, during normal conditions of use, it is suitable for its intended purpose.",
+          "actor": "manufacturer",
+          "actor_explicit": false,
+          "modality": "shall",
+          "source_quote": "shall be designed and manufactured in such a way that, during normal conditions of use, they are suitable for their intended purpose"
+        },
+        {
+          "statement": "The manufacturer shall ensure that the device is safe and effective.",
+          "actor": "manufacturer",
+          "actor_explicit": false,
+          "modality": "shall",
+          "source_quote": "They shall be safe and effective"
+        },
+        {
+          "statement": "The device shall not compromise the clinical condition or safety of patients or the safety and health of users or other persons, provided that any associated risks are acceptable when weighed against the benefits to the patient.",
+          "actor": "manufacturer",
+          "actor_explicit": false,
+          "modality": "shall_not",
+          "source_quote": "shall not compromise the clinical condition or the safety of patients, or the safety and health of users or, where applicable, other persons",
+          "note": "The acceptable-risk proviso limits this requirement and is not a separate one (guideline: keep conditions inside the requirement they limit)."
+        }
+      ]
+    },
+    {
+      "regulation": "mdr",
+      "canonical_id": "anx_I.sec_3",
+      "path": "Annex I §3",
+      "requirements": [
+        {
+          "statement": "The manufacturer shall establish, implement, document and maintain a risk management system.",
+          "actor": "manufacturer",
+          "actor_explicit": true,
+          "modality": "shall",
+          "source_quote": "Manufacturers shall establish, implement, document and maintain a risk management system"
+        },
+        {
+          "statement": "The manufacturer shall carry out risk management as a continuous iterative process throughout the entire lifecycle of the device, with regular systematic updating.",
+          "actor": "manufacturer",
+          "actor_explicit": false,
+          "modality": "shall",
+          "source_quote": "Risk management shall be understood as a continuous iterative process throughout the entire lifecycle of a device, requiring regular systematic updating"
+        },
+        {
+          "statement": "The manufacturer shall establish and document a risk management plan for each device.",
+          "actor": "manufacturer",
+          "actor_explicit": true,
+          "modality": "shall",
+          "source_quote": "establish and document a risk management plan for each device"
+        },
+        {
+          "statement": "The manufacturer shall identify and analyse the known and foreseeable hazards associated with each device.",
+          "actor": "manufacturer",
+          "actor_explicit": true,
+          "modality": "shall",
+          "source_quote": "identify and analyse the known and foreseeable hazards associated with each device"
+        },
+        {
+          "statement": "The manufacturer shall estimate and evaluate the risks associated with, and occurring during, the intended use and reasonably foreseeable misuse.",
+          "actor": "manufacturer",
+          "actor_explicit": true,
+          "modality": "shall",
+          "source_quote": "estimate and evaluate the risks associated with, and occurring during, the intended use and during reasonably foreseeable misuse"
+        },
+        {
+          "statement": "The manufacturer shall eliminate or control the estimated risks in accordance with the requirements of Section 4.",
+          "actor": "manufacturer",
+          "actor_explicit": true,
+          "modality": "shall",
+          "source_quote": "eliminate or control the risks referred to in point (c) in accordance with the requirements of Section 4"
+        },
+        {
+          "statement": "The manufacturer shall evaluate the impact of information from the production phase and from the post-market surveillance system on hazards, their frequency, risk estimates, the overall risk, the benefit-risk ratio and risk acceptability.",
+          "actor": "manufacturer",
+          "actor_explicit": true,
+          "modality": "shall",
+          "source_quote": "evaluate the impact of information from the production phase and, in particular, from the post-market surveillance system"
+        },
+        {
+          "statement": "Based on that evaluation, the manufacturer shall, if necessary, amend control measures in line with the requirements of Section 4.",
+          "actor": "manufacturer",
+          "actor_explicit": true,
+          "modality": "shall",
+          "source_quote": "if necessary amend control measures in line with the requirements of Section 4"
+        }
+      ]
+    },
+    {
+      "regulation": "mdr",
+      "canonical_id": "anx_I.sec_4",
+      "path": "Annex I §4",
+      "requirements": [
+        {
+          "statement": "The manufacturer's risk control measures for design and manufacture shall conform to safety principles, taking account of the generally acknowledged state of the art.",
+          "actor": "manufacturer",
+          "actor_explicit": true,
+          "modality": "shall",
+          "source_quote": "Risk control measures adopted by manufacturers for the design and manufacture of the devices shall conform to safety principles, taking account of the generally acknowledged state of the art"
+        },
+        {
+          "statement": "The manufacturer shall manage risks so that the residual risk of each hazard and the overall residual risk are judged acceptable.",
+          "actor": "manufacturer",
+          "actor_explicit": true,
+          "modality": "shall",
+          "source_quote": "Manufacturers shall manage risks so that the residual risk associated with each hazard as well as the overall residual risk is judged acceptable"
+        },
+        {
+          "statement": "As first priority when selecting risk control solutions, the manufacturer shall eliminate or reduce risks as far as possible through safe design and manufacture.",
+          "actor": "manufacturer",
+          "actor_explicit": true,
+          "modality": "shall",
+          "source_quote": "eliminate or reduce risks as far as possible through safe design and manufacture"
+        },
+        {
+          "statement": "As second priority, the manufacturer shall, where appropriate, take adequate protection measures, including alarms if necessary, for risks that cannot be eliminated.",
+          "actor": "manufacturer",
+          "actor_explicit": true,
+          "modality": "shall",
+          "source_quote": "where appropriate, take adequate protection measures, including alarms if necessary, in relation to risks that cannot be eliminated"
+        },
+        {
+          "statement": "As third priority, the manufacturer shall provide information for safety (warnings, precautions, contra-indications) and, where appropriate, training to users.",
+          "actor": "manufacturer",
+          "actor_explicit": true,
+          "modality": "shall",
+          "source_quote": "provide information for safety (warnings/precautions/contra-indications) and, where appropriate, training to users"
+        },
+        {
+          "statement": "The manufacturer shall inform users of any residual risks.",
+          "actor": "manufacturer",
+          "actor_explicit": true,
+          "modality": "shall",
+          "source_quote": "Manufacturers shall inform users of any residual risks"
+        }
+      ]
+    },
+    {
+      "regulation": "mdr",
+      "canonical_id": "anx_I.sec_17.2",
+      "path": "Annex I §17.2",
+      "requirements": [
+        {
+          "statement": "For devices that incorporate software or software that is a device in itself, the manufacturer shall develop and manufacture the software in accordance with the state of the art, taking into account the principles of development life cycle, risk management including information security, verification and validation.",
+          "actor": "manufacturer",
+          "actor_explicit": false,
+          "modality": "shall",
+          "source_quote": "the software shall be developed and manufactured in accordance with the state of the art taking into account the principles of development life cycle, risk management, including information security, verification and validation"
+        }
+      ]
+    },
+    {
+      "regulation": "mdr",
+      "canonical_id": "anx_I.sec_17.4",
+      "path": "Annex I §17.4",
+      "requirements": [
+        {
+          "statement": "The manufacturer shall set out minimum requirements concerning hardware, IT network characteristics and IT security measures, including protection against unauthorised access, necessary to run the software as intended.",
+          "actor": "manufacturer",
+          "actor_explicit": true,
+          "modality": "shall",
+          "source_quote": "Manufacturers shall set out minimum requirements concerning hardware, IT networks characteristics and IT security measures, including protection against unauthorised access, necessary to run the software as intended"
+        }
+      ]
+    },
+    {
+      "regulation": "mdr",
+      "canonical_id": "anx_II.sec_4",
+      "path": "Annex II §4",
+      "requirements": [
+        {
+          "statement": "The technical documentation shall contain information demonstrating conformity with the general safety and performance requirements of Annex I that apply to the device, taking into account its intended purpose.",
+          "actor": "manufacturer",
+          "actor_explicit": false,
+          "modality": "shall",
+          "source_quote": "The documentation shall contain information for the demonstration of conformity with the general safety and performance requirements set out in Annex I that are applicable to the device taking into account its intended purpose"
+        },
+        {
+          "statement": "The technical documentation shall include a justification, validation and verification of the solutions adopted to meet the applicable general safety and performance requirements.",
+          "actor": "manufacturer",
+          "actor_explicit": false,
+          "modality": "shall",
+          "source_quote": "shall include a justification, validation and verification of the solutions adopted to meet those requirements"
+        },
+        {
+          "statement": "The demonstration of conformity shall include the general safety and performance requirements that apply to the device and an explanation of why the others do not apply.",
+          "actor": "manufacturer",
+          "actor_explicit": false,
+          "modality": "shall",
+          "source_quote": "the general safety and performance requirements that apply to the device and an explanation as to why others do not apply"
+        },
+        {
+          "statement": "The demonstration of conformity shall include the method or methods used to demonstrate conformity with each applicable general safety and performance requirement.",
+          "actor": "manufacturer",
+          "actor_explicit": false,
+          "modality": "shall",
+          "source_quote": "the method or methods used to demonstrate conformity with each applicable general safety and performance requirement"
+        },
+        {
+          "statement": "The demonstration of conformity shall include the harmonised standards, common specifications or other solutions applied.",
+          "actor": "manufacturer",
+          "actor_explicit": false,
+          "modality": "shall",
+          "source_quote": "the harmonised standards, CS or other solutions applied"
+        },
+        {
+          "statement": "The demonstration of conformity shall include the precise identity of the controlled documents offering evidence of conformity with each harmonised standard, common specification or other method applied.",
+          "actor": "manufacturer",
+          "actor_explicit": false,
+          "modality": "shall",
+          "source_quote": "the precise identity of the controlled documents offering evidence of conformity with each harmonised standard, CS or other method applied"
+        },
+        {
+          "statement": "The information on controlled documents shall include a cross-reference to the location of the evidence within the full technical documentation and, if applicable, the summary technical documentation.",
+          "actor": "manufacturer",
+          "actor_explicit": false,
+          "modality": "shall",
+          "source_quote": "The information referred to under this point shall incorporate a cross-reference to the location of such evidence within the full technical documentation"
+        }
+      ]
+    }
+  ]
+}
