@@ -245,3 +245,23 @@ def test_evaluate_counts_detections_false_gaps_and_unplanted_findings() -> None:
     assert result.unmatched_entries == ["C2"]
     assert result.contradictions[0].found
     assert [s.uid for s in result.unplanted_gaps] == ["u"]
+
+
+def test_fulltext_query_keeps_only_plain_words() -> None:
+    from compliance_graph.evidence.candidates import fulltext_query
+
+    query = fulltext_query('The provider shall: "log" events (AND) OR* name~2 title:x', "events")
+    assert query == "events name2 title"
+    assert all(ch.isalnum() or ch == " " for ch in query)
+
+
+def test_fusion_ranks_by_both_lists_and_prefers_current_duplicates() -> None:
+    from compliance_graph.evidence.candidates import _fuse
+
+    old = {"id": "R@1.0#1", "sha": "same", "current": False}
+    new = {"id": "R@1.1#1", "sha": "same", "current": True}
+    other = {"id": "X@1.0#1", "sha": "x", "current": True}
+    # "same" is ranked first in both lists (and found twice), "x" only second in one.
+    fused = _fuse([[old, other], [new]], k=5)
+    assert [row["id"] for row, _ in fused] == ["R@1.1#1", "X@1.0#1"]
+    assert _fuse([[old, other], [new]], k=1)[0][0]["id"] == "R@1.1#1"

@@ -179,7 +179,7 @@ def _run_judging(
 
 @product_app.command("link-evidence")
 def link_evidence(
-    k: Annotated[int, typer.Option(help="Candidate sections per requirement")] = 5,
+    k: Annotated[int, typer.Option(help="Candidate sections per requirement")] = 8,
     provider: ProviderOpt = None,
     export: ExportOpt = None,
     answers: AnswersOpt = None,

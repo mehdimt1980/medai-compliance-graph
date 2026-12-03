@@ -2,18 +2,22 @@
 
 Requirements are embedded as e5 *queries* and sections as e5 *passages* (asymmetric
 retrieval); both are stored on the nodes and searched with ``db.index.vector.queryNodes``.
-Retrieval only proposes candidates: every link is judged afterwards.
+Evidence candidates combine that with Neo4j's full-text (BM25) index. Retrieval only proposes
+candidates: every link is judged afterwards.
 """
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass, field
+from typing import Any
 
 from neo4j import Driver
 
 from compliance_graph.evaluation.embeddings import Embedder
 
 SECTION_INDEX = "section_embedding"
+FULLTEXT_INDEX = "section_text"
 
 
 @dataclass(frozen=True)
@@ -109,32 +113,103 @@ def embed_scope(driver: Driver, database: str, assessment: str, embedder: Embedd
     return {"requirements": len(reqs), "sections": len(secs)}
 
 
+# Words too common in requirements and technical files to help BM25 ranking.
+_STOPWORD_TEXT = (
+    "the and for that shall with this such from into their they them which where when "
+    "have been being other than also under within those these there provider "
+    "manufacturer system systems ensure"
+)
+_STOPWORDS = frozenset(_STOPWORD_TEXT.split())
+RRF_K = 60  # reciprocal-rank-fusion constant (the common default)
+
+
+def fulltext_query(*texts: str) -> str:
+    """A Lucene query of plain words (OR semantics). Only [a-z0-9] terms reach the parser, so
+    no user or model text can inject query syntax."""
+    words = []
+    for text in texts:
+        for word in re.findall(r"[a-z0-9]+", text.lower()):
+            if len(word) > 3 and word not in _STOPWORDS and word not in words:
+                words.append(word)
+    return " ".join(words[:40])
+
+
+def _fuse(ranked_lists: list[list[dict[str, Any]]], k: int) -> list[tuple[dict[str, Any], float]]:
+    """Reciprocal-rank fusion; identical texts (e.g. unchanged sections of a superseded
+    version) collapse onto one candidate, preferring the current document version."""
+    scores: dict[str, float] = {}
+    best: dict[str, dict[str, Any]] = {}
+    for ranked in ranked_lists:
+        for rank, row in enumerate(ranked, start=1):
+            key = row["sha"]
+            scores[key] = scores.get(key, 0.0) + 1.0 / (RRF_K + rank)
+            kept = best.get(key)
+            if kept is None or (row["current"] and not kept["current"]):
+                best[key] = row
+    order = sorted(scores, key=lambda key: scores[key], reverse=True)[:k]
+    return [(best[key], scores[key]) for key in order]
+
+
 def evidence_candidates(
-    driver: Driver, database: str, assessment: str, k: int
+    driver: Driver, database: str, assessment: str, k: int, fetch: int = 30
 ) -> list[RequirementCandidates]:
-    """Top-k sections (all document versions) for every in-scope requirement."""
-    records, _, _ = driver.execute_query(
+    """Top-k sections per in-scope requirement by hybrid retrieval.
+
+    Vector search (requirement statement vs section passages) and BM25 full-text search
+    (statement + legal quote) each return ``fetch`` sections of any document version; the two
+    rankings are fused with reciprocal-rank fusion and identical texts are de-duplicated.
+    """
+    requirements, _, _ = driver.execute_query(
         _in_scope_requirements_query()
         + """
-        CALL db.index.vector.queryNodes($index, $k, r.embedding) YIELD node, score
-        WITH r, q, unit, node, score ORDER BY score DESC
-        WITH r, q, unit, collect({id: node.id, label: node.label, heading: node.heading,
-                                  text: node.text, score: score}) AS sections
-        RETURN r.uid AS uid, unit.regulation AS regulation, q.path AS quoted_path,
+        RETURN DISTINCT r.uid AS uid, unit.regulation AS regulation, q.path AS quoted_path,
                r.statement AS statement, r.actor AS actor, r.modality AS modality,
-               r.source_quote AS source_quote, sections
-        ORDER BY regulation, unit.uid, r.quote_start
+               r.source_quote AS source_quote, unit.uid AS unit_uid, r.quote_start AS start
+        ORDER BY regulation, unit_uid, start
         """,
         assessment=assessment,
-        index=SECTION_INDEX,
-        k=k,
         database_=database,
+        routing_="r",
     )
+    section_fields = """
+        MATCH (d:Document)-[:HAS_SECTION]->(node)
+        RETURN node.id AS id, node.label AS label, node.heading AS heading, node.text AS text,
+               node.text_sha256 AS sha, d.valid_to IS NULL AS current, score
+        ORDER BY score DESC
+    """
     out = []
-    for rec in records:
-        data = dict(rec)
-        sections = [CandidateSection(**s) for s in data.pop("sections")]
-        out.append(RequirementCandidates(**data, sections=sections))
+    for req in requirements:
+        vector, _, _ = driver.execute_query(
+            "MATCH (r:Requirement {uid: $uid}) "
+            "CALL db.index.vector.queryNodes($index, $fetch, r.embedding) YIELD node, score"
+            + section_fields,
+            uid=req["uid"],
+            index=SECTION_INDEX,
+            fetch=fetch,
+            database_=database,
+            routing_="r",
+        )
+        query = fulltext_query(req["statement"], req["source_quote"])
+        text_hits: list = []
+        if query:
+            text_hits, _, _ = driver.execute_query(
+                "CALL db.index.fulltext.queryNodes($index, $query, {limit: $fetch}) "
+                "YIELD node, score" + section_fields,
+                index=FULLTEXT_INDEX,
+                query=query,
+                fetch=fetch,
+                database_=database,
+                routing_="r",
+            )
+        fused = _fuse([[dict(r) for r in vector], [dict(r) for r in text_hits]], k)
+        data = {
+            key: req[key] for key in RequirementCandidates.__dataclass_fields__ if key != "sections"
+        }
+        data["sections"] = [
+            CandidateSection(row["id"], row["label"], row["heading"], row["text"], score)
+            for row, score in fused
+        ]
+        out.append(RequirementCandidates(**data))
     return out
 
 
