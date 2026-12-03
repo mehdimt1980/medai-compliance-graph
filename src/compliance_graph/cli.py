@@ -121,6 +121,16 @@ def extract(
     ] = False,
     force: Annotated[bool, typer.Option(help="Ignore cached LLM responses")] = False,
     graph: Annotated[bool, typer.Option(help="Store requirements in Neo4j")] = True,
+    answers: Annotated[
+        Path | None,
+        typer.Option(help="Replay answers from this JSON file instead of calling a provider"),
+    ] = None,
+    answers_source: Annotated[
+        str, typer.Option(help="Provider name recorded for replayed answers")
+    ] = "claude-code-agent",
+    answers_model: Annotated[
+        str | None, typer.Option(help="Model that produced the replayed answers")
+    ] = None,
 ) -> None:
     """Extract atomic requirements with an LLM (stored as review_status=proposed)."""
     from compliance_graph import ingest
@@ -139,7 +149,14 @@ def extract(
         from compliance_graph.evaluation.gold import load_gold
 
         only = [*(only or []), *(g.canonical_id for g in load_gold(settings.evals_dir / "gold"))]
-    llm = make_provider(settings, provider)
+    if answers is not None:
+        from compliance_graph.providers.replay_provider import ReplayProvider
+
+        if not answers_model:
+            raise typer.BadParameter("--answers-model is required with --answers")
+        llm = ReplayProvider.from_file(answers, name=answers_source, model=answers_model)
+    else:
+        llm = make_provider(settings, provider)
 
     def progress(outcome) -> None:
         status = "FAILED" if outcome.error else f"{len(outcome.requirements):>2} req"
@@ -173,6 +190,34 @@ def extract(
         for failed in record.failures:
             typer.echo(f"FAILED {failed.path}: {failed.error}", err=True)
         raise typer.Exit(1)
+
+
+@app.command("export-prompts")
+def export_prompts(
+    regulation: RegulationOpt,
+    out: Annotated[Path, typer.Option(help="JSONL file to write")],
+) -> None:
+    """Write the rendered extraction prompt of every unit (to answer them outside the CLI)."""
+    import json
+
+    from compliance_graph import ingest
+    from compliance_graph.config import get_settings
+    from compliance_graph.extraction.extractor import render_prompts
+    from compliance_graph.extraction.units import extraction_units
+    from compliance_graph.sources.registry import get_spec
+
+    settings = get_settings()
+    spec = get_spec(regulation)
+    celex = ingest.latest_processed(spec, settings.processed_dir)
+    if celex is None:
+        raise typer.BadParameter(f"Run `cgraph ingest -r {regulation}` first.")
+    units = extraction_units(ingest.load_processed(settings.processed_dir, celex), spec)
+    with out.open("w", encoding="utf-8") as fh:
+        for unit in units:
+            system, user = render_prompts(unit, spec)
+            row = {"path": unit.path, "unit_uid": unit.uid, "system": system, "user": user}
+            fh.write(json.dumps(row, ensure_ascii=False) + "\n")
+    typer.echo(f"Wrote {len(units)} prompts to {out}")
 
 
 def _embedder(settings):

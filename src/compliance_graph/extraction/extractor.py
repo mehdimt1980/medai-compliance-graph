@@ -144,13 +144,8 @@ def _to_stored(
     return stored
 
 
-def extract_unit(
-    unit: ExtractionUnit,
-    spec: RegulationSpec,
-    provider: LLMProvider,
-    *,
-    max_retries: int,
-) -> tuple[ExtractionResult, list[AttemptRecord]]:
+def render_prompts(unit: ExtractionUnit, spec: RegulationSpec) -> tuple[str, str]:
+    """(system, user) prompt for one unit, exactly as every backend receives it."""
     implicit = f"the {spec.implicit_actor.actor}" if spec.implicit_actor else "the regulated party"
     system = prompts.render("extract_system", implicit_actor=implicit)
     user = prompts.render(
@@ -160,6 +155,17 @@ def extract_unit(
         context=unit.context,
         text=unit.text,
     )
+    return system, user
+
+
+def extract_unit(
+    unit: ExtractionUnit,
+    spec: RegulationSpec,
+    provider: LLMProvider,
+    *,
+    max_retries: int,
+) -> tuple[ExtractionResult, list[AttemptRecord]]:
+    system, user = render_prompts(unit, spec)
     result = call_structured(
         provider,
         system,
