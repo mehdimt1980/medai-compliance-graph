@@ -14,6 +14,7 @@ are excluded; rejected evidence links are ignored):
 
 from __future__ import annotations
 
+from datetime import date
 from typing import Literal
 
 from neo4j import Driver
@@ -86,7 +87,11 @@ def classify(judged: bool, evidence: list[EvidenceRef], applicable: bool = True)
     return "gap"
 
 
-def requirement_statuses(driver: Driver, database: str, assessment: str) -> list[RequirementStatus]:
+def requirement_statuses(
+    driver: Driver, database: str, assessment: str, as_of: date | None = None
+) -> list[RequirementStatus]:
+    """Statuses now, or as of a past date (valid time): evidence then counts only if its
+    document version had been issued by that date, and is current if it was still valid."""
     records, _, _ = driver.execute_query(
         """
         MATCH (a:Assessment {id: $assessment})-[scope:IN_SCOPE]->(unit:Provision)
@@ -96,12 +101,15 @@ def requirement_statuses(driver: Driver, database: str, assessment: str) -> list
         OPTIONAL MATCH (run:JudgingRun)-[:JUDGED {ok: true}]->(r)
         WITH a, scope, unit, r, q, count(run) > 0 AS judged
         OPTIONAL MATCH (d:Document)-[:HAS_SECTION]->(s:Section)-[e:EVIDENCES]->(r)
+        WHERE $day IS NULL OR d.valid_from <= $day
         OPTIONAL MATCH (newer:Document)-[:SUPERSEDES]->(d)
+        WHERE $day IS NULL OR newer.valid_from <= $day
         WITH a, scope, unit, r, q, judged,
              collect(CASE WHEN s IS NULL THEN NULL ELSE {
                section: s.id, label: s.label, heading: s.heading, strength: e.strength,
                quote: e.quote, rationale: e.rationale, status: e.status,
-               current: d.valid_to IS NULL, superseded_by: newer.id} END) AS evidence
+               current: d.valid_to IS NULL OR ($day IS NOT NULL AND d.valid_to > $day),
+               superseded_by: newer.id} END) AS evidence
         RETURN r.uid AS uid, unit.regulation AS regulation, unit.path AS unit_path,
                q.path AS quoted_path, q.canonical_id AS canonical_id,
                r.statement AS statement, r.source_quote AS source_quote, r.actor AS actor,
@@ -111,6 +119,7 @@ def requirement_statuses(driver: Driver, database: str, assessment: str) -> list
         ORDER BY scope.order, r.quote_start
         """,
         assessment=assessment,
+        day=as_of.isoformat() if as_of else None,
         database_=database,
         routing_="r",
     )

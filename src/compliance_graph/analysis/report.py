@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from collections import Counter
+from datetime import date
 
 from compliance_graph.analysis.gaps import STATUS_ORDER, Contradiction, RequirementStatus
 from compliance_graph.product.assessment import Assessment
@@ -27,9 +28,13 @@ def render_gap_report(
     statuses: list[RequirementStatus],
     contradictions: list[Contradiction],
     models: list[str],
+    as_of: date | None = None,
 ) -> str:
+    title = f"# Gap report: {assessment.product}"
+    if as_of is not None:
+        title += f" (as of {as_of.isoformat()}: document versions valid on that date)"
     lines = [
-        f"# Gap report: {assessment.product}",
+        title,
         "",
         "> Research prototype, not legal or regulatory advice and not a substitute for a "
         "notified body or regulatory expert. The technical file is synthetic. Every finding "

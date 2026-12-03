@@ -221,6 +221,18 @@ def link_evidence(
         )
 
 
+@product_app.command("carry-evidence")
+def carry_evidence() -> None:
+    """Copy evidence links to identical sections in other document versions (idempotent)."""
+    from compliance_graph.evidence.judging import carry_evidence_to_identical_sections
+    from compliance_graph.graph.db import open_driver
+
+    settings = _settings()
+    with open_driver(settings) as driver:
+        n = carry_evidence_to_identical_sections(driver, settings.neo4j_database)
+    typer.echo(f"Carried over {n} evidence link(s) to identical sections.")
+
+
 @product_app.command("find-contradictions")
 def find_contradictions(
     per_section: Annotated[int, typer.Option(help="Most similar sections to check")] = 3,
@@ -280,8 +292,14 @@ def _judging_models(driver, database: str) -> list[str]:
 @product_app.command("gap-report")
 def gap_report(
     out: Annotated[Path | None, typer.Option(help="Markdown output path")] = None,
+    as_of: Annotated[
+        str | None,
+        typer.Option(help="ISO date: report on the document versions valid on that date"),
+    ] = None,
 ) -> None:
     """Write the gap / outdated / contradiction report for the assessment."""
+    from datetime import date
+
     from compliance_graph.analysis.gaps import contradictions, requirement_statuses
     from compliance_graph.analysis.report import render_gap_report
     from compliance_graph.graph.db import open_driver
@@ -291,12 +309,16 @@ def gap_report(
     assessment = load_assessment(settings.product_dir / "assessment.json")
     with open_driver(settings) as driver:
         db = settings.neo4j_database
-        statuses = requirement_statuses(driver, db, assessment.id)
+        day = date.fromisoformat(as_of) if as_of else None
+        statuses = requirement_statuses(driver, db, assessment.id, as_of=day)
         found = contradictions(driver, db, assessment.product)
         models = _judging_models(driver, db)
-    path = out or settings.data_dir.parent / "reports" / f"{settings.product_dir.name}_gaps.md"
+    suffix = f"_gaps_asof_{as_of}" if as_of else "_gaps"
+    path = out or settings.data_dir.parent / "reports" / f"{settings.product_dir.name}{suffix}.md"
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(render_gap_report(assessment, statuses, found, models), encoding="utf-8")
+    path.write_text(
+        render_gap_report(assessment, statuses, found, models, as_of=day), encoding="utf-8"
+    )
     counts: dict[str, int] = {}
     for s in statuses:
         counts[s.status] = counts.get(s.status, 0) + 1
