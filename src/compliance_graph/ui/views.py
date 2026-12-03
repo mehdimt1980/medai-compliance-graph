@@ -27,7 +27,8 @@ STATUS_COLOURS = {
 STATUS_HELP = {
     "covered": "a current document section fully evidences it",
     "partial": "only partial evidence in current documents",
-    "outdated": "evidence only in superseded document versions",
+    "outdated": "evidence only in superseded document versions, or about a replaced "
+    "model/dataset version",
     "gap": "judged, and no evidence in any version",
     "not_assessed": "never judged by an evidence-linking run",
     "not_applicable": "the assessment assigns it to another party, or it is a permission",
@@ -46,8 +47,8 @@ def status_rows(
     order = {status: i for i, status in enumerate(STATUS_ORDER)}
     rows = []
     for s in sorted(statuses, key=lambda s: (order[s.status], s.regulation, s.canonical_id)):
-        current = [e for e in s.evidence if e.status != "rejected" and e.current]
-        old = [e for e in s.evidence if e.status != "rejected" and not e.current]
+        current = [e for e in s.evidence if e.status != "rejected" and e.valid]
+        old = [e for e in s.evidence if e.status != "rejected" and not e.valid]
         rows.append(
             {
                 "status": s.status,
@@ -57,7 +58,9 @@ def status_rows(
                 "modality": s.modality,
                 "statement": s.statement,
                 "evidence (current)": ", ".join(f"{e.label} ({e.strength})" for e in current),
-                "evidence (superseded)": ", ".join(e.label for e in old),
+                "evidence (superseded or stale)": ", ".join(
+                    e.label + (f" [stale: {'; '.join(e.stale)}]" if e.stale else "") for e in old
+                ),
                 "review": s.review_status,
                 "id": s.uid,
                 **(extra or {}).get(s.uid, {}),
@@ -103,6 +106,19 @@ def neighbourhood_dot(n: dict[str, Any]) -> str:
         )
         out.append(f'  s{i} -> req [label="EVIDENCES\\n{e["strength"]}, {e["status"]}"];')
         seen.add(e["id"])
+        for j, art in enumerate(e.get("artifacts", [])):
+            node = f"a{i}_{j}"
+            stale = art["replaced_by"] is not None
+            note = f"\\nreplaced by {art['replaced_by']}" if stale else ""
+            out.append(
+                f'  {node} [label="{_esc(art["label"])}{note}", shape=component, '
+                f'fillcolor="{"#ffe5cc" if stale else "#e9ecef"}"];'
+            )
+            colour = "#fd7e14" if stale else "#6c757d"
+            out.append(
+                f'  s{i} -> {node} [label="DESCRIBES{" (stale)" if stale else ""}", '
+                f'color="{colour}", fontcolor="{colour}"];'
+            )
         for j, c in enumerate(e["contradicts"]):
             node = f"c{i}_{j}"
             out.append(f'  {node} [label="{_esc(c["label"])}", fillcolor="#f8d7da"];')

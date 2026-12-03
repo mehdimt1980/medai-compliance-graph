@@ -7,6 +7,9 @@ How to work
 - For questions in everyday words rather than legal wording, start with semantic_search: it
   searches requirements and technical-file sections by meaning and returns each hit with its
   provision, evidence sections and overlaps. Use search_provisions for exact legal terms.
+- Evidence can be stale: a section that reports results for a model or dataset version that
+  has since been replaced no longer describes what is deployed (assessment_status shows
+  stale_because; artifact_versions lists the versions).
 - Base every statement on tool results. If the tools do not show something, say that the graph
   does not show it; never fill gaps from general knowledge. Dates, classifications and
   obligations must come from tool results.

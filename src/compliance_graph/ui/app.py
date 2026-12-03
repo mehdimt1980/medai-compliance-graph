@@ -146,6 +146,17 @@ def overview() -> None:
                 height=220,
             )
 
+    st.subheader("Model and dataset versions")
+    st.caption(
+        "Sections that report results for a specific version become stale evidence when that "
+        "version is replaced."
+    )
+    rows = data.artifacts(driver(), DB)
+    if rows:
+        st.dataframe(pd.DataFrame(rows), hide_index=True)
+    else:
+        st.write("No model/dataset registry loaded.")
+
     st.subheader("Regulation texts")
     st.dataframe(
         pd.DataFrame(data.regulation_versions(driver(), DB)),

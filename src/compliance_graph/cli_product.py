@@ -69,10 +69,13 @@ def _versions(settings) -> dict:
 
 @product_app.command("load")
 def load() -> None:
-    """Load the technical file (all versions) and every assessment*.json into Neo4j."""
+    """Load the technical file (all versions), every assessment*.json and the model/dataset
+    registry (artifacts.json, if present) into Neo4j."""
     from compliance_graph.config import PROJECT_ROOT
     from compliance_graph.graph.db import open_driver
+    from compliance_graph.graph.product_load import load_artifacts
     from compliance_graph.graph.product_load import load_technical_file as store
+    from compliance_graph.product.artifacts import load_registry
     from compliance_graph.product.assessment import load_assessment, resolve, store_assessment
     from compliance_graph.product.documents import load_technical_file, real_documents_allowed
 
@@ -86,11 +89,20 @@ def load() -> None:
         for p in sorted(settings.product_dir.glob("assessment*.json"))
     ]
     resolved = [(a, *resolve(a, versions, section_ids)) for a in assessments]
+    registry = settings.product_dir / "artifacts.json"
+    artifacts = load_registry(registry, docs, allow_real) if registry.exists() else []
     with open_driver(settings) as driver:
         stats = store(driver, settings.neo4j_database, docs)
         for assessment, cited_p, cited_s, scope in resolved:
             store_assessment(driver, settings.neo4j_database, assessment, cited_p, cited_s, scope)
+        if artifacts:
+            a_stats = load_artifacts(driver, settings.neo4j_database, docs[0].product, artifacts)
     typer.echo(f"Loaded {stats['documents']} documents / {stats['sections']} sections.")
+    if artifacts:
+        typer.echo(
+            f"Loaded {a_stats['artifacts']} model/dataset versions, described by "
+            f"{a_stats['described_sections']} section links."
+        )
     for assessment, cited_p, cited_s, scope in resolved:
         typer.echo(
             f"Assessment {assessment.id}: cites {len(cited_p)} provisions and "
@@ -736,7 +748,10 @@ def eval_planted(
                 OPTIONAL MATCH (newer:Document)-[:SUPERSEDES]->(d)
                 RETURN s.id AS id, s.label AS label, s.heading AS heading,
                        s.doc_key AS doc_key, s.text_sha256 AS text_sha256,
-                       d.valid_to IS NULL AS current, newer.id AS superseded_by
+                       d.valid_to IS NULL AS current, newer.id AS superseded_by,
+                       [(s)-[:DESCRIBES]->(art:Artifact)<-[:SUPERSEDES]-(next:Artifact)
+                        | art.kind + ' ' + art.key + ' v' + art.version + ' (superseded '
+                          + next.valid_from + ' by v' + next.version + ')'] AS stale
                 """,
                 database_=db,
             )

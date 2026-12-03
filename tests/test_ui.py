@@ -51,7 +51,10 @@ def test_status_rows_put_the_worst_first_and_split_evidence_by_version() -> None
     rows = views.status_rows(statuses, {"r2": {"law then": "same"}})
     assert [r["id"] for r in rows] == ["r2", "r3", "r1"]
     assert rows[0]["law then"] == "same"
-    assert rows[1]["evidence (current)"] == "" and rows[1]["evidence (superseded)"] == "D@1.0#2"
+    assert (
+        rows[1]["evidence (current)"] == ""
+        and rows[1]["evidence (superseded or stale)"] == "D@1.0#2"
+    )
     assert rows[2]["evidence (current)"] == "D@1.1#1 (full)"
     counts = views.status_counts(statuses)
     assert list(counts)[:4] == ["gap", "outdated", "partial", "covered"]
@@ -128,6 +131,7 @@ def test_overview_page_renders_with_the_disclaimer(monkeypatch) -> None:
     monkeypatch.setattr(data, "graph_counts", lambda d, database: {"Provisions": 1649})
     monkeypatch.setattr(data, "review_counts", lambda d, database: {"x": 1})
     monkeypatch.setattr(data, "regulation_versions", lambda d, database: [])
+    monkeypatch.setattr(data, "artifacts", lambda d, database: [])
     monkeypatch.setattr(
         data,
         "assessments",

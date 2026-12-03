@@ -109,3 +109,80 @@ def _write(
         """,
         pairs=supersedes,
     ).consume()
+
+
+def load_artifacts(driver: Driver, database: str, product: str, artifacts: list) -> dict:
+    """Model/dataset versions (product/artifacts.py) with SUPERSEDES, EVALUATED_ON and the
+    sections that DESCRIBES them. The registry file is the source for DESCRIBES: links of this
+    product's artifacts that the file no longer lists are removed, so the graph matches it."""
+    now = datetime.now(UTC).isoformat()
+    rows = [
+        {
+            "id": a.id,
+            "props": {
+                "ref": a.ref,
+                "product": product,
+                "kind": a.kind,
+                "key": a.key,
+                "name": a.name,
+                "version": a.version,
+                "valid_from": a.valid_from.isoformat(),
+                "valid_to": a.valid_to.isoformat() if a.valid_to else None,
+                "change_note": a.change_note,
+                "sha256": a.sha256,
+            },
+            "supersedes": f"{product}/{a.supersedes}" if a.supersedes else None,
+            "evaluated_on": [f"{product}/{ref}" for ref in a.evaluated_on],
+            "described_by": [{"section": s, "note": n} for s, n in a.described_by.items()],
+        }
+        for a in artifacts
+    ]
+
+    def write(tx: Any) -> None:
+        tx.run(
+            """
+            MATCH (p:Product {name: $product})
+            UNWIND $rows AS row
+            MERGE (a:Artifact {id: row.id})
+              ON CREATE SET a.recorded_at = $now
+            SET a += row.props
+            MERGE (p)-[:USES]->(a)
+            """,
+            product=product,
+            rows=rows,
+            now=now,
+        ).consume()
+        tx.run(
+            """
+            UNWIND $rows AS row
+            MATCH (a:Artifact {id: row.id})
+            OPTIONAL MATCH (a)<-[old:DESCRIBES]-(:Section)
+            DELETE old
+            WITH DISTINCT a, row
+            CALL (a, row) {
+              WITH a, row WHERE row.supersedes IS NOT NULL
+              MATCH (prev:Artifact {id: row.supersedes})
+              MERGE (a)-[:SUPERSEDES]->(prev)
+            }
+            CALL (a, row) {
+              UNWIND row.evaluated_on AS ds
+              MATCH (d:Artifact {id: ds})
+              MERGE (a)-[:EVALUATED_ON]->(d)
+            }
+            CALL (a, row) {
+              UNWIND row.described_by AS link
+              MATCH (s:Section {id: link.section})
+              MERGE (s)-[r:DESCRIBES]->(a)
+              SET r.note = link.note, r.recorded_at = $now
+            }
+            """,
+            rows=rows,
+            now=now,
+        ).consume()
+
+    with driver.session(database=database) as session:
+        session.execute_write(write)
+    return {
+        "artifacts": len(rows),
+        "described_sections": sum(len(r["described_by"]) for r in rows),
+    }

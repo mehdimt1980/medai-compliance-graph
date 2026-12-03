@@ -7,6 +7,8 @@ key is independent of extraction uids. Per entry type:
 - gap:      detected when none of the matched requirements is *covered*
             (strict: all of them are *gap*, i.e. not even partial evidence was proposed)
 - outdated: detected when at least one matched requirement is *outdated* and none is covered
+            (evidence only in superseded document versions, or only in sections describing a
+            model/dataset version that has since been replaced)
 - covered:  correct when at least one matched requirement is *covered* (a miss here is a
             false gap)
 - contradiction: detected when a CONTRADICTS link connects the two sections (any version)
@@ -152,6 +154,7 @@ class SectionInfo(BaseModel):
     text_sha256: str
     current: bool
     superseded_by: str | None
+    stale: list[str] = []  # superseded model/dataset versions the section describes
 
 
 def statuses_from_judgements(
@@ -199,6 +202,7 @@ def statuses_from_judgements(
                 status="proposed",
                 current=sections[sid].current,
                 superseded_by=sections[sid].superseded_by,
+                stale=sections[sid].stale,
             )
             for sid, (strength, quote) in linked.items()
         ]
@@ -240,7 +244,7 @@ def render_planted_report(result: PlantedEval, models: list[str], git_rev: str) 
         "|---|---:|---:|",
         f"| Planted gaps found (no current full evidence) | {_rate(result.entries, 'gap')} | "
         f"{_rate(result.entries, 'gap', True)} |",
-        f"| Outdated evidence found (only in superseded versions) | "
+        f"| Outdated evidence found (superseded document, or replaced model/dataset) | "
         f"{_rate(result.entries, 'outdated')} | {_rate(result.entries, 'outdated', True)} |",
         f"| Documented controls covered (no false gap) | {_rate(result.entries, 'covered')} | "
         f"{_rate(result.entries, 'covered', True)} |",

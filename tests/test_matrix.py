@@ -95,7 +95,9 @@ def test_workbook_has_the_sheets_disclaimer_and_reviewer_columns() -> None:
     assert header[-4:] == ["Reviewer decision", "Reviewer comment", "Owner", "Due date"]
     row = {h: ws.cell(row=2, column=i + 1).value for i, h in enumerate(header)}
     assert row["Status"] == "outdated"
-    assert row["Evidence lost: only in superseded versions"].startswith("D v1.0 §6 (full)")
+    assert row[
+        "Evidence lost: superseded document, or stale (describes a replaced model/dataset)"
+    ].startswith("D v1.0 §6 (full)")
     assert row["Applies on date (AI Act rule)"] == "–"
     assert row["Reviewer decision"] is None
     assert ws["Q2"].hyperlink.target.startswith("https://eur-lex.europa.eu/")

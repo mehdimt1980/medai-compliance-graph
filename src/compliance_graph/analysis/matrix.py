@@ -72,6 +72,7 @@ class EvidenceRow(BaseModel):
     rationale: str | None
     proposed_by: str
     carried_over_from: str | None
+    stale: list[str] = []  # superseded model/dataset versions the section describes
 
 
 class ContradictionRow(BaseModel):
@@ -144,7 +145,11 @@ def _evidence_rows(driver: Driver, db: str, assessment: str, day: date) -> list[
                e.strength AS strength, e.status AS link_status, e.quote AS quote,
                e.rationale AS rationale,
                coalesce(e.provider + ':' + e.model, e.method, 'unknown') AS proposed_by,
-               e.copied_from AS carried_over_from
+               e.copied_from AS carried_over_from,
+               [(s)-[:DESCRIBES]->(art:Artifact)<-[:SUPERSEDES]-(next:Artifact)
+                WHERE next.valid_from <= $day
+                | art.kind + ' ' + art.key + ' v' + art.version + ' (superseded '
+                  + next.valid_from + ' by v' + next.version + ')'] AS stale
         ORDER BY q.uid, r.quote_start, s.id
         """,
         assessment=assessment,
@@ -188,7 +193,7 @@ def build_matrix(
         s = item.status
         d = details.get(s.uid, {})
         usable = [e for e in s.evidence if e.status != "rejected"]
-        current_quotes = {e.quote for e in usable if e.current}
+        current_quotes = {e.quote for e in usable if e.valid}
         rows.append(
             MatrixRow(
                 id=s.uid,
@@ -201,14 +206,16 @@ def build_matrix(
                 source_quote=s.source_quote,
                 status=s.status,
                 evidence_current=[
-                    _evidence_text(e.label, e.strength, e.quote) for e in usable if e.current
+                    _evidence_text(e.label, e.strength, e.quote) for e in usable if e.valid
                 ],
                 # Superseded evidence whose quote is also in a current version was not lost;
-                # list only what the current documents no longer contain.
+                # list only what the current documents no longer contain, and evidence that
+                # describes a model/dataset version that has since been replaced (stale).
                 evidence_superseded=[
                     _evidence_text(e.label, e.strength, e.quote)
+                    + (f" [stale: describes {'; '.join(e.stale)}]" if e.stale else "")
                     for e in usable
-                    if not e.current and e.quote not in current_quotes
+                    if not e.valid and (e.stale or e.quote not in current_quotes)
                 ],
                 overlaps=d.get("overlaps", []),
                 applies=item.applies,
@@ -333,7 +340,7 @@ MATRIX_COLUMNS: list[tuple[str, int]] = [
     ("Legal text (verbatim)", 50),
     ("Status", 13),
     ("Evidence in current documents", 50),
-    ("Evidence lost: only in superseded versions", 36),
+    ("Evidence lost: superseded document, or stale (describes a replaced model/dataset)", 40),
     ("Overlapping requirements (other regulation)", 34),
     ("Applies on date (AI Act rule)", 12),
     ("Legal text on date vs latest", 12),
@@ -482,6 +489,7 @@ def write_xlsx(matrix: Matrix, target: Path | BinaryIO) -> None:
             ("Rationale", 50),
             ("Proposed by", 24),
             ("Carried over from", 20),
+            ("Stale: describes a replaced model/dataset version", 34),
         ],
         [
             [
@@ -497,6 +505,7 @@ def write_xlsx(matrix: Matrix, target: Path | BinaryIO) -> None:
                 e.rationale,
                 e.proposed_by,
                 e.carried_over_from,
+                e.stale,
             ]
             for e in matrix.evidence
         ],

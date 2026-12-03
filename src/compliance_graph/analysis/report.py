@@ -10,7 +10,8 @@ from compliance_graph.product.assessment import Assessment
 
 _TITLES = {
     "gap": "Gaps: no evidence in any document version",
-    "outdated": "Outdated: evidence only in superseded document versions",
+    "outdated": "Outdated: evidence only in superseded document versions or about replaced "
+    "model/dataset versions",
     "partial": "Partially evidenced",
     "covered": "Covered",
     "not_assessed": "Not assessed (no successful evidence judgement)",
@@ -92,10 +93,11 @@ def render_gap_report(
             for s in subset:
                 refs = [e for e in s.evidence if e.status != "rejected"]
                 if status != "outdated":
-                    refs = [e for e in refs if e.current]
+                    refs = [e for e in refs if e.valid]
                 ev = "; ".join(
                     f"{e.label} ({e.strength}"
                     + (f", superseded by {e.superseded_by}" if e.superseded_by else "")
+                    + (f", stale: describes {'; '.join(e.stale)}" if e.stale else "")
                     + ")"
                     for e in refs
                 )

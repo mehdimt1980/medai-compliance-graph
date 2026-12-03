@@ -29,6 +29,7 @@ from compliance_graph.graph.product_load import load_technical_file as store_doc
 from compliance_graph.graph.requirements import store_extraction_run
 from compliance_graph.graph.schema import apply_schema
 from compliance_graph.parsing.consolidated import parse_regulation
+from compliance_graph.product.artifacts import ArtifactError
 from compliance_graph.product.assessment import Assessment, resolve, store_assessment
 from compliance_graph.product.documents import load_technical_file
 from compliance_graph.providers.fake_provider import FakeProvider
@@ -417,6 +418,80 @@ def test_traceability_matrix_from_the_graph(driver, tmp_path) -> None:
     path = tmp_path / "m.xlsx"
     write_xlsx(matrix, path)
     assert load_workbook(path)["Traceability matrix"].max_row == 4
+
+
+def test_a_replaced_dataset_version_makes_its_evidence_outdated(driver, tmp_path) -> None:
+    """Runs after test_phase2_pipeline. R-1 §1 (Art. 9(1) evidence, identical in v1.0 and v1.1)
+    reports results for dataset v1; v2 is released on 2026-07-01."""
+    import json
+    from datetime import date
+
+    from compliance_graph.analysis.matrix import build_matrix
+    from compliance_graph.graph.product_load import load_artifacts
+    from compliance_graph.legal.applicability import load_rules
+    from compliance_graph.product.artifacts import load_registry
+    from compliance_graph.tools.catalog import call_tool
+
+    docs_dir = tmp_path / "docs"
+    docs_dir.mkdir()
+    write_docs(docs_dir)
+    docs = load_technical_file(docs_dir)
+    registry = tmp_path / "artifacts.json"
+    registry.write_text(
+        json.dumps(
+            {
+                "synthetic": True,
+                "product": "TestProduct",
+                "artifacts": [
+                    {"kind": "dataset", "key": "set", "version": "1", "released": "2026-01-01"},
+                    {
+                        "kind": "dataset",
+                        "key": "set",
+                        "version": "2",
+                        "released": "2026-07-01",
+                        "supersedes": "1",
+                    },
+                ],
+                "described_by": [{"artifact": "dataset:set@1", "sections": ["R-1@1.1#1"]}],
+            }
+        ),
+        encoding="utf-8",
+    )
+    artifacts = load_registry(registry, docs)
+    assert load_artifacts(driver, DB, "TestProduct", artifacts) == {
+        "artifacts": 2,
+        "described_sections": 2,  # carried over to the identical R-1 v1.0 §1
+    }
+
+    def status(day=None):
+        return {s.quoted_path: s.status for s in requirement_statuses(driver, DB, "ASM-T", day)}
+
+    assert status()["Art. 9(1)"] == "outdated"
+    assert status(date(2026, 6, 15))["Art. 9(1)"] == "covered"  # before the release
+    stale = next(
+        s for s in requirement_statuses(driver, DB, "ASM-T") if s.quoted_path == "Art. 9(1)"
+    )
+    assert stale.evidence[0].stale == ["dataset set v1 (superseded 2026-07-01 by v2)"]
+
+    rows = call_tool(
+        driver, DB, "artifact_versions", {"product": "TestProduct", "as_of": "2026-06-15"}
+    )
+    assert [(r["version"], r["current_on_date"]) for r in rows] == [("1", True), ("2", False)]
+    assert {d["id"] for d in rows[0]["described_by"]} == {"R-1@1.1#1", "R-1@1.0#1"}
+
+    rules = load_rules(Path(__file__).resolve().parents[1] / "data/legal/application_rules.json")
+    matrix = build_matrix(driver, DB, "ASM-T", date(2026, 12, 3), rules, "test")
+    row = next(r for r in matrix.rows if r.provision == "Art. 9(1)")
+    assert row.status == "outdated" and row.evidence_current == []
+    assert "stale: describes dataset set v1" in row.evidence_superseded[0]
+
+    # Reloading a registry without the description removes the link: the file is the source.
+    registry.write_text(registry.read_text().replace('"sections": ["R-1@1.1#1"]', '"sections": []'))
+    with pytest.raises(ArtifactError):
+        load_registry(registry, docs)  # an empty description is refused, not silently ignored
+    no_links = [a.model_copy(update={"described_by": {}}) for a in artifacts]
+    load_artifacts(driver, DB, "TestProduct", no_links)
+    assert status()["Art. 9(1)"] == "covered"
 
 
 def test_a_second_product_never_counts_as_evidence(driver) -> None:

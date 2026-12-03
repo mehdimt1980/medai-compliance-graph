@@ -22,6 +22,7 @@ _COUNTS = {
         "MATCH ()-[e:EVIDENCES]->() WHERE e.copied_from IS NULL RETURN count(e) AS n"
     ),
     "AI Act ↔ MDR overlaps": "MATCH ()-[o:OVERLAPS_WITH]->() RETURN count(o) AS n",
+    "Model / dataset versions": "MATCH (n:Artifact) RETURN count(n) AS n",
     "Review events": "MATCH (n:ReviewEvent) RETURN count(n) AS n",
 }
 
@@ -97,6 +98,12 @@ def requirement_neighbourhood(driver: Driver, db: str, uid: str) -> dict[str, An
                 | {id: s.id, label: s.label, heading: s.heading, strength: e.strength,
                    status: e.status, quote: e.quote, rationale: e.rationale,
                    current: d.valid_to IS NULL, copied: e.copied_from IS NOT NULL,
+                   artifacts: [(s)-[:DESCRIBES]->(art:Artifact)
+                               | {id: art.id, label: art.kind + ' ' + art.key + ' v'
+                                    + art.version,
+                                  replaced_by: [(nx:Artifact)-[:SUPERSEDES]->(art)
+                                                | 'v' + nx.version + ' (' + nx.valid_from
+                                                  + ')'][0]}],
                    contradicts: [(s)-[c:CONTRADICTS]-(o:Section)
                                  WHERE coalesce(c.status, 'proposed') <> 'rejected'
                                  | {id: o.id, label: o.label}]}] AS evidence,
@@ -108,3 +115,19 @@ def requirement_neighbourhood(driver: Driver, db: str, uid: str) -> dict[str, An
         uid=uid,
     )
     return rows[0] if rows else None
+
+
+def artifacts(driver: Driver, db: str) -> list[dict[str, Any]]:
+    return run_fixed_query(
+        driver,
+        db,
+        """
+        MATCH (p:Product)-[:USES]->(a:Artifact)
+        OPTIONAL MATCH (next:Artifact)-[:SUPERSEDES]->(a)
+        RETURN p.name AS product, a.kind AS kind, a.name AS name, a.version AS version,
+               a.valid_from AS released, next.valid_from AS replaced_on,
+               a.change_note AS change_note,
+               size([(s:Section)-[:DESCRIBES]->(a) | s]) AS described_by_sections
+        ORDER BY product, kind, name, released
+        """,
+    )

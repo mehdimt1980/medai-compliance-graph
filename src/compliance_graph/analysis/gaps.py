@@ -5,7 +5,8 @@ are excluded; rejected evidence links are ignored):
 
 - covered       a section of a *current* document fully evidences it
 - partial       only partial evidence in current documents
-- outdated      evidence exists only in superseded document versions
+- outdated      evidence exists only in superseded document versions, or only in sections that
+                describe a model/dataset version that has since been superseded (stale)
 - gap           judged, and no evidence in any version
 - not_assessed  never judged by an evidence-linking run (so no claim either way)
 - not_applicable the assessment does not apply it to this product: a duty of another party
@@ -41,6 +42,14 @@ class EvidenceRef(BaseModel):
     status: str
     current: bool
     superseded_by: str | None
+    # Model/dataset versions this section describes that were superseded by the date, e.g.
+    # "model note-generator v1.0 (superseded 2026-11-01 by v1.1)": the evidence is stale.
+    stale: list[str] = []
+
+    @property
+    def valid(self) -> bool:
+        """Evidence about what is deployed: a current document, describing current versions."""
+        return self.current and not self.stale
 
 
 class RequirementStatus(BaseModel):
@@ -78,9 +87,9 @@ def classify(judged: bool, evidence: list[EvidenceRef], applicable: bool = True)
     if not judged:
         return "not_assessed"
     usable = [e for e in evidence if e.status != "rejected"]
-    if any(e.current and e.strength == "full" for e in usable):
+    if any(e.valid and e.strength == "full" for e in usable):
         return "covered"
-    if any(e.current for e in usable):
+    if any(e.valid for e in usable):
         return "partial"
     if usable:
         return "outdated"
@@ -110,7 +119,11 @@ def requirement_statuses(
                section: s.id, label: s.label, heading: s.heading, strength: e.strength,
                quote: e.quote, rationale: e.rationale, status: e.status,
                current: d.valid_to IS NULL OR ($day IS NOT NULL AND d.valid_to > $day),
-               superseded_by: newer.id} END) AS evidence
+               superseded_by: newer.id,
+               stale: [(s)-[:DESCRIBES]->(art:Artifact)<-[:SUPERSEDES]-(next:Artifact)
+                       WHERE $day IS NULL OR next.valid_from <= $day
+                       | art.kind + ' ' + art.key + ' v' + art.version + ' (superseded '
+                         + next.valid_from + ' by v' + next.version + ')']} END) AS evidence
         RETURN r.uid AS uid, unit.regulation AS regulation, unit.path AS unit_path,
                q.path AS quoted_path, q.canonical_id AS canonical_id,
                r.statement AS statement, r.source_quote AS source_quote, r.actor AS actor,

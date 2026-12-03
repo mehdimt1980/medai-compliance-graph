@@ -98,6 +98,12 @@ class SemanticSearch(_Input):
     mode: Literal["hybrid", "vector", "fulltext"] = "hybrid"
 
 
+class ArtifactVersions(_Input):
+    product: str = Field(default="Doku-Assistent", max_length=80)
+    kind: Literal["model", "dataset"] | None = None
+    as_of: date | None = Field(default=None, description="Which versions were current then")
+
+
 class ReadCypher(_Input):
     query: str = Field(min_length=6, max_length=2000)
     parameters: dict[str, Any] = Field(default_factory=dict)
@@ -210,7 +216,13 @@ def assessment_status(driver: Driver, db: str, p: AssessmentStatus) -> list[dict
         if p.status is not None and s.status != p.status:
             continue
         evidence = [
-            {"id": e.section, "label": e.label, "strength": e.strength, "current": e.current}
+            {
+                "id": e.section,
+                "label": e.label,
+                "strength": e.strength,
+                "current": e.current,
+                "stale_because": e.stale or None,
+            }
             for e in s.evidence
             if e.status != "rejected"
         ]
@@ -327,6 +339,32 @@ def version_changes(driver: Driver, db: str, p: VersionChanges) -> list[dict]:
         """,
         regulation=p.regulation,
         prefix=p.provision_prefix,
+    )
+
+
+def artifact_versions(driver: Driver, db: str, p: ArtifactVersions) -> list[dict]:
+    return run_fixed_query(
+        driver,
+        db,
+        """
+        MATCH (:Product {name: $product})-[:USES]->(a:Artifact)
+        WHERE $kind IS NULL OR a.kind = $kind
+        OPTIONAL MATCH (next:Artifact)-[:SUPERSEDES]->(a)
+        RETURN a.id AS id, a.kind AS kind, a.key AS key, a.name AS name, a.version AS version,
+               a.valid_from AS released, next.valid_from AS superseded_on,
+               next.id AS superseded_by_id,
+               a.valid_from <= coalesce($as_of, '9999-12-31')
+                 AND (next IS NULL OR next.valid_from > coalesce($as_of, '9999-12-31'))
+                 AS current_on_date,
+               a.change_note AS change_note, a.sha256 AS sha256,
+               [(a)-[:EVALUATED_ON]->(d:Artifact) | d.id] AS evaluated_on,
+               [(s:Section)-[r:DESCRIBES]->(a) | {id: s.id, label: s.label, note: r.note}]
+                 AS described_by
+        ORDER BY kind, key, released
+        """,
+        product=p.product,
+        kind=p.kind,
+        as_of=p.as_of.isoformat() if p.as_of else None,
     )
 
 
@@ -642,6 +680,15 @@ TOOLS: dict[str, ToolSpec] = {
             "versions, with the amending act as reason.",
             VersionChanges,
             version_changes,
+        ),
+        ToolSpec(
+            "artifact_versions",
+            "Model and dataset versions of a product: release dates, what superseded them, "
+            "which dataset each model was evaluated on, and which document sections state "
+            "results for that exact version (evidence from them is stale once the version is "
+            "replaced).",
+            ArtifactVersions,
+            artifact_versions,
         ),
         ToolSpec(
             "read_cypher",
