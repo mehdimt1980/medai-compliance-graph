@@ -12,6 +12,7 @@ dependencies = [
     "mcp>=1.12",
     "neo4j>=5.20",
     "openai>=1.60",
+    "openpyxl>=3.1",
     "pydantic>=2.7",
     "pydantic-settings>=2.3",
     "rich>=13.7",

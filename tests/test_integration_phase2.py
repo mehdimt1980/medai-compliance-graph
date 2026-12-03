@@ -390,6 +390,35 @@ def test_semantic_search_returns_hits_with_their_graph_neighbourhood(driver, mon
     assert only_text and all(r["found_by"] == ["fulltext"] for r in only_text)
 
 
+def test_traceability_matrix_from_the_graph(driver, tmp_path) -> None:
+    """Runs after test_phase2_pipeline: statuses, evidence and contradictions of ASM-T."""
+    from datetime import date
+
+    from openpyxl import load_workbook
+
+    from compliance_graph.analysis.matrix import build_matrix, write_xlsx
+    from compliance_graph.legal.applicability import load_rules
+
+    rules = load_rules(Path(__file__).resolve().parents[1] / "data/legal/application_rules.json")
+    matrix = build_matrix(driver, DB, "ASM-T", date(2026, 12, 3), rules, "test")
+    rows = {r.provision: r for r in matrix.rows}
+    assert {p: r.status for p, r in rows.items()} == {
+        "Art. 9(1)": "covered",
+        "Art. 9(2)(b)": "outdated",
+        "Art. 9(2)(a)": "gap",
+    }
+    assert rows["Art. 9(1)"].evidence_current[0].startswith("R-1 v1.1 §1 (full)")
+    assert rows["Art. 9(1)"].evidence_superseded == []  # identical text in v1.0 was not lost
+    assert rows["Art. 9(2)(b)"].evidence_superseded[0].startswith("R-1 v1.0 §2 (full)")
+    assert rows["Art. 9(1)"].source_url and rows["Art. 9(1)"].text_version
+    assert any(not e.valid_on_date for e in matrix.evidence)
+    assert len(matrix.contradictions) == 1 and matrix.product == "TestProduct"
+
+    path = tmp_path / "m.xlsx"
+    write_xlsx(matrix, path)
+    assert load_workbook(path)["Traceability matrix"].max_row == 4
+
+
 def test_read_guard_holds_even_without_the_static_layer(driver, monkeypatch) -> None:
     """Layers 2 (EXPLAIN must say read) and 3 (read transaction) stop writes on their own."""
     from compliance_graph.tools import guard

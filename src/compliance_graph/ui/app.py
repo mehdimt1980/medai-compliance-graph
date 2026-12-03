@@ -45,6 +45,20 @@ def as_of_answer(assessment_id: str, day: date):
     return answer_as_of(driver(), DB, assessment_id, day, rules)
 
 
+def matrix_xlsx(assessment_id: str, day: date) -> bytes:
+    import io
+
+    from compliance_graph.analysis.matrix import build_matrix, write_xlsx
+    from compliance_graph.extraction.extractor import git_rev
+    from compliance_graph.legal.applicability import load_rules
+
+    rules = load_rules(SETTINGS.data_dir / "legal" / "application_rules.json")
+    matrix = build_matrix(driver(), DB, assessment_id, day, rules, git_rev())
+    buffer = io.BytesIO()
+    write_xlsx(matrix, buffer)
+    return buffer.getvalue()
+
+
 @st.cache_data(ttl=60, show_spinner=False)
 def neighbourhood(uid: str):
     return data.requirement_neighbourhood(driver(), DB, uid)
@@ -194,6 +208,16 @@ def gaps() -> None:
     cols = st.columns(len(counts))
     for col, (status, n) in zip(cols, counts.items(), strict=True):
         col.metric(status.replace("_", " "), n, help=views.STATUS_HELP[status], border=True)
+
+    st.download_button(
+        "Download traceability matrix (Excel)",
+        data=lambda: matrix_xlsx(assessment, day),
+        file_name=f"traceability_{assessment}_{day.isoformat()}.xlsx",
+        mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        icon=":material/download:",
+        on_click="ignore",
+        help="Requirement → legal text → evidence → status, with columns for the reviewer.",
+    )
 
     shown = st.multiselect(
         "Show", STATUSES, default=["gap", "outdated", "partial"], format_func=str

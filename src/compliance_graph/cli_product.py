@@ -488,6 +488,39 @@ def _judging_models(driver, database: str) -> list[str]:
     return [r["m"] for r in records]
 
 
+@product_app.command("export-matrix")
+def export_matrix(
+    assessment: Annotated[str | None, typer.Option(help="Assessment id")] = None,
+    as_of: Annotated[
+        str | None, typer.Option(help="ISO date: law and documents in force then (default today)")
+    ] = None,
+    out: Annotated[Path | None, typer.Option(help="Output .xlsx path")] = None,
+) -> None:
+    """Write the requirements traceability matrix (Excel) for an assessment."""
+    from datetime import date
+
+    from compliance_graph.analysis.matrix import build_matrix, write_xlsx
+    from compliance_graph.extraction.extractor import git_rev
+    from compliance_graph.graph.db import open_driver
+    from compliance_graph.legal.applicability import load_rules
+
+    settings = _settings()
+    assessment_id = assessment or settings.assessment_id
+    day = date.fromisoformat(as_of) if as_of else date.today()
+    rules = load_rules(settings.data_dir / "legal" / "application_rules.json")
+    with open_driver(settings) as driver:
+        matrix = build_matrix(driver, settings.neo4j_database, assessment_id, day, rules, git_rev())
+    path = out or (
+        settings.data_dir.parent
+        / "reports"
+        / f"traceability_{assessment_id}_{day.isoformat()}.xlsx"
+    )
+    write_xlsx(matrix, path)
+    counts = ", ".join(f"{k} {v}" for k, v in matrix.status_counts().items() if v)
+    typer.echo(f"{len(matrix.rows)} requirements ({counts}), {len(matrix.evidence)} evidence links")
+    typer.echo(f"-> {path}")
+
+
 @product_app.command("gap-report")
 def gap_report(
     out: Annotated[Path | None, typer.Option(help="Markdown output path")] = None,
