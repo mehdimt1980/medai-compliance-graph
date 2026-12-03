@@ -1,0 +1,1538 @@
+{
+ "Art. 6(1)": {
+  "requirements": []
+ },
+ "Art. 6(1a)": {
+  "requirements": []
+ },
+ "Art. 6(1b)": {
+  "requirements": []
+ },
+ "Art. 6(1c)": {
+  "requirements": []
+ },
+ "Art. 6(2)": {
+  "requirements": []
+ },
+ "Art. 6(3)": {
+  "requirements": []
+ },
+ "Art. 6(4)": {
+  "requirements": [
+   {
+    "statement": "The provider who considers that an AI system referred to in Annex III is not high-risk shall document its assessment before that system is placed on the market or put into service.",
+    "actor": "provider",
+    "actor_explicit": true,
+    "modality": "shall",
+    "source_quote": "A provider who considers that an AI system referred to in Annex III is not high-risk shall document its assessment before that system is placed on the market or put into service",
+    "references": [
+     "Annex III"
+    ]
+   },
+   {
+    "statement": "The provider who considers that an AI system referred to in Annex III is not high-risk shall comply with the registration obligation set out in Article 49(2).",
+    "actor": "provider",
+    "actor_explicit": true,
+    "modality": "shall",
+    "source_quote": "Such provider shall be subject to the registration obligation set out in Article 49(2)",
+    "references": [
+     "Article 49(2)"
+    ]
+   },
+   {
+    "statement": "The provider shall provide the documentation of its assessment that an Annex III AI system is not high-risk upon request of national competent authorities.",
+    "actor": "provider",
+    "actor_explicit": true,
+    "modality": "shall",
+    "source_quote": "Upon request of national competent authorities, the provider shall provide the documentation of the assessment",
+    "references": []
+   }
+  ]
+ },
+ "Art. 6(5)": {
+  "requirements": [
+   {
+    "statement": "The Commission shall, after consulting the Board and no later than 2 February 2026, provide guidelines specifying the practical implementation of Article 6 in line with Article 96, together with a comprehensive list of practical examples of high-risk and not high-risk AI system use cases.",
+    "actor": "commission",
+    "actor_explicit": true,
+    "modality": "shall",
+    "source_quote": "The Commission shall, after consulting the European Artificial Intelligence Board (the ‘Board’), and no later than 2 February 2026, provide guidelines specifying the practical implementation of this Article in line with Article 96 together with a comprehensive list of practical examples of use cases of AI systems that are high-risk and not high-risk",
+    "references": [
+     "Article 96"
+    ]
+   }
+  ]
+ },
+ "Art. 6(6)": {
+  "requirements": []
+ },
+ "Art. 6(7)": {
+  "requirements": [
+   {
+    "statement": "The Commission shall adopt delegated acts in accordance with Article 97 to delete any of the conditions in Article 6(3), second subparagraph, where there is concrete and reliable evidence that this is necessary to maintain the level of protection of health, safety and fundamental rights provided for by the Regulation.",
+    "actor": "commission",
+    "actor_explicit": true,
+    "modality": "shall",
+    "source_quote": "The Commission shall adopt delegated acts in accordance with Article 97 in order to amend paragraph 3, second subparagraph, of this Article by deleting any of the conditions laid down therein, where there is concrete and reliable evidence that this is necessary to maintain the level of protection of health, safety and fundamental rights provided for by this Regulation",
+    "references": [
+     "Article 97",
+     "paragraph 3, second subparagraph"
+    ]
+   }
+  ]
+ },
+ "Art. 6(8)": {
+  "requirements": [
+   {
+    "statement": "The Commission shall not, by any amendment to the conditions in Article 6(3), second subparagraph, adopted under paragraphs 6 and 7, decrease the overall level of protection of health, safety and fundamental rights provided for by the Regulation.",
+    "actor": "commission",
+    "actor_explicit": false,
+    "modality": "shall_not",
+    "source_quote": "Any amendment to the conditions laid down in paragraph 3, second subparagraph, adopted in accordance with paragraphs 6 and 7 of this Article shall not decrease the overall level of protection of health, safety and fundamental rights provided for by this Regulation",
+    "references": [
+     "paragraph 3, second subparagraph",
+     "paragraphs 6 and 7"
+    ]
+   },
+   {
+    "statement": "The Commission shall ensure that any amendment to the conditions in Article 6(3), second subparagraph, is consistent with the delegated acts adopted pursuant to Article 7(1) and takes account of market and technological developments.",
+    "actor": "commission",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "shall ensure consistency with the delegated acts adopted pursuant to Article 7(1), and take account of market and technological developments",
+    "references": [
+     "Article 7(1)"
+    ]
+   }
+  ]
+ },
+ "Art. 9(1)": {
+  "requirements": [
+   {
+    "statement": "The provider shall establish, implement, document and maintain a risk management system in relation to high-risk AI systems.",
+    "actor": "provider",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "A risk management system shall be established, implemented, documented and maintained in relation to high-risk AI systems",
+    "references": []
+   }
+  ]
+ },
+ "Art. 9(2)": {
+  "requirements": [
+   {
+    "statement": "The provider shall plan and run the risk management system as a continuous iterative process throughout the entire lifecycle of the high-risk AI system, with regular systematic review and updating.",
+    "actor": "provider",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "The risk management system shall be understood as a continuous iterative process planned and run throughout the entire lifecycle of a high-risk AI system, requiring regular systematic review and updating",
+    "references": []
+   },
+   {
+    "statement": "The provider shall include in the risk management system the identification and analysis of the known and reasonably foreseeable risks the high-risk AI system can pose to health, safety or fundamental rights when used in accordance with its intended purpose.",
+    "actor": "provider",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "the identification and analysis of the known and the reasonably foreseeable risks that the high-risk AI system can pose to health, safety or fundamental rights when the high-risk AI system is used in accordance with its intended purpose",
+    "references": []
+   },
+   {
+    "statement": "The provider shall include in the risk management system the estimation and evaluation of the risks that may emerge when the high-risk AI system is used in accordance with its intended purpose and under conditions of reasonably foreseeable misuse.",
+    "actor": "provider",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "the estimation and evaluation of the risks that may emerge when the high-risk AI system is used in accordance with its intended purpose, and under conditions of reasonably foreseeable misuse",
+    "references": []
+   },
+   {
+    "statement": "The provider shall include in the risk management system the evaluation of other risks possibly arising, based on the analysis of data gathered from the post-market monitoring system referred to in Article 72.",
+    "actor": "provider",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "the evaluation of other risks possibly arising, based on the analysis of data gathered from the post-market monitoring system referred to in Article 72",
+    "references": [
+     "Article 72"
+    ]
+   },
+   {
+    "statement": "The provider shall include in the risk management system the adoption of appropriate and targeted risk management measures designed to address the risks identified pursuant to point (a).",
+    "actor": "provider",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "the adoption of appropriate and targeted risk management measures designed to address the risks identified pursuant to point (a)",
+    "references": [
+     "point (a)"
+    ]
+   }
+  ]
+ },
+ "Art. 9(3)": {
+  "requirements": []
+ },
+ "Art. 9(4)": {
+  "requirements": [
+   {
+    "statement": "The provider shall ensure that the risk management measures referred to in paragraph 2, point (d), give due consideration to the effects and possible interaction resulting from the combined application of the requirements of this Section, with a view to minimising risks more effectively while achieving an appropriate balance in implementing them.",
+    "actor": "provider",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "The risk management measures referred to in paragraph 2, point (d), shall give due consideration to the effects and possible interaction resulting from the combined application of the requirements set out in this Section",
+    "references": [
+     "paragraph 2, point (d)"
+    ]
+   }
+  ]
+ },
+ "Art. 9(5)": {
+  "requirements": [
+   {
+    "statement": "The provider shall ensure that the risk management measures are such that the relevant residual risk associated with each hazard, as well as the overall residual risk of the high-risk AI system, is judged to be acceptable.",
+    "actor": "provider",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "The risk management measures referred to in paragraph 2, point (d), shall be such that the relevant residual risk associated with each hazard, as well as the overall residual risk of the high-risk AI systems is judged to be acceptable",
+    "references": [
+     "paragraph 2, point (d)"
+    ]
+   },
+   {
+    "statement": "The provider shall ensure, in identifying the most appropriate risk management measures, the elimination or reduction of risks identified and evaluated pursuant to paragraph 2 as far as technically feasible through adequate design and development of the high-risk AI system.",
+    "actor": "provider",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "elimination or reduction of risks identified and evaluated pursuant to paragraph 2 in as far as technically feasible through adequate design and development of the high-risk AI system",
+    "references": [
+     "paragraph 2"
+    ]
+   },
+   {
+    "statement": "The provider shall ensure, where appropriate, the implementation of adequate mitigation and control measures addressing risks that cannot be eliminated.",
+    "actor": "provider",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "where appropriate, implementation of adequate mitigation and control measures addressing risks that cannot be eliminated",
+    "references": []
+   },
+   {
+    "statement": "The provider shall ensure the provision of information required pursuant to Article 13 and, where appropriate, training to deployers.",
+    "actor": "provider",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "provision of information required pursuant to Article 13 and, where appropriate, training to deployers",
+    "references": [
+     "Article 13"
+    ]
+   },
+   {
+    "statement": "The provider shall, with a view to eliminating or reducing risks related to the use of the high-risk AI system, give due consideration to the technical knowledge, experience, education and training to be expected by the deployer, and to the presumable context in which the system is intended to be used.",
+    "actor": "provider",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "With a view to eliminating or reducing risks related to the use of the high-risk AI system, due consideration shall be given to the technical knowledge, experience, education, the training to be expected by the deployer, and the presumable context in which the system is intended to be used",
+    "references": []
+   }
+  ]
+ },
+ "Art. 9(6)": {
+  "requirements": [
+   {
+    "statement": "The provider shall test high-risk AI systems for the purpose of identifying the most appropriate and targeted risk management measures.",
+    "actor": "provider",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "High-risk AI systems shall be tested for the purpose of identifying the most appropriate and targeted risk management measures",
+    "references": []
+   },
+   {
+    "statement": "The provider shall ensure through testing that high-risk AI systems perform consistently for their intended purpose and comply with the requirements set out in this Section.",
+    "actor": "provider",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "Testing shall ensure that high-risk AI systems perform consistently for their intended purpose and that they are in compliance with the requirements set out in this Section",
+    "references": []
+   }
+  ]
+ },
+ "Art. 9(7)": {
+  "requirements": [
+   {
+    "statement": "The provider may include testing in real-world conditions in accordance with Article 60 in its testing procedures.",
+    "actor": "provider",
+    "actor_explicit": false,
+    "modality": "may",
+    "source_quote": "Testing procedures may include testing in real-world conditions in accordance with Article 60",
+    "references": [
+     "Article 60"
+    ]
+   }
+  ]
+ },
+ "Art. 9(8)": {
+  "requirements": [
+   {
+    "statement": "The provider shall perform testing of high-risk AI systems, as appropriate, at any time throughout the development process and, in any event, prior to their being placed on the market or put into service.",
+    "actor": "provider",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "The testing of high-risk AI systems shall be performed, as appropriate, at any time throughout the development process, and, in any event, prior to their being placed on the market or put into service",
+    "references": []
+   },
+   {
+    "statement": "The provider shall carry out testing against prior defined metrics and probabilistic thresholds that are appropriate to the intended purpose of the high-risk AI system.",
+    "actor": "provider",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "Testing shall be carried out against prior defined metrics and probabilistic thresholds that are appropriate to the intended purpose of the high-risk AI system",
+    "references": []
+   }
+  ]
+ },
+ "Art. 9(9)": {
+  "requirements": [
+   {
+    "statement": "The provider shall, when implementing the risk management system, give consideration to whether in view of its intended purpose the high-risk AI system is likely to have an adverse impact on persons under the age of 18 and, as appropriate, other vulnerable groups.",
+    "actor": "provider",
+    "actor_explicit": true,
+    "modality": "shall",
+    "source_quote": "providers shall give consideration to whether in view of its intended purpose the high-risk AI system is likely to have an adverse impact on persons under the age of 18 and, as appropriate, other vulnerable groups",
+    "references": [
+     "paragraphs 1 to 7"
+    ]
+   }
+  ]
+ },
+ "Art. 9(10)": {
+  "requirements": [
+   {
+    "statement": "The provider of high-risk AI systems that is subject to internal risk management requirements under other Union law may make the risk management aspects of paragraphs 1 to 9 part of, or combine them with, the risk management procedures established pursuant to that law.",
+    "actor": "provider",
+    "actor_explicit": true,
+    "modality": "may",
+    "source_quote": "the aspects provided in paragraphs 1 to 9 may be part of, or combined with, the risk management procedures established pursuant to that law",
+    "references": [
+     "paragraphs 1 to 9"
+    ]
+   }
+  ]
+ },
+ "Art. 10(1)": {
+  "requirements": [
+   {
+    "statement": "The provider shall develop high-risk AI systems which make use of techniques involving the training of AI models with data on the basis of training, validation and testing data sets that meet the quality criteria referred to in paragraphs 2, 3 and 4 of Article 10 and in Article 4a(1) whenever such data sets are used.",
+    "actor": "provider",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "High-risk AI systems which make use of techniques involving the training of AI models with data shall be developed on the basis of training, validation and testing data sets that meet the quality criteria referred to in paragraphs 2, 3 and 4 of this Article and in Article 4a(1) whenever such data sets are used",
+    "references": [
+     "paragraphs 2, 3 and 4",
+     "Article 4a(1)"
+    ]
+   }
+  ]
+ },
+ "Art. 10(2)": {
+  "requirements": [
+   {
+    "statement": "The provider shall subject training, validation and testing data sets to data governance and management practices appropriate for the intended purpose of the high-risk AI system.",
+    "actor": "provider",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "Training, validation and testing data sets shall be subject to data governance and management practices appropriate for the intended purpose of the high-risk AI system",
+    "references": []
+   },
+   {
+    "statement": "The provider shall ensure that the data governance and management practices concern the relevant design choices.",
+    "actor": "provider",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "the relevant design choices",
+    "references": []
+   },
+   {
+    "statement": "The provider shall ensure that the data governance and management practices concern data collection processes and the origin of data, and in the case of personal data, the original purpose of the data collection.",
+    "actor": "provider",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "data collection processes and the origin of data, and in the case of personal data, the original purpose of the data collection",
+    "references": []
+   },
+   {
+    "statement": "The provider shall ensure that the data governance and management practices concern relevant data-preparation processing operations, such as annotation, labelling, cleaning, updating, enrichment and aggregation.",
+    "actor": "provider",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "relevant data-preparation processing operations, such as annotation, labelling, cleaning, updating, enrichment and aggregation",
+    "references": []
+   },
+   {
+    "statement": "The provider shall ensure that the data governance and management practices concern the formulation of assumptions, in particular with respect to the information that the data are supposed to measure and represent.",
+    "actor": "provider",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "the formulation of assumptions, in particular with respect to the information that the data are supposed to measure and represent",
+    "references": []
+   },
+   {
+    "statement": "The provider shall ensure that the data governance and management practices concern an assessment of the availability, quantity and suitability of the data sets that are needed.",
+    "actor": "provider",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "an assessment of the availability, quantity and suitability of the data sets that are needed",
+    "references": []
+   },
+   {
+    "statement": "The provider shall ensure that the data governance and management practices concern examination in view of possible biases that are likely to affect the health and safety of persons, have a negative impact on fundamental rights or lead to discrimination prohibited under Union law, especially where data outputs influence inputs for future operations.",
+    "actor": "provider",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "examination in view of possible biases that are likely to affect the health and safety of persons, have a negative impact on fundamental rights or lead to discrimination prohibited under Union law, especially where data outputs influence inputs for future operations",
+    "references": []
+   },
+   {
+    "statement": "The provider shall ensure that the data governance and management practices concern appropriate measures to detect, prevent and mitigate possible biases identified according to point (f).",
+    "actor": "provider",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "appropriate measures to detect, prevent and mitigate possible biases identified according to point (f)",
+    "references": [
+     "point (f)"
+    ]
+   },
+   {
+    "statement": "The provider shall ensure that the data governance and management practices concern the identification of relevant data gaps or shortcomings that prevent compliance with the Regulation, and how those gaps and shortcomings can be addressed.",
+    "actor": "provider",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "the identification of relevant data gaps or shortcomings that prevent compliance with this Regulation, and how those gaps and shortcomings can be addressed",
+    "references": []
+   }
+  ]
+ },
+ "Art. 10(3)": {
+  "requirements": [
+   {
+    "statement": "The provider shall ensure that training, validation and testing data sets are relevant, sufficiently representative, and to the best extent possible, free of errors and complete in view of the intended purpose.",
+    "actor": "provider",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "Training, validation and testing data sets shall be relevant, sufficiently representative, and to the best extent possible, free of errors and complete in view of the intended purpose",
+    "references": []
+   },
+   {
+    "statement": "The provider shall ensure that training, validation and testing data sets have the appropriate statistical properties, including, where applicable, as regards the persons or groups of persons in relation to whom the high-risk AI system is intended to be used.",
+    "actor": "provider",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "They shall have the appropriate statistical properties, including, where applicable, as regards the persons or groups of persons in relation to whom the high-risk AI system is intended to be used",
+    "references": []
+   },
+   {
+    "statement": "The provider may meet the required characteristics of the data sets at the level of individual data sets or at the level of a combination thereof.",
+    "actor": "provider",
+    "actor_explicit": false,
+    "modality": "may",
+    "source_quote": "Those characteristics of the data sets may be met at the level of individual data sets or at the level of a combination thereof",
+    "references": []
+   }
+  ]
+ },
+ "Art. 10(4)": {
+  "requirements": [
+   {
+    "statement": "The provider shall ensure that data sets take into account, to the extent required by the intended purpose, the characteristics or elements particular to the specific geographical, contextual, behavioural or functional setting within which the high-risk AI system is intended to be used.",
+    "actor": "provider",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "Data sets shall take into account, to the extent required by the intended purpose, the characteristics or elements that are particular to the specific geographical, contextual, behavioural or functional setting within which the high-risk AI system is intended to be used",
+    "references": []
+   }
+  ]
+ },
+ "Art. 10(6)": {
+  "requirements": []
+ },
+ "Art. 11(1)": {
+  "requirements": [
+   {
+    "statement": "The provider shall draw up the technical documentation of a high-risk AI system before that system is placed on the market or put into service and shall keep it up to date.",
+    "actor": "provider",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "The technical documentation of a high-risk AI system shall be drawn up before that system is placed on the market or put into service and shall be kept up-to date",
+    "references": []
+   },
+   {
+    "statement": "The provider shall draw up the technical documentation in such a way as to demonstrate that the high-risk AI system complies with the requirements of this Section and to provide national competent authorities and notified bodies with the necessary information in a clear and comprehensive form to assess that compliance.",
+    "actor": "provider",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "That technical documentation shall be drawn up in such a way as to demonstrate that the high-risk AI system complies with the requirements set out in this Section and to provide national competent authorities and notified bodies with the necessary information in a clear and comprehensive form to assess the compliance of the AI system with those requirements",
+    "references": []
+   },
+   {
+    "statement": "The provider shall ensure that the technical documentation contains, at a minimum, the elements set out in Annex IV.",
+    "actor": "provider",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "It shall contain, at a minimum, the elements set out in Annex IV",
+    "references": [
+     "Annex IV"
+    ]
+   },
+   {
+    "statement": "The provider that is an SME, including a start-up, or an SMC may provide the elements of the technical documentation specified in Annex IV in a simplified manner.",
+    "actor": "provider",
+    "actor_explicit": true,
+    "modality": "may",
+    "source_quote": "SMEs, including start-ups, and SMCs, may provide the elements of the technical documentation specified in Annex IV in a simplified manner",
+    "references": [
+     "Annex IV"
+    ]
+   },
+   {
+    "statement": "The Commission shall establish a simplified technical documentation form targeted at the needs of SMEs, including start-ups, and SMCs.",
+    "actor": "commission",
+    "actor_explicit": true,
+    "modality": "shall",
+    "source_quote": "To that end, the Commission shall establish a simplified technical documentation form targeted at the needs of SMEs, including start-ups, and SMCs",
+    "references": []
+   },
+   {
+    "statement": "The provider that is an SME, including a start-up, or an SMC and opts to provide the information required in Annex IV in a simplified manner shall use the simplified technical documentation form established by the Commission.",
+    "actor": "provider",
+    "actor_explicit": true,
+    "modality": "shall",
+    "source_quote": "Where an SME, including a start-up, or an SMC, opts to provide the information required in Annex IV in a simplified manner, it shall use the form referred to in this paragraph",
+    "references": [
+     "Annex IV"
+    ]
+   },
+   {
+    "statement": "The notified body shall accept the simplified technical documentation form for the purposes of the conformity assessment.",
+    "actor": "notified_body",
+    "actor_explicit": true,
+    "modality": "shall",
+    "source_quote": "Notified bodies shall accept the form for the purposes of the conformity assessment",
+    "references": []
+   }
+  ]
+ },
+ "Art. 11(2)": {
+  "requirements": [
+   {
+    "statement": "The provider shall, where a high-risk AI system related to a product covered by the Union harmonisation legislation listed in Section A of Annex I is placed on the market or put into service, draw up a single set of technical documentation containing all the information set out in paragraph 1 as well as the information required under those legal acts.",
+    "actor": "provider",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "a single set of technical documentation shall be drawn up containing all the information set out in paragraph 1, as well as the information required under those legal acts",
+    "references": [
+     "Section A of Annex I",
+     "paragraph 1"
+    ]
+   }
+  ]
+ },
+ "Art. 11(3)": {
+  "requirements": []
+ },
+ "Art. 12(1)": {
+  "requirements": [
+   {
+    "statement": "The provider shall ensure that high-risk AI systems technically allow for the automatic recording of events (logs) over the lifetime of the system.",
+    "actor": "provider",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "High-risk AI systems shall technically allow for the automatic recording of events (logs) over the lifetime of the system",
+    "references": []
+   }
+  ]
+ },
+ "Art. 12(2)": {
+  "requirements": [
+   {
+    "statement": "The provider shall ensure that the logging capabilities of a high-risk AI system enable the recording of events relevant for identifying situations that may result in the system presenting a risk within the meaning of Article 79(1) or in a substantial modification.",
+    "actor": "provider",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "identifying situations that may result in the high-risk AI system presenting a risk within the meaning of Article 79(1) or in a substantial modification",
+    "references": [
+     "Article 79(1)"
+    ]
+   },
+   {
+    "statement": "The provider shall ensure that the logging capabilities of a high-risk AI system enable the recording of events relevant for facilitating the post-market monitoring referred to in Article 72.",
+    "actor": "provider",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "facilitating the post-market monitoring referred to in Article 72",
+    "references": [
+     "Article 72"
+    ]
+   },
+   {
+    "statement": "The provider shall ensure that the logging capabilities of a high-risk AI system enable the recording of events relevant for monitoring the operation of high-risk AI systems referred to in Article 26(5).",
+    "actor": "provider",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "monitoring the operation of high-risk AI systems referred to in Article 26(5)",
+    "references": [
+     "Article 26(5)"
+    ]
+   }
+  ]
+ },
+ "Art. 12(3)": {
+  "requirements": [
+   {
+    "statement": "The provider shall ensure that, for high-risk AI systems referred to in point 1(a) of Annex III, the logging capabilities provide at a minimum the recording of the period of each use of the system (start date and time and end date and time of each use).",
+    "actor": "provider",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "recording of the period of each use of the system (start date and time and end date and time of each use)",
+    "references": [
+     "point 1 (a), of Annex III"
+    ]
+   },
+   {
+    "statement": "The provider shall ensure that, for high-risk AI systems referred to in point 1(a) of Annex III, the logging capabilities provide at a minimum the reference database against which input data has been checked by the system.",
+    "actor": "provider",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "the reference database against which input data has been checked by the system",
+    "references": [
+     "point 1 (a), of Annex III"
+    ]
+   },
+   {
+    "statement": "The provider shall ensure that, for high-risk AI systems referred to in point 1(a) of Annex III, the logging capabilities provide at a minimum the input data for which the search has led to a match.",
+    "actor": "provider",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "the input data for which the search has led to a match",
+    "references": [
+     "point 1 (a), of Annex III"
+    ]
+   },
+   {
+    "statement": "The provider shall ensure that, for high-risk AI systems referred to in point 1(a) of Annex III, the logging capabilities provide at a minimum the identification of the natural persons involved in the verification of the results, as referred to in Article 14(5).",
+    "actor": "provider",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "the identification of the natural persons involved in the verification of the results, as referred to in Article 14(5)",
+    "references": [
+     "point 1 (a), of Annex III",
+     "Article 14(5)"
+    ]
+   }
+  ]
+ },
+ "Art. 13(1)": {
+  "requirements": [
+   {
+    "statement": "The provider shall design and develop high-risk AI systems in such a way that their operation is sufficiently transparent to enable deployers to interpret the system's output and use it appropriately.",
+    "actor": "provider",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "High-risk AI systems shall be designed and developed in such a way as to ensure that their operation is sufficiently transparent to enable deployers to interpret a system’s output and use it appropriately",
+    "references": []
+   },
+   {
+    "statement": "The provider shall ensure an appropriate type and degree of transparency with a view to achieving compliance with the relevant obligations of the provider and deployer set out in Section 3.",
+    "actor": "provider",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "An appropriate type and degree of transparency shall be ensured with a view to achieving compliance with the relevant obligations of the provider and deployer set out in Section 3",
+    "references": [
+     "Section 3"
+    ]
+   }
+  ]
+ },
+ "Art. 13(2)": {
+  "requirements": [
+   {
+    "statement": "The provider shall ensure that high-risk AI systems are accompanied by instructions for use in an appropriate digital format or otherwise that include concise, complete, correct and clear information that is relevant, accessible and comprehensible to deployers.",
+    "actor": "provider",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "High-risk AI systems shall be accompanied by instructions for use in an appropriate digital format or otherwise that include concise, complete, correct and clear information that is relevant, accessible and comprehensible to deployers",
+    "references": []
+   }
+  ]
+ },
+ "Art. 13(3)": {
+  "requirements": [
+   {
+    "statement": "The provider shall ensure that the instructions for use contain the identity and the contact details of the provider and, where applicable, of its authorised representative.",
+    "actor": "provider",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "the identity and the contact details of the provider and, where applicable, of its authorised representative",
+    "references": []
+   },
+   {
+    "statement": "The provider shall ensure that the instructions for use contain, as part of the characteristics, capabilities and limitations of performance of the high-risk AI system, its intended purpose.",
+    "actor": "provider",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "(i) its intended purpose",
+    "references": []
+   },
+   {
+    "statement": "The provider shall ensure that the instructions for use contain the level of accuracy, including its metrics, robustness and cybersecurity referred to in Article 15 against which the high-risk AI system has been tested and validated and which can be expected, and any known and foreseeable circumstances that may have an impact on that expected level.",
+    "actor": "provider",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "the level of accuracy, including its metrics, robustness and cybersecurity referred to in Article 15 against which the high-risk AI system has been tested and validated and which can be expected, and any known and foreseeable circumstances that may have an impact on that expected level of accuracy, robustness and cybersecurity",
+    "references": [
+     "Article 15"
+    ]
+   },
+   {
+    "statement": "The provider shall ensure that the instructions for use contain any known or foreseeable circumstance, related to use of the high-risk AI system in accordance with its intended purpose or under conditions of reasonably foreseeable misuse, which may lead to risks to health and safety or fundamental rights referred to in Article 9(2).",
+    "actor": "provider",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "any known or foreseeable circumstance, related to the use of the high-risk AI system in accordance with its intended purpose or under conditions of reasonably foreseeable misuse, which may lead to risks to the health and safety or fundamental rights referred to in Article 9(2)",
+    "references": [
+     "Article 9(2)"
+    ]
+   },
+   {
+    "statement": "The provider shall ensure that the instructions for use contain, where applicable, the technical capabilities and characteristics of the high-risk AI system to provide information that is relevant to explain its output.",
+    "actor": "provider",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "where applicable, the technical capabilities and characteristics of the high-risk AI system to provide information that is relevant to explain its output",
+    "references": []
+   },
+   {
+    "statement": "The provider shall ensure that the instructions for use contain, when appropriate, the system's performance regarding specific persons or groups of persons on which the system is intended to be used.",
+    "actor": "provider",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "when appropriate, its performance regarding specific persons or groups of persons on which the system is intended to be used",
+    "references": []
+   },
+   {
+    "statement": "The provider shall ensure that the instructions for use contain, when appropriate, specifications for the input data, or any other relevant information in terms of the training, validation and testing data sets used, taking into account the intended purpose of the high-risk AI system.",
+    "actor": "provider",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "when appropriate, specifications for the input data, or any other relevant information in terms of the training, validation and testing data sets used, taking into account the intended purpose of the high-risk AI system",
+    "references": []
+   },
+   {
+    "statement": "The provider shall ensure that the instructions for use contain, where applicable, information to enable deployers to interpret the output of the high-risk AI system and use it appropriately.",
+    "actor": "provider",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "where applicable, information to enable deployers to interpret the output of the high-risk AI system and use it appropriately",
+    "references": []
+   },
+   {
+    "statement": "The provider shall ensure that the instructions for use contain the changes to the high-risk AI system and its performance which have been pre-determined by the provider at the moment of the initial conformity assessment, if any.",
+    "actor": "provider",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "the changes to the high-risk AI system and its performance which have been pre-determined by the provider at the moment of the initial conformity assessment, if any",
+    "references": []
+   },
+   {
+    "statement": "The provider shall ensure that the instructions for use contain the human oversight measures referred to in Article 14, including the technical measures put in place to facilitate the interpretation of the outputs of the high-risk AI system by the deployers.",
+    "actor": "provider",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "the human oversight measures referred to in Article 14, including the technical measures put in place to facilitate the interpretation of the outputs of the high-risk AI systems by the deployers",
+    "references": [
+     "Article 14"
+    ]
+   },
+   {
+    "statement": "The provider shall ensure that the instructions for use contain the computational and hardware resources needed, the expected lifetime of the high-risk AI system and any necessary maintenance and care measures, including their frequency and software updates, to ensure its proper functioning.",
+    "actor": "provider",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "the computational and hardware resources needed, the expected lifetime of the high-risk AI system and any necessary maintenance and care measures, including their frequency, to ensure the proper functioning of that AI system, including as regards software updates",
+    "references": []
+   },
+   {
+    "statement": "The provider shall ensure that the instructions for use contain, where relevant, a description of the mechanisms included within the high-risk AI system that allow deployers to properly collect, store and interpret the logs in accordance with Article 12.",
+    "actor": "provider",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "where relevant, a description of the mechanisms included within the high-risk AI system that allows deployers to properly collect, store and interpret the logs in accordance with Article 12",
+    "references": [
+     "Article 12"
+    ]
+   }
+  ]
+ },
+ "Art. 14(1)": {
+  "requirements": [
+   {
+    "statement": "The provider shall design and develop high-risk AI systems, including with appropriate human-machine interface tools, so that they can be effectively overseen by natural persons during the period in which they are in use.",
+    "actor": "provider",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "High-risk AI systems shall be designed and developed in such a way, including with appropriate human-machine interface tools, that they can be effectively overseen by natural persons during the period in which they are in use",
+    "references": []
+   }
+  ]
+ },
+ "Art. 14(2)": {
+  "requirements": [
+   {
+    "statement": "The provider shall ensure that human oversight aims to prevent or minimise the risks to health, safety or fundamental rights that may emerge when a high-risk AI system is used in accordance with its intended purpose or under conditions of reasonably foreseeable misuse.",
+    "actor": "provider",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "Human oversight shall aim to prevent or minimise the risks to health, safety or fundamental rights that may emerge when a high-risk AI system is used in accordance with its intended purpose or under conditions of reasonably foreseeable misuse",
+    "references": []
+   }
+  ]
+ },
+ "Art. 14(3)": {
+  "requirements": [
+   {
+    "statement": "The provider shall ensure that the human oversight measures are commensurate with the risks, level of autonomy and context of use of the high-risk AI system.",
+    "actor": "provider",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "The oversight measures shall be commensurate with the risks, level of autonomy and context of use of the high-risk AI system",
+    "references": []
+   },
+   {
+    "statement": "The provider shall ensure human oversight through measures built, when technically feasible, into the high-risk AI system before it is placed on the market or put into service, or through measures identified before placing on the market that are appropriate to be implemented by the deployer, or both.",
+    "actor": "provider",
+    "actor_explicit": true,
+    "modality": "shall",
+    "source_quote": "shall be ensured through either one or both of the following types of measures",
+    "references": []
+   }
+  ]
+ },
+ "Art. 14(4)": {
+  "requirements": [
+   {
+    "statement": "The provider shall provide the high-risk AI system to the deployer in such a way that natural persons assigned human oversight are enabled, as appropriate and proportionate, to properly understand the relevant capacities and limitations of the system and duly monitor its operation, including detecting and addressing anomalies, dysfunctions and unexpected performance.",
+    "actor": "provider",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "to properly understand the relevant capacities and limitations of the high-risk AI system and be able to duly monitor its operation, including in view of detecting and addressing anomalies, dysfunctions and unexpected performance",
+    "references": []
+   },
+   {
+    "statement": "The provider shall provide the high-risk AI system to the deployer in such a way that natural persons assigned human oversight are enabled to remain aware of the possible tendency of automatically relying or over-relying on the system's output (automation bias).",
+    "actor": "provider",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "to remain aware of the possible tendency of automatically relying or over-relying on the output produced by a high-risk AI system (automation bias), in particular for high-risk AI systems used to provide information or recommendations for decisions to be taken by natural persons",
+    "references": []
+   },
+   {
+    "statement": "The provider shall provide the high-risk AI system to the deployer in such a way that natural persons assigned human oversight are enabled to correctly interpret the system's output, taking into account the interpretation tools and methods available.",
+    "actor": "provider",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "to correctly interpret the high-risk AI system’s output, taking into account, for example, the interpretation tools and methods available",
+    "references": []
+   },
+   {
+    "statement": "The provider shall provide the high-risk AI system to the deployer in such a way that natural persons assigned human oversight are enabled to decide, in any particular situation, not to use the system or to otherwise disregard, override or reverse its output.",
+    "actor": "provider",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "to decide, in any particular situation, not to use the high-risk AI system or to otherwise disregard, override or reverse the output of the high-risk AI system",
+    "references": []
+   },
+   {
+    "statement": "The provider shall provide the high-risk AI system to the deployer in such a way that natural persons assigned human oversight are enabled to intervene in its operation or interrupt the system through a stop button or similar procedure that allows the system to come to a halt in a safe state.",
+    "actor": "provider",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "to intervene in the operation of the high-risk AI system or interrupt the system through a ‘stop’ button or a similar procedure that allows the system to come to a halt in a safe state",
+    "references": []
+   }
+  ]
+ },
+ "Art. 14(5)": {
+  "requirements": [
+   {
+    "statement": "The provider shall ensure that, for high-risk AI systems referred to in point 1(a) of Annex III, the human oversight measures ensure that no action or decision is taken by the deployer on the basis of the identification resulting from the system unless that identification has been separately verified and confirmed by at least two natural persons with the necessary competence, training and authority.",
+    "actor": "provider",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "the measures referred to in paragraph 3 of this Article shall be such as to ensure that, in addition, no action or decision is taken by the deployer on the basis of the identification resulting from the system unless that identification has been separately verified and confirmed by at least two natural persons with the necessary competence, training and authority",
+    "references": [
+     "point 1(a) of Annex III",
+     "paragraph 3"
+    ]
+   }
+  ]
+ },
+ "Art. 15(1)": {
+  "requirements": [
+   {
+    "statement": "The provider shall design and develop high-risk AI systems so that they achieve an appropriate level of accuracy, robustness and cybersecurity and perform consistently in those respects throughout their lifecycle.",
+    "actor": "provider",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "High-risk AI systems shall be designed and developed in such a way that they achieve an appropriate level of accuracy, robustness, and cybersecurity, and that they perform consistently in those respects throughout their lifecycle",
+    "references": []
+   }
+  ]
+ },
+ "Art. 15(2)": {
+  "requirements": [
+   {
+    "statement": "The Commission shall, in cooperation with relevant stakeholders and organisations such as metrology and benchmarking authorities, encourage, as appropriate, the development of benchmarks and measurement methodologies for the appropriate levels of accuracy and robustness and other relevant performance metrics.",
+    "actor": "commission",
+    "actor_explicit": true,
+    "modality": "shall",
+    "source_quote": "the Commission shall, in cooperation with relevant stakeholders and organisations such as metrology and benchmarking authorities, encourage, as appropriate, the development of benchmarks and measurement methodologies",
+    "references": [
+     "paragraph 1"
+    ]
+   }
+  ]
+ },
+ "Art. 15(3)": {
+  "requirements": [
+   {
+    "statement": "The provider shall declare the levels of accuracy and the relevant accuracy metrics of high-risk AI systems in the accompanying instructions of use.",
+    "actor": "provider",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "The levels of accuracy and the relevant accuracy metrics of high-risk AI systems shall be declared in the accompanying instructions of use",
+    "references": []
+   }
+  ]
+ },
+ "Art. 15(4)": {
+  "requirements": [
+   {
+    "statement": "The provider shall ensure that high-risk AI systems are as resilient as possible regarding errors, faults or inconsistencies that may occur within the system or its operating environment, in particular due to their interaction with natural persons or other systems.",
+    "actor": "provider",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "High-risk AI systems shall be as resilient as possible regarding errors, faults or inconsistencies that may occur within the system or the environment in which the system operates, in particular due to their interaction with natural persons or other systems",
+    "references": []
+   },
+   {
+    "statement": "The provider shall take technical and organisational measures to ensure the resilience of high-risk AI systems regarding errors, faults or inconsistencies.",
+    "actor": "provider",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "Technical and organisational measures shall be taken in this regard",
+    "references": []
+   },
+   {
+    "statement": "The provider may achieve the robustness of high-risk AI systems through technical redundancy solutions, which may include backup or fail-safe plans.",
+    "actor": "provider",
+    "actor_explicit": false,
+    "modality": "may",
+    "source_quote": "The robustness of high-risk AI systems may be achieved through technical redundancy solutions, which may include backup or fail-safe plans",
+    "references": []
+   },
+   {
+    "statement": "The provider shall develop high-risk AI systems that continue to learn after being placed on the market or put into service so as to eliminate or reduce as far as possible the risk of possibly biased outputs influencing input for future operations (feedback loops).",
+    "actor": "provider",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "High-risk AI systems that continue to learn after being placed on the market or put into service shall be developed in such a way as to eliminate or reduce as far as possible the risk of possibly biased outputs influencing input for future operations (feedback loops)",
+    "references": []
+   },
+   {
+    "statement": "The provider shall develop high-risk AI systems that continue to learn after being placed on the market so as to ensure that any feedback loops are duly addressed with appropriate mitigation measures.",
+    "actor": "provider",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "as to ensure that any such feedback loops are duly addressed with appropriate mitigation measures",
+    "references": []
+   }
+  ]
+ },
+ "Art. 15(5)": {
+  "requirements": [
+   {
+    "statement": "The provider shall ensure that high-risk AI systems are resilient against attempts by unauthorised third parties to alter their use, outputs or performance by exploiting system vulnerabilities.",
+    "actor": "provider",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "High-risk AI systems shall be resilient against attempts by unauthorised third parties to alter their use, outputs or performance by exploiting system vulnerabilities",
+    "references": []
+   },
+   {
+    "statement": "The provider shall ensure that the technical solutions aiming to ensure the cybersecurity of high-risk AI systems are appropriate to the relevant circumstances and the risks.",
+    "actor": "provider",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "The technical solutions aiming to ensure the cybersecurity of high-risk AI systems shall be appropriate to the relevant circumstances and the risks",
+    "references": []
+   },
+   {
+    "statement": "The provider shall ensure that the technical solutions to address AI-specific vulnerabilities include, where appropriate, measures to prevent, detect, respond to, resolve and control for data poisoning, model poisoning, adversarial examples or model evasion, confidentiality attacks or model flaws.",
+    "actor": "provider",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "The technical solutions to address AI specific vulnerabilities shall include, where appropriate, measures to prevent, detect, respond to, resolve and control for attacks trying to manipulate the training data set (data poisoning), or pre-trained components used in training (model poisoning), inputs designed to cause the AI model to make a mistake (adversarial examples or model evasion), confidentiality attacks or model flaws",
+    "references": []
+   }
+  ]
+ },
+ "Art. 16": {
+  "requirements": [
+   {
+    "statement": "The provider shall ensure that its high-risk AI systems are compliant with the requirements set out in Section 2.",
+    "actor": "provider",
+    "actor_explicit": true,
+    "modality": "shall",
+    "source_quote": "ensure that their high-risk AI systems are compliant with the requirements set out in Section 2",
+    "references": [
+     "Section 2"
+    ]
+   },
+   {
+    "statement": "The provider shall indicate on the high-risk AI system or, where that is not possible, on its packaging or accompanying documentation, its name, registered trade name or registered trade mark and the address at which it can be contacted.",
+    "actor": "provider",
+    "actor_explicit": true,
+    "modality": "shall",
+    "source_quote": "indicate on the high-risk AI system or, where that is not possible, on its packaging or its accompanying documentation, as applicable, their name, registered trade name or registered trade mark, the address at which they can be contacted",
+    "references": []
+   },
+   {
+    "statement": "The provider shall have a quality management system in place which complies with Article 17.",
+    "actor": "provider",
+    "actor_explicit": true,
+    "modality": "shall",
+    "source_quote": "have a quality management system in place which complies with Article 17",
+    "references": [
+     "Article 17"
+    ]
+   },
+   {
+    "statement": "The provider shall keep the documentation referred to in Article 18.",
+    "actor": "provider",
+    "actor_explicit": true,
+    "modality": "shall",
+    "source_quote": "keep the documentation referred to in Article 18",
+    "references": [
+     "Article 18"
+    ]
+   },
+   {
+    "statement": "The provider shall, when under its control, keep the logs automatically generated by its high-risk AI systems as referred to in Article 19.",
+    "actor": "provider",
+    "actor_explicit": true,
+    "modality": "shall",
+    "source_quote": "when under their control, keep the logs automatically generated by their high-risk AI systems as referred to in Article 19",
+    "references": [
+     "Article 19"
+    ]
+   },
+   {
+    "statement": "The provider shall ensure that the high-risk AI system undergoes the relevant conformity assessment procedure as referred to in Article 43 prior to being placed on the market or put into service.",
+    "actor": "provider",
+    "actor_explicit": true,
+    "modality": "shall",
+    "source_quote": "ensure that the high-risk AI system undergoes the relevant conformity assessment procedure as referred to in Article 43, prior to its being placed on the market or put into service",
+    "references": [
+     "Article 43"
+    ]
+   },
+   {
+    "statement": "The provider shall draw up an EU declaration of conformity in accordance with Article 47.",
+    "actor": "provider",
+    "actor_explicit": true,
+    "modality": "shall",
+    "source_quote": "draw up an EU declaration of conformity in accordance with Article 47",
+    "references": [
+     "Article 47"
+    ]
+   },
+   {
+    "statement": "The provider shall affix the CE marking to the high-risk AI system or, where that is not possible, on its packaging or accompanying documentation, to indicate conformity with this Regulation, in accordance with Article 48.",
+    "actor": "provider",
+    "actor_explicit": true,
+    "modality": "shall",
+    "source_quote": "affix the CE marking to the high-risk AI system or, where that is not possible, on its packaging or its accompanying documentation, to indicate conformity with this Regulation, in accordance with Article 48",
+    "references": [
+     "Article 48"
+    ]
+   },
+   {
+    "statement": "The provider shall comply with the registration obligations referred to in Article 49(1).",
+    "actor": "provider",
+    "actor_explicit": true,
+    "modality": "shall",
+    "source_quote": "comply with the registration obligations referred to in Article 49(1)",
+    "references": [
+     "Article 49(1)"
+    ]
+   },
+   {
+    "statement": "The provider shall take the necessary corrective actions and provide information as required in Article 20.",
+    "actor": "provider",
+    "actor_explicit": true,
+    "modality": "shall",
+    "source_quote": "take the necessary corrective actions and provide information as required in Article 20",
+    "references": [
+     "Article 20"
+    ]
+   },
+   {
+    "statement": "The provider shall, upon a reasoned request of a national competent authority, demonstrate the conformity of the high-risk AI system with the requirements set out in Section 2.",
+    "actor": "provider",
+    "actor_explicit": true,
+    "modality": "shall",
+    "source_quote": "upon a reasoned request of a national competent authority, demonstrate the conformity of the high-risk AI system with the requirements set out in Section 2",
+    "references": [
+     "Section 2"
+    ]
+   },
+   {
+    "statement": "The provider shall ensure that the high-risk AI system complies with accessibility requirements in accordance with Directives (EU) 2016/2102 and (EU) 2019/882.",
+    "actor": "provider",
+    "actor_explicit": true,
+    "modality": "shall",
+    "source_quote": "ensure that the high-risk AI system complies with accessibility requirements in accordance with Directives (EU) 2016/2102 and (EU) 2019/882",
+    "references": [
+     "Directive (EU) 2016/2102",
+     "Directive (EU) 2019/882"
+    ]
+   }
+  ]
+ },
+ "Art. 17(1)": {
+  "requirements": [
+   {
+    "statement": "The provider shall put a quality management system in place that ensures compliance with this Regulation.",
+    "actor": "provider",
+    "actor_explicit": true,
+    "modality": "shall",
+    "source_quote": "Providers of high-risk AI systems shall put a quality management system in place that ensures compliance with this Regulation",
+    "references": []
+   },
+   {
+    "statement": "The provider shall document the quality management system in a systematic and orderly manner in the form of written policies, procedures and instructions.",
+    "actor": "provider",
+    "actor_explicit": true,
+    "modality": "shall",
+    "source_quote": "That system shall be documented in a systematic and orderly manner in the form of written policies, procedures and instructions",
+    "references": []
+   },
+   {
+    "statement": "The provider shall ensure that the quality management system includes a strategy for regulatory compliance, including compliance with conformity assessment procedures and procedures for the management of modifications to the high-risk AI system.",
+    "actor": "provider",
+    "actor_explicit": true,
+    "modality": "shall",
+    "source_quote": "a strategy for regulatory compliance, including compliance with conformity assessment procedures and procedures for the management of modifications to the high-risk AI system",
+    "references": []
+   },
+   {
+    "statement": "The provider shall ensure that the quality management system includes techniques, procedures and systematic actions to be used for the design, design control and design verification of the high-risk AI system.",
+    "actor": "provider",
+    "actor_explicit": true,
+    "modality": "shall",
+    "source_quote": "techniques, procedures and systematic actions to be used for the design, design control and design verification of the high-risk AI system",
+    "references": []
+   },
+   {
+    "statement": "The provider shall ensure that the quality management system includes techniques, procedures and systematic actions to be used for the development, quality control and quality assurance of the high-risk AI system.",
+    "actor": "provider",
+    "actor_explicit": true,
+    "modality": "shall",
+    "source_quote": "techniques, procedures and systematic actions to be used for the development, quality control and quality assurance of the high-risk AI system",
+    "references": []
+   },
+   {
+    "statement": "The provider shall ensure that the quality management system includes examination, test and validation procedures to be carried out before, during and after the development of the high-risk AI system, and the frequency with which they have to be carried out.",
+    "actor": "provider",
+    "actor_explicit": true,
+    "modality": "shall",
+    "source_quote": "examination, test and validation procedures to be carried out before, during and after the development of the high-risk AI system, and the frequency with which they have to be carried out",
+    "references": []
+   },
+   {
+    "statement": "The provider shall ensure that the quality management system includes the technical specifications, including standards, to be applied and, where harmonised standards are not applied in full or do not cover all relevant requirements of Section 2, the means to ensure the high-risk AI system complies with those requirements.",
+    "actor": "provider",
+    "actor_explicit": true,
+    "modality": "shall",
+    "source_quote": "technical specifications, including standards, to be applied and, where the relevant harmonised standards are not applied in full or do not cover all of the relevant requirements set out in Section 2, the means to be used to ensure that the high-risk AI system complies with those requirements",
+    "references": [
+     "Section 2"
+    ]
+   },
+   {
+    "statement": "The provider shall ensure that the quality management system includes systems and procedures for data management, including data acquisition, collection, analysis, labelling, storage, filtration, mining, aggregation, retention and any other data operation performed before and for the purpose of placing on the market or putting into service.",
+    "actor": "provider",
+    "actor_explicit": true,
+    "modality": "shall",
+    "source_quote": "systems and procedures for data management, including data acquisition, data collection, data analysis, data labelling, data storage, data filtration, data mining, data aggregation, data retention and any other operation regarding the data that is performed before and for the purpose of the placing on the market or the putting into service of high-risk AI systems",
+    "references": []
+   },
+   {
+    "statement": "The provider shall ensure that the quality management system includes the risk management system referred to in Article 9.",
+    "actor": "provider",
+    "actor_explicit": true,
+    "modality": "shall",
+    "source_quote": "the risk management system referred to in Article 9",
+    "references": [
+     "Article 9"
+    ]
+   },
+   {
+    "statement": "The provider shall ensure that the quality management system includes the setting-up, implementation and maintenance of a post-market monitoring system in accordance with Article 72.",
+    "actor": "provider",
+    "actor_explicit": true,
+    "modality": "shall",
+    "source_quote": "the setting-up, implementation and maintenance of a post-market monitoring system, in accordance with Article 72",
+    "references": [
+     "Article 72"
+    ]
+   },
+   {
+    "statement": "The provider shall ensure that the quality management system includes procedures related to the reporting of a serious incident in accordance with Article 73.",
+    "actor": "provider",
+    "actor_explicit": true,
+    "modality": "shall",
+    "source_quote": "procedures related to the reporting of a serious incident in accordance with Article 73",
+    "references": [
+     "Article 73"
+    ]
+   },
+   {
+    "statement": "The provider shall ensure that the quality management system includes the handling of communication with national competent authorities, other relevant authorities, notified bodies, other operators, customers or other interested parties.",
+    "actor": "provider",
+    "actor_explicit": true,
+    "modality": "shall",
+    "source_quote": "the handling of communication with national competent authorities, other relevant authorities, including those providing or supporting the access to data, notified bodies, other operators, customers or other interested parties",
+    "references": []
+   },
+   {
+    "statement": "The provider shall ensure that the quality management system includes systems and procedures for record-keeping of all relevant documentation and information.",
+    "actor": "provider",
+    "actor_explicit": true,
+    "modality": "shall",
+    "source_quote": "systems and procedures for record-keeping of all relevant documentation and information",
+    "references": []
+   },
+   {
+    "statement": "The provider shall ensure that the quality management system includes resource management, including security-of-supply related measures.",
+    "actor": "provider",
+    "actor_explicit": true,
+    "modality": "shall",
+    "source_quote": "resource management, including security-of-supply related measures",
+    "references": []
+   },
+   {
+    "statement": "The provider shall ensure that the quality management system includes an accountability framework setting out the responsibilities of the management and other staff with regard to all the aspects of the quality management system.",
+    "actor": "provider",
+    "actor_explicit": true,
+    "modality": "shall",
+    "source_quote": "an accountability framework setting out the responsibilities of the management and other staff with regard to all the aspects listed in this paragraph",
+    "references": []
+   }
+  ]
+ },
+ "Art. 17(2)": {
+  "requirements": [
+   {
+    "statement": "The provider shall implement the quality management system aspects referred to in paragraph 1 in a manner proportionate to the size of its organisation, in particular if it is an SME, including a start-up, or an SMC.",
+    "actor": "provider",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "The implementation of the aspects referred to in paragraph 1 shall be proportionate to the size of the provider’s organisation, in particular, if the provider is an SME, including a start-up, or an SMC",
+    "references": [
+     "paragraph 1"
+    ]
+   },
+   {
+    "statement": "The provider shall, in any event, respect the degree of rigour and the level of protection required to ensure the compliance of its high-risk AI systems with this Regulation.",
+    "actor": "provider",
+    "actor_explicit": true,
+    "modality": "shall",
+    "source_quote": "Providers shall, in any event, respect the degree of rigour and the level of protection required to ensure the compliance of their high-risk AI systems with this Regulation",
+    "references": []
+   }
+  ]
+ },
+ "Art. 17(3)": {
+  "requirements": [
+   {
+    "statement": "The provider that is subject to obligations regarding quality management systems or an equivalent function under relevant sectoral Union law may include the aspects listed in paragraph 1 as part of the quality management systems pursuant to that law.",
+    "actor": "provider",
+    "actor_explicit": true,
+    "modality": "may",
+    "source_quote": "Providers of high-risk AI systems that are subject to obligations regarding quality management systems or an equivalent function under relevant sectoral Union law may include the aspects listed in paragraph 1 as part of the quality management systems pursuant to that law",
+    "references": [
+     "paragraph 1"
+    ]
+   }
+  ]
+ },
+ "Art. 17(4)": {
+  "requirements": [
+   {
+    "statement": "The provider that is a financial institution fulfilling its quality management system obligation by complying with internal governance rules under Union financial services law shall take into account any harmonised standards referred to in Article 40.",
+    "actor": "provider",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "any harmonised standards referred to in Article 40 shall be taken into account",
+    "references": [
+     "Article 40"
+    ]
+   }
+  ]
+ },
+ "Annex IV §1": {
+  "requirements": [
+   {
+    "statement": "The provider shall include in the technical documentation a general description of the AI system including its intended purpose, the name of the provider and the version of the system reflecting its relation to previous versions.",
+    "actor": "provider",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "its intended purpose, the name of the provider and the version of the system reflecting its relation to previous versions",
+    "references": []
+   },
+   {
+    "statement": "The provider shall include in the technical documentation a general description of how the AI system interacts with, or can be used to interact with, hardware or software, including other AI systems, that are not part of the AI system itself, where applicable.",
+    "actor": "provider",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "how the AI system interacts with, or can be used to interact with, hardware or software, including with other AI systems, that are not part of the AI system itself, where applicable",
+    "references": []
+   },
+   {
+    "statement": "The provider shall include in the technical documentation the versions of relevant software or firmware and any requirements related to version updates.",
+    "actor": "provider",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "the versions of relevant software or firmware, and any requirements related to version updates",
+    "references": []
+   },
+   {
+    "statement": "The provider shall include in the technical documentation the description of all the forms in which the AI system is placed on the market or put into service, such as software packages embedded into hardware, downloads, or APIs.",
+    "actor": "provider",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "the description of all the forms in which the AI system is placed on the market or put into service, such as software packages embedded into hardware, downloads, or APIs",
+    "references": []
+   },
+   {
+    "statement": "The provider shall include in the technical documentation the description of the hardware on which the AI system is intended to run.",
+    "actor": "provider",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "the description of the hardware on which the AI system is intended to run",
+    "references": []
+   },
+   {
+    "statement": "The provider shall include in the technical documentation, where the AI system is a component of products, photographs or illustrations showing external features, the marking and internal layout of those products.",
+    "actor": "provider",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "where the AI system is a component of products, photographs or illustrations showing external features, the marking and internal layout of those products",
+    "references": []
+   },
+   {
+    "statement": "The provider shall include in the technical documentation a basic description of the user-interface provided to the deployer.",
+    "actor": "provider",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "(g) a basic description of the user-interface provided to the deployer",
+    "references": []
+   },
+   {
+    "statement": "The provider shall include in the technical documentation instructions for use for the deployer and, where applicable, a basic description of the user-interface provided to the deployer.",
+    "actor": "provider",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "instructions for use for the deployer, and a basic description of the user-interface provided to the deployer, where applicable",
+    "references": []
+   }
+  ]
+ },
+ "Annex IV §2": {
+  "requirements": [
+   {
+    "statement": "The provider shall include in the technical documentation the methods and steps performed for the development of the AI system, including, where relevant, recourse to pre-trained systems or tools provided by third parties and how those were used, integrated or modified by the provider.",
+    "actor": "provider",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "the methods and steps performed for the development of the AI system, including, where relevant, recourse to pre-trained systems or tools provided by third parties and how those were used, integrated or modified by the provider",
+    "references": []
+   },
+   {
+    "statement": "The provider shall include in the technical documentation the design specifications of the system, including its general logic and algorithms, key design choices with rationale and assumptions, main classification choices, optimisation objectives and parameter relevance, expected output and output quality, and trade-off decisions made to comply with Chapter III, Section 2.",
+    "actor": "provider",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "the design specifications of the system, namely the general logic of the AI system and of the algorithms",
+    "references": [
+     "Chapter III, Section 2"
+    ]
+   },
+   {
+    "statement": "The provider shall include in the technical documentation the description of the system architecture explaining how software components build on or feed into each other and integrate into the overall processing, and the computational resources used to develop, train, test and validate the AI system.",
+    "actor": "provider",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "the description of the system architecture explaining how software components build on or feed into each other and integrate into the overall processing; the computational resources used to develop, train, test and validate the AI system",
+    "references": []
+   },
+   {
+    "statement": "The provider shall include in the technical documentation, where relevant, the data requirements in terms of datasheets describing the training methodologies and techniques and the training data sets used, including their provenance, scope and main characteristics, how the data was obtained and selected, labelling procedures and data cleaning methodologies.",
+    "actor": "provider",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "where relevant, the data requirements in terms of datasheets describing the training methodologies and techniques and the training data sets used, including a general description of these data sets, information about their provenance, scope and main characteristics",
+    "references": []
+   },
+   {
+    "statement": "The provider shall include in the technical documentation an assessment of the human oversight measures needed in accordance with Article 14, including an assessment of the technical measures needed to facilitate the interpretation of the outputs of AI systems by the deployers, in accordance with Article 13(3), point (d).",
+    "actor": "provider",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "assessment of the human oversight measures needed in accordance with Article 14, including an assessment of the technical measures needed to facilitate the interpretation of the outputs of AI systems by the deployers, in accordance with Article 13(3), point (d)",
+    "references": [
+     "Article 14",
+     "Article 13(3), point (d)"
+    ]
+   },
+   {
+    "statement": "The provider shall include in the technical documentation, where applicable, a detailed description of pre-determined changes to the AI system and its performance, together with the relevant information on technical solutions adopted to ensure continuous compliance with the requirements of Chapter III, Section 2.",
+    "actor": "provider",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "where applicable, a detailed description of pre-determined changes to the AI system and its performance, together with all the relevant information related to the technical solutions adopted to ensure continuous compliance of the AI system with the relevant requirements set out in Chapter III, Section 2",
+    "references": [
+     "Chapter III, Section 2"
+    ]
+   },
+   {
+    "statement": "The provider shall include in the technical documentation the validation and testing procedures used, including the validation and testing data and their main characteristics, metrics for accuracy, robustness, compliance and potentially discriminatory impacts, and dated and signed test logs and test reports, including for pre-determined changes.",
+    "actor": "provider",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "the validation and testing procedures used, including information about the validation and testing data used and their main characteristics",
+    "references": [
+     "Chapter III, Section 2",
+     "point (f)"
+    ]
+   },
+   {
+    "statement": "The provider shall include in the technical documentation the cybersecurity measures put in place.",
+    "actor": "provider",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "cybersecurity measures put in place",
+    "references": []
+   }
+  ]
+ },
+ "Annex IV §3": {
+  "requirements": [
+   {
+    "statement": "The provider shall include in the technical documentation detailed information about the monitoring, functioning and control of the AI system, in particular its capabilities and limitations in performance including degrees of accuracy, foreseeable unintended outcomes and sources of risks, the human oversight measures needed in accordance with Article 14, and specifications on input data as appropriate.",
+    "actor": "provider",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "Detailed information about the monitoring, functioning and control of the AI system",
+    "references": [
+     "Article 14"
+    ]
+   }
+  ]
+ },
+ "Annex IV §4": {
+  "requirements": [
+   {
+    "statement": "The provider shall include in the technical documentation a description of the appropriateness of the performance metrics for the specific AI system.",
+    "actor": "provider",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "A description of the appropriateness of the performance metrics for the specific AI system",
+    "references": []
+   }
+  ]
+ },
+ "Annex IV §5": {
+  "requirements": [
+   {
+    "statement": "The provider shall include in the technical documentation a detailed description of the risk management system in accordance with Article 9.",
+    "actor": "provider",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "A detailed description of the risk management system in accordance with Article 9",
+    "references": [
+     "Article 9"
+    ]
+   }
+  ]
+ },
+ "Annex IV §6": {
+  "requirements": [
+   {
+    "statement": "The provider shall include in the technical documentation a description of relevant changes made by the provider to the system through its lifecycle.",
+    "actor": "provider",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "A description of relevant changes made by the provider to the system through its lifecycle",
+    "references": []
+   }
+  ]
+ },
+ "Annex IV §7": {
+  "requirements": [
+   {
+    "statement": "The provider shall include in the technical documentation a list of the harmonised standards applied in full or in part the references of which have been published in the Official Journal of the European Union.",
+    "actor": "provider",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "A list of the harmonised standards applied in full or in part the references of which have been published in the Official Journal of the European Union",
+    "references": []
+   },
+   {
+    "statement": "The provider shall include in the technical documentation, where no such harmonised standards have been applied, a detailed description of the solutions adopted to meet the requirements set out in Chapter III, Section 2, including a list of other relevant standards and technical specifications applied.",
+    "actor": "provider",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "where no such harmonised standards have been applied, a detailed description of the solutions adopted to meet the requirements set out in Chapter III, Section 2, including a list of other relevant standards and technical specifications applied",
+    "references": [
+     "Chapter III, Section 2"
+    ]
+   }
+  ]
+ },
+ "Annex IV §8": {
+  "requirements": [
+   {
+    "statement": "The provider shall include in the technical documentation a copy of the EU declaration of conformity referred to in Article 47.",
+    "actor": "provider",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "A copy of the EU declaration of conformity referred to in Article 47",
+    "references": [
+     "Article 47"
+    ]
+   }
+  ]
+ },
+ "Annex IV §9": {
+  "requirements": [
+   {
+    "statement": "The provider shall include in the technical documentation a detailed description of the system in place to evaluate the AI system performance in the post-market phase in accordance with Article 72, including the post-market monitoring plan referred to in Article 72(3).",
+    "actor": "provider",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "A detailed description of the system in place to evaluate the AI system performance in the post-market phase in accordance with Article 72, including the post-market monitoring plan referred to in Article 72(3)",
+    "references": [
+     "Article 72",
+     "Article 72(3)"
+    ]
+   }
+  ]
+ }
+}

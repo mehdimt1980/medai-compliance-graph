@@ -1,0 +1,1313 @@
+{
+ "Art. 10(1)": {
+  "requirements": [
+   {
+    "statement": "The manufacturer shall ensure, when placing its devices on the market or putting them into service, that they have been designed and manufactured in accordance with the requirements of this Regulation.",
+    "actor": "manufacturer",
+    "actor_explicit": true,
+    "modality": "shall",
+    "source_quote": "When placing their devices on the market or putting them into service, manufacturers shall ensure that they have been designed and manufactured in accordance with the requirements of this Regulation.",
+    "references": []
+   }
+  ]
+ },
+ "Art. 10(2)": {
+  "requirements": [
+   {
+    "statement": "The manufacturer shall establish, document, implement and maintain a system for risk management as described in Section 3 of Annex I.",
+    "actor": "manufacturer",
+    "actor_explicit": true,
+    "modality": "shall",
+    "source_quote": "Manufacturers shall establish, document, implement and maintain a system for risk management as described in Section 3 of Annex I.",
+    "references": [
+     "Section 3 of Annex I"
+    ]
+   }
+  ]
+ },
+ "Art. 10(3)": {
+  "requirements": [
+   {
+    "statement": "The manufacturer shall conduct a clinical evaluation in accordance with the requirements set out in Article 61 and Annex XIV, including a PMCF.",
+    "actor": "manufacturer",
+    "actor_explicit": true,
+    "modality": "shall",
+    "source_quote": "Manufacturers shall conduct a clinical evaluation in accordance with the requirements set out in Article 61 and Annex XIV, including a PMCF.",
+    "references": [
+     "Article 61",
+     "Annex XIV"
+    ]
+   }
+  ]
+ },
+ "Art. 10(4)": {
+  "requirements": [
+   {
+    "statement": "The manufacturer of devices other than custom-made devices shall draw up and keep up to date technical documentation for those devices.",
+    "actor": "manufacturer",
+    "actor_explicit": true,
+    "modality": "shall",
+    "source_quote": "Manufacturers of devices other than custom-made devices shall draw up and keep up to date technical documentation for those devices.",
+    "references": []
+   },
+   {
+    "statement": "The manufacturer shall ensure that the technical documentation allows the conformity of the device with the requirements of this Regulation to be assessed.",
+    "actor": "manufacturer",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "The technical documentation shall be such as to allow the conformity of the device with the requirements of this Regulation to be assessed.",
+    "references": []
+   },
+   {
+    "statement": "The manufacturer shall ensure that the technical documentation includes the elements set out in Annexes II and III.",
+    "actor": "manufacturer",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "The technical documentation shall include the elements set out in Annexes II and III.",
+    "references": [
+     "Annexes II and III"
+    ]
+   }
+  ]
+ },
+ "Art. 10(5)": {
+  "requirements": [
+   {
+    "statement": "The manufacturer of custom-made devices shall draw up, keep up to date and keep available for competent authorities documentation in accordance with Section 2 of Annex XIII.",
+    "actor": "manufacturer",
+    "actor_explicit": true,
+    "modality": "shall",
+    "source_quote": "Manufacturers of custom-made devices shall draw up, keep up to date and keep available for competent authorities documentation in accordance with Section 2 of Annex XIII.",
+    "references": [
+     "Section 2 of Annex XIII"
+    ]
+   }
+  ]
+ },
+ "Art. 10(6)": {
+  "requirements": [
+   {
+    "statement": "The manufacturer of devices other than custom-made or investigational devices shall, where compliance with the applicable requirements has been demonstrated following the applicable conformity assessment procedure, draw up an EU declaration of conformity in accordance with Article 19.",
+    "actor": "manufacturer",
+    "actor_explicit": true,
+    "modality": "shall",
+    "source_quote": "shall draw up an EU declaration of conformity in accordance with Article 19",
+    "references": [
+     "Article 19"
+    ]
+   },
+   {
+    "statement": "The manufacturer of devices other than custom-made or investigational devices shall, where compliance with the applicable requirements has been demonstrated following the applicable conformity assessment procedure, affix the CE marking of conformity in accordance with Article 20.",
+    "actor": "manufacturer",
+    "actor_explicit": true,
+    "modality": "shall",
+    "source_quote": "affix the CE marking of conformity in accordance with Article 20",
+    "references": [
+     "Article 20"
+    ]
+   }
+  ]
+ },
+ "Art. 10(7)": {
+  "requirements": [
+   {
+    "statement": "The manufacturer shall comply with the obligations relating to the UDI system referred to in Article 27.",
+    "actor": "manufacturer",
+    "actor_explicit": true,
+    "modality": "shall",
+    "source_quote": "Manufacturers shall comply with the obligations relating to the UDI system referred to in Article 27",
+    "references": [
+     "Article 27"
+    ]
+   },
+   {
+    "statement": "The manufacturer shall comply with the registration obligations referred to in Articles 29 and 31.",
+    "actor": "manufacturer",
+    "actor_explicit": true,
+    "modality": "shall",
+    "source_quote": "with the registration obligations referred to in Articles 29 and 31",
+    "references": [
+     "Articles 29 and 31"
+    ]
+   }
+  ]
+ },
+ "Art. 10(8)": {
+  "requirements": [
+   {
+    "statement": "The manufacturer shall keep the technical documentation, the EU declaration of conformity and, if applicable, a copy of any relevant certificate issued in accordance with Article 56, including any amendments and supplements, available for the competent authorities for at least 10 years after the last device covered by the EU declaration of conformity has been placed on the market.",
+    "actor": "manufacturer",
+    "actor_explicit": true,
+    "modality": "shall",
+    "source_quote": "Manufacturers shall keep the technical documentation, the EU declaration of conformity and, if applicable, a copy of any relevant certificate, including any amendments and supplements, issued in accordance with Article 56, available for the competent authorities for a period of at least 10 years after the last device covered by the EU declaration of conformity has been placed on the market.",
+    "references": [
+     "Article 56"
+    ]
+   },
+   {
+    "statement": "The manufacturer of implantable devices shall keep that documentation available for the competent authorities for at least 15 years after the last device has been placed on the market.",
+    "actor": "manufacturer",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "In the case of implantable devices, the period shall be at least 15 years after the last device has been placed on the market.",
+    "references": []
+   },
+   {
+    "statement": "The manufacturer shall, upon request by a competent authority and as indicated therein, provide the technical documentation in its entirety or a summary thereof.",
+    "actor": "manufacturer",
+    "actor_explicit": true,
+    "modality": "shall",
+    "source_quote": "Upon request by a competent authority, the manufacturer shall, as indicated therein, provide that technical documentation in its entirety or a summary thereof.",
+    "references": []
+   },
+   {
+    "statement": "The manufacturer with a registered place of business outside the Union shall ensure that its authorised representative has the necessary documentation permanently available to fulfil the tasks mentioned in Article 11(3).",
+    "actor": "manufacturer",
+    "actor_explicit": true,
+    "modality": "shall",
+    "source_quote": "A manufacturer with a registered place of business outside the Union shall, in order to allow its authorised representative to fulfil the tasks mentioned in Article 11(3), ensure that the authorised representative has the necessary documentation permanently available.",
+    "references": [
+     "Article 11(3)"
+    ]
+   }
+  ]
+ },
+ "Art. 10(9)": {
+  "requirements": [
+   {
+    "statement": "The manufacturer shall ensure that procedures are in place to keep series production in conformity with the requirements of this Regulation.",
+    "actor": "manufacturer",
+    "actor_explicit": true,
+    "modality": "shall",
+    "source_quote": "Manufacturers shall ensure that procedures are in place to keep series production in conformity with the requirements of this Regulation.",
+    "references": []
+   },
+   {
+    "statement": "The manufacturer shall adequately and in a timely manner take into account changes in device design or characteristics and changes in the harmonised standards or CS by reference to which the conformity of a device is declared.",
+    "actor": "manufacturer",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "Changes in device design or characteristics and changes in the harmonised standards or CS by reference to which the conformity of a device is declared shall be adequately taken into account in a timely manner.",
+    "references": []
+   },
+   {
+    "statement": "The manufacturer of devices other than investigational devices shall establish, document, implement, maintain, keep up to date and continually improve a quality management system that ensures compliance with this Regulation in the most effective manner and proportionate to the risk class and the type of device.",
+    "actor": "manufacturer",
+    "actor_explicit": true,
+    "modality": "shall",
+    "source_quote": "Manufacturers of devices, other than investigational devices, shall establish, document, implement, maintain, keep up to date and continually improve a quality management system that shall ensure compliance with this Regulation in the most effective manner and in a manner that is proportionate to the risk class and the type of device.",
+    "references": []
+   },
+   {
+    "statement": "The manufacturer shall ensure that the quality management system covers all parts and elements of its organisation dealing with the quality of processes, procedures and devices.",
+    "actor": "manufacturer",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "The quality management system shall cover all parts and elements of a manufacturer's organisation dealing with the quality of processes, procedures and devices.",
+    "references": []
+   },
+   {
+    "statement": "The manufacturer shall ensure that the quality management system governs the structure, responsibilities, procedures, processes and management resources required to implement the principles and actions necessary to achieve compliance with this Regulation.",
+    "actor": "manufacturer",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "It shall govern the structure, responsibilities, procedures, processes and management resources required to implement the principles and actions necessary to achieve compliance with the provisions of this Regulation.",
+    "references": []
+   },
+   {
+    "statement": "The manufacturer shall ensure that the quality management system addresses a strategy for regulatory compliance, including compliance with conformity assessment procedures and procedures for management of modifications to the devices covered by the system.",
+    "actor": "manufacturer",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "a strategy for regulatory compliance, including compliance with conformity assessment procedures and procedures for management of modifications to the devices covered by the system",
+    "references": []
+   },
+   {
+    "statement": "The manufacturer shall ensure that the quality management system addresses the identification of applicable general safety and performance requirements and exploration of options to address those requirements.",
+    "actor": "manufacturer",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "identification of applicable general safety and performance requirements and exploration of options to address those requirements",
+    "references": []
+   },
+   {
+    "statement": "The manufacturer shall ensure that the quality management system addresses the responsibility of the management.",
+    "actor": "manufacturer",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "responsibility of the management",
+    "references": []
+   },
+   {
+    "statement": "The manufacturer shall ensure that the quality management system addresses resource management, including selection and control of suppliers and sub-contractors.",
+    "actor": "manufacturer",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "resource management, including selection and control of suppliers and sub-contractors",
+    "references": []
+   },
+   {
+    "statement": "The manufacturer shall ensure that the quality management system addresses risk management as set out in Section 3 of Annex I.",
+    "actor": "manufacturer",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "risk management as set out in in Section 3 of Annex I",
+    "references": [
+     "Section 3 of Annex I"
+    ]
+   },
+   {
+    "statement": "The manufacturer shall ensure that the quality management system addresses clinical evaluation in accordance with Article 61 and Annex XIV, including PMCF.",
+    "actor": "manufacturer",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "clinical evaluation in accordance with Article 61 and Annex XIV, including PMCF",
+    "references": [
+     "Article 61",
+     "Annex XIV"
+    ]
+   },
+   {
+    "statement": "The manufacturer shall ensure that the quality management system addresses product realisation, including planning, design, development, production and service provision.",
+    "actor": "manufacturer",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "product realisation, including planning, design, development, production and service provision",
+    "references": []
+   },
+   {
+    "statement": "The manufacturer shall ensure that the quality management system addresses verification of the UDI assignments made in accordance with Article 27(3) to all relevant devices and ensuring consistency and validity of information provided in accordance with Article 29.",
+    "actor": "manufacturer",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "verification of the UDI assignments made in accordance with Article 27(3) to all relevant devices and ensuring consistency and validity of information provided in accordance with Article 29",
+    "references": [
+     "Article 27(3)",
+     "Article 29"
+    ]
+   },
+   {
+    "statement": "The manufacturer shall ensure that the quality management system addresses the setting-up, implementation and maintenance of a post-market surveillance system in accordance with Article 83.",
+    "actor": "manufacturer",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "setting-up, implementation and maintenance of a post-market surveillance system, in accordance with Article 83",
+    "references": [
+     "Article 83"
+    ]
+   },
+   {
+    "statement": "The manufacturer shall ensure that the quality management system addresses handling communication with competent authorities, notified bodies, other economic operators, customers and/or other stakeholders.",
+    "actor": "manufacturer",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "handling communication with competent authorities, notified bodies, other economic operators, customers and/or other stakeholders",
+    "references": []
+   },
+   {
+    "statement": "The manufacturer shall ensure that the quality management system addresses processes for reporting of serious incidents and field safety corrective actions in the context of vigilance.",
+    "actor": "manufacturer",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "processes for reporting of serious incidents and field safety corrective actions in the context of vigilance",
+    "references": []
+   },
+   {
+    "statement": "The manufacturer shall ensure that the quality management system addresses management of corrective and preventive actions and verification of their effectiveness.",
+    "actor": "manufacturer",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "management of corrective and preventive actions and verification of their effectiveness",
+    "references": []
+   },
+   {
+    "statement": "The manufacturer shall ensure that the quality management system addresses processes for monitoring and measurement of output, data analysis and product improvement.",
+    "actor": "manufacturer",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "processes for monitoring and measurement of output, data analysis and product improvement",
+    "references": []
+   }
+  ]
+ },
+ "Art. 10(10)": {
+  "requirements": [
+   {
+    "statement": "The manufacturer of devices shall implement and keep up to date the post-market surveillance system in accordance with Article 83.",
+    "actor": "manufacturer",
+    "actor_explicit": true,
+    "modality": "shall",
+    "source_quote": "Manufacturers of devices shall implement and keep up to date the post-market surveillance system in accordance with Article 83.",
+    "references": [
+     "Article 83"
+    ]
+   }
+  ]
+ },
+ "Art. 10(11)": {
+  "requirements": [
+   {
+    "statement": "The manufacturer shall ensure that the device is accompanied by the information set out in Section 23 of Annex I in the official Union language(s) determined by the Member State in which the device is made available to the user or patient.",
+    "actor": "manufacturer",
+    "actor_explicit": true,
+    "modality": "shall",
+    "source_quote": "Manufacturers shall ensure that the device is accompanied by the information set out in Section 23 of Annex I in an official Union language(s) determined by the Member State in which the device is made available to the user or patient.",
+    "references": [
+     "Section 23 of Annex I"
+    ]
+   },
+   {
+    "statement": "The manufacturer shall ensure that the particulars on the label are indelible, easily legible and clearly comprehensible to the intended user or patient.",
+    "actor": "manufacturer",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "The particulars on the label shall be indelible, easily legible and clearly comprehensible to the intended user or patient.",
+    "references": []
+   }
+  ]
+ },
+ "Art. 10(12)": {
+  "requirements": [
+   {
+    "statement": "The manufacturer who considers or has reason to believe that a device it has placed on the market or put into service is not in conformity with this Regulation shall immediately take the necessary corrective action to bring that device into conformity, to withdraw it or to recall it, as appropriate.",
+    "actor": "manufacturer",
+    "actor_explicit": true,
+    "modality": "shall",
+    "source_quote": "Manufacturers who consider or have reason to believe that a device which they have placed on the market or put into service is not in conformity with this Regulation shall immediately take the necessary corrective action to bring that device into conformity, to withdraw it or to recall it, as appropriate.",
+    "references": []
+   },
+   {
+    "statement": "The manufacturer shall inform the distributors of the non-conforming device and, where applicable, the authorised representative and importers accordingly.",
+    "actor": "manufacturer",
+    "actor_explicit": true,
+    "modality": "shall",
+    "source_quote": "They shall inform the distributors of the device in question and, where applicable, the authorised representative and importers accordingly.",
+    "references": []
+   },
+   {
+    "statement": "The manufacturer shall, where the device presents a serious risk, immediately inform the competent authorities of the Member States in which it made the device available and, where applicable, the notified body that issued a certificate for the device in accordance with Article 56, in particular of the non-compliance and of any corrective action taken.",
+    "actor": "manufacturer",
+    "actor_explicit": true,
+    "modality": "shall",
+    "source_quote": "Where the device presents a serious risk, manufacturers shall immediately inform the competent authorities of the Member States in which they made the device available and, where applicable, the notified body that issued a certificate for the device in accordance with Article 56, in particular, of the non-compliance and of any corrective action taken.",
+    "references": [
+     "Article 56"
+    ]
+   }
+  ]
+ },
+ "Art. 10(13)": {
+  "requirements": [
+   {
+    "statement": "The manufacturer shall have a system for recording and reporting of incidents and field safety corrective actions as described in Articles 87 and 88.",
+    "actor": "manufacturer",
+    "actor_explicit": true,
+    "modality": "shall",
+    "source_quote": "Manufacturers shall have a system for recording and reporting of incidents and field safety corrective actions as described in Articles 87 and 88.",
+    "references": [
+     "Articles 87 and 88"
+    ]
+   }
+  ]
+ },
+ "Art. 10(14)": {
+  "requirements": [
+   {
+    "statement": "The manufacturer shall, upon request by a competent authority, provide it with all the information and documentation necessary to demonstrate the conformity of the device, in an official Union language determined by the Member State concerned.",
+    "actor": "manufacturer",
+    "actor_explicit": true,
+    "modality": "shall",
+    "source_quote": "Manufacturers shall, upon request by a competent authority, provide it with all the information and documentation necessary to demonstrate the conformity of the device, in an official Union language determined by the Member State concerned.",
+    "references": []
+   },
+   {
+    "statement": "The competent authority of the Member State in which the manufacturer has its registered place of business may require the manufacturer to provide samples of the device free of charge or, where that is impracticable, to grant access to the device.",
+    "actor": "member_state",
+    "actor_explicit": true,
+    "modality": "may",
+    "source_quote": "The competent authority of the Member State in which the manufacturer has its registered place of business may require that the manufacturer provide samples of the device free of charge or, where that is impracticable, grant access to the device.",
+    "references": []
+   },
+   {
+    "statement": "The manufacturer shall cooperate with a competent authority, at its request, on any corrective action taken to eliminate or, if that is not possible, mitigate the risks posed by devices it has placed on the market or put into service.",
+    "actor": "manufacturer",
+    "actor_explicit": true,
+    "modality": "shall",
+    "source_quote": "Manufacturers shall cooperate with a competent authority, at its request, on any corrective action taken to eliminate or, if that is not possible, mitigate the risks posed by devices which they have placed on the market or put into service.",
+    "references": []
+   },
+   {
+    "statement": "The competent authority may, if the manufacturer fails to cooperate or the information and documentation provided is incomplete or incorrect, take all appropriate measures to prohibit or restrict the device being made available on its national market, to withdraw it from that market or to recall it until the manufacturer cooperates or provides complete and correct information.",
+    "actor": "member_state",
+    "actor_explicit": true,
+    "modality": "may",
+    "source_quote": "If the manufacturer fails to cooperate or the information and documentation provided is incomplete or incorrect, the competent authority may, in order to ensure the protection of public health and patient safety, take all appropriate measures to prohibit or restrict the device's being made available on its national market, to withdraw the device from that market or to recall it until the manufacturer cooperates or provides complete and correct information.",
+    "references": []
+   },
+   {
+    "statement": "The competent authority that considers or has reason to believe that a device has caused damage shall, upon request, facilitate the provision of the information and documentation referred to in the first subparagraph to the potentially injured patient or user and, as appropriate, their successor in title, health insurance company or other affected third parties, without prejudice to data protection rules and, unless there is an overriding public interest in disclosure, to the protection of intellectual property rights.",
+    "actor": "member_state",
+    "actor_explicit": true,
+    "modality": "shall",
+    "source_quote": "If a competent authority considers or has reason to believe that a device has caused damage, it shall, upon request, facilitate the provision of the information and documentation referred to in the first subparagraph to the potentially injured patient or user and, as appropriate, the patient's or user's successor in title, the patient's or user's health insurance company or other third parties affected by the damage caused to the patient or user, without prejudice to data protection rules and, unless there is an overriding public interest in disclosure, without prejudice to the protection of intellectual property rights.",
+    "references": []
+   }
+  ]
+ },
+ "Art. 10(15)": {
+  "requirements": [
+   {
+    "statement": "The manufacturer that has its devices designed or manufactured by another legal or natural person shall include the information on the identity of that person in the information to be submitted in accordance with Article 29(4).",
+    "actor": "manufacturer",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "Where manufacturers have their devices designed or manufactured by another legal or natural person the information on the identity of that person shall be part of the information to be submitted in accordance with Article 29(4).",
+    "references": [
+     "Article 29(4)"
+    ]
+   }
+  ]
+ },
+ "Art. 10(16)": {
+  "requirements": [
+   {
+    "statement": "The manufacturer shall, in a manner proportionate to the risk class, type of device and the size of the enterprise, have measures in place to provide sufficient financial coverage in respect of its potential liability under Directive 85/374/EEC, without prejudice to more protective measures under national law.",
+    "actor": "manufacturer",
+    "actor_explicit": true,
+    "modality": "shall",
+    "source_quote": "Manufacturers shall, in a manner that is proportionate to the risk class, type of device and the size of the enterprise, have measures in place to provide sufficient financial coverage in respect of their potential liability under Directive 85/374/EEC, without prejudice to more protective measures under national law.",
+    "references": [
+     "Directive 85/374/EEC"
+    ]
+   }
+  ]
+ },
+ "Annex I §1": {
+  "requirements": [
+   {
+    "statement": "The manufacturer shall ensure that devices achieve the performance intended by the manufacturer.",
+    "actor": "manufacturer",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "Devices shall achieve the performance intended by their manufacturer",
+    "references": []
+   },
+   {
+    "statement": "The manufacturer shall design and manufacture devices in such a way that, during normal conditions of use, they are suitable for their intended purpose.",
+    "actor": "manufacturer",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "shall be designed and manufactured in such a way that, during normal conditions of use, they are suitable for their intended purpose",
+    "references": []
+   },
+   {
+    "statement": "The manufacturer shall ensure that devices are safe and effective.",
+    "actor": "manufacturer",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "They shall be safe and effective",
+    "references": []
+   },
+   {
+    "statement": "The manufacturer shall ensure that devices do not compromise the clinical condition or the safety of patients, or the safety and health of users or, where applicable, other persons, provided that any risks associated with their use are acceptable when weighed against the benefits to the patient and compatible with a high level of protection of health and safety, taking into account the generally acknowledged state of the art.",
+    "actor": "manufacturer",
+    "actor_explicit": false,
+    "modality": "shall_not",
+    "source_quote": "shall not compromise the clinical condition or the safety of patients, or the safety and health of users or, where applicable, other persons, provided that any risks which may be associated with their use constitute acceptable risks when weighed against the benefits to the patient and are compatible with a high level of protection of health and safety, taking into account the generally acknowledged state of the art",
+    "references": []
+   }
+  ]
+ },
+ "Annex I §2": {
+  "requirements": []
+ },
+ "Annex I §3": {
+  "requirements": [
+   {
+    "statement": "The manufacturer shall establish, implement, document and maintain a risk management system.",
+    "actor": "manufacturer",
+    "actor_explicit": true,
+    "modality": "shall",
+    "source_quote": "Manufacturers shall establish, implement, document and maintain a risk management system.",
+    "references": []
+   },
+   {
+    "statement": "The manufacturer shall carry out risk management as a continuous iterative process throughout the entire lifecycle of a device, with regular systematic updating.",
+    "actor": "manufacturer",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "Risk management shall be understood as a continuous iterative process throughout the entire lifecycle of a device, requiring regular systematic updating.",
+    "references": []
+   },
+   {
+    "statement": "The manufacturer shall, in carrying out risk management, establish and document a risk management plan for each device.",
+    "actor": "manufacturer",
+    "actor_explicit": true,
+    "modality": "shall",
+    "source_quote": "establish and document a risk management plan for each device",
+    "references": []
+   },
+   {
+    "statement": "The manufacturer shall, in carrying out risk management, identify and analyse the known and foreseeable hazards associated with each device.",
+    "actor": "manufacturer",
+    "actor_explicit": true,
+    "modality": "shall",
+    "source_quote": "identify and analyse the known and foreseeable hazards associated with each device",
+    "references": []
+   },
+   {
+    "statement": "The manufacturer shall, in carrying out risk management, estimate and evaluate the risks associated with, and occurring during, the intended use and during reasonably foreseeable misuse.",
+    "actor": "manufacturer",
+    "actor_explicit": true,
+    "modality": "shall",
+    "source_quote": "estimate and evaluate the risks associated with, and occurring during, the intended use and during reasonably foreseeable misuse",
+    "references": []
+   },
+   {
+    "statement": "The manufacturer shall, in carrying out risk management, eliminate or control the risks referred to in point (c) in accordance with the requirements of Section 4.",
+    "actor": "manufacturer",
+    "actor_explicit": true,
+    "modality": "shall",
+    "source_quote": "eliminate or control the risks referred to in point (c) in accordance with the requirements of Section 4",
+    "references": [
+     "point (c)",
+     "Section 4"
+    ]
+   },
+   {
+    "statement": "The manufacturer shall, in carrying out risk management, evaluate the impact of information from the production phase and, in particular, from the post-market surveillance system, on hazards and their frequency of occurrence, on estimates of their associated risks, and on the overall risk, benefit-risk ratio and risk acceptability.",
+    "actor": "manufacturer",
+    "actor_explicit": true,
+    "modality": "shall",
+    "source_quote": "evaluate the impact of information from the production phase and, in particular, from the post-market surveillance system, on hazards and the frequency of occurrence thereof, on estimates of their associated risks, as well as on the overall risk, benefit-risk ratio and risk acceptability",
+    "references": []
+   },
+   {
+    "statement": "The manufacturer shall, based on the evaluation of the impact of the information referred to in point (e), if necessary amend control measures in line with the requirements of Section 4.",
+    "actor": "manufacturer",
+    "actor_explicit": true,
+    "modality": "shall",
+    "source_quote": "based on the evaluation of the impact of the information referred to in point (e), if necessary amend control measures in line with the requirements of Section 4",
+    "references": [
+     "point (e)",
+     "Section 4"
+    ]
+   }
+  ]
+ },
+ "Annex I §4": {
+  "requirements": [
+   {
+    "statement": "The manufacturer shall ensure that risk control measures adopted for the design and manufacture of the devices conform to safety principles, taking account of the generally acknowledged state of the art.",
+    "actor": "manufacturer",
+    "actor_explicit": true,
+    "modality": "shall",
+    "source_quote": "Risk control measures adopted by manufacturers for the design and manufacture of the devices shall conform to safety principles, taking account of the generally acknowledged state of the art",
+    "references": []
+   },
+   {
+    "statement": "The manufacturer shall manage risks so that the residual risk associated with each hazard as well as the overall residual risk is judged acceptable.",
+    "actor": "manufacturer",
+    "actor_explicit": true,
+    "modality": "shall",
+    "source_quote": "Manufacturers shall manage risks so that the residual risk associated with each hazard as well as the overall residual risk is judged acceptable",
+    "references": []
+   },
+   {
+    "statement": "The manufacturer shall, as the first priority in selecting the most appropriate solutions, eliminate or reduce risks as far as possible through safe design and manufacture.",
+    "actor": "manufacturer",
+    "actor_explicit": true,
+    "modality": "shall",
+    "source_quote": "eliminate or reduce risks as far as possible through safe design and manufacture",
+    "references": []
+   },
+   {
+    "statement": "The manufacturer shall, as the second priority, where appropriate take adequate protection measures, including alarms if necessary, in relation to risks that cannot be eliminated.",
+    "actor": "manufacturer",
+    "actor_explicit": true,
+    "modality": "shall",
+    "source_quote": "where appropriate, take adequate protection measures, including alarms if necessary, in relation to risks that cannot be eliminated",
+    "references": []
+   },
+   {
+    "statement": "The manufacturer shall, as the third priority, provide information for safety (warnings/precautions/contra-indications) and, where appropriate, training to users.",
+    "actor": "manufacturer",
+    "actor_explicit": true,
+    "modality": "shall",
+    "source_quote": "provide information for safety (warnings/precautions/contra-indications) and, where appropriate, training to users",
+    "references": []
+   },
+   {
+    "statement": "The manufacturer shall inform users of any residual risks.",
+    "actor": "manufacturer",
+    "actor_explicit": true,
+    "modality": "shall",
+    "source_quote": "Manufacturers shall inform users of any residual risks",
+    "references": []
+   }
+  ]
+ },
+ "Annex I §5": {
+  "requirements": [
+   {
+    "statement": "The manufacturer shall, in eliminating or reducing risks related to use error, reduce as far as possible the risks related to the ergonomic features of the device and the environment in which the device is intended to be used (design for patient safety).",
+    "actor": "manufacturer",
+    "actor_explicit": true,
+    "modality": "shall",
+    "source_quote": "reduce as far as possible the risks related to the ergonomic features of the device and the environment in which the device is intended to be used (design for patient safety)",
+    "references": []
+   },
+   {
+    "statement": "The manufacturer shall, in eliminating or reducing risks related to use error, give consideration to the technical knowledge, experience, education, training and use environment, where applicable, and the medical and physical conditions of intended users (design for lay, professional, disabled or other users).",
+    "actor": "manufacturer",
+    "actor_explicit": true,
+    "modality": "shall",
+    "source_quote": "give consideration to the technical knowledge, experience, education, training and use environment, where applicable, and the medical and physical conditions of intended users (design for lay, professional, disabled or other users)",
+    "references": []
+   }
+  ]
+ },
+ "Annex I §6": {
+  "requirements": [
+   {
+    "statement": "The manufacturer shall ensure that the characteristics and performance of a device are not adversely affected to such a degree that the health or safety of the patient, the user and, where applicable, other persons are compromised during the lifetime of the device indicated by the manufacturer, when the device is subjected to the stresses of normal conditions of use and has been properly maintained in accordance with the manufacturer's instructions.",
+    "actor": "manufacturer",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "The characteristics and performance of a device shall not be adversely affected to such a degree that the health or safety of the patient or the user and, where applicable, of other persons are compromised during the lifetime of the device",
+    "references": []
+   }
+  ]
+ },
+ "Annex I §7": {
+  "requirements": [
+   {
+    "statement": "The manufacturer shall design, manufacture and package devices in such a way that their characteristics and performance during their intended use are not adversely affected during transport and storage, for example through fluctuations of temperature and humidity, taking account of the instructions and information provided by the manufacturer.",
+    "actor": "manufacturer",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "Devices shall be designed, manufactured and packaged in such a way that their characteristics and performance during their intended use are not adversely affected during transport and storage",
+    "references": []
+   }
+  ]
+ },
+ "Annex I §8": {
+  "requirements": [
+   {
+    "statement": "The manufacturer shall ensure that all known and foreseeable risks, and any undesirable side-effects, are minimised and are acceptable when weighed against the evaluated benefits to the patient and/or user arising from the achieved performance of the device during normal conditions of use.",
+    "actor": "manufacturer",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "All known and foreseeable risks, and any undesirable side-effects, shall be minimised and be acceptable when weighed against the evaluated benefits to the patient and/or user arising from the achieved performance of the device during normal conditions of use",
+    "references": []
+   }
+  ]
+ },
+ "Annex I §9": {
+  "requirements": [
+   {
+    "statement": "The manufacturer shall ensure that a device referred to in Annex XVI, when used under the conditions and for the purposes intended, does not present a risk at all or presents a risk that is no more than the maximum acceptable risk related to the product's use which is consistent with a high level of protection for the safety and health of persons.",
+    "actor": "manufacturer",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "For the devices referred to in Annex XVI, the general safety requirements set out in Sections 1 and 8 shall be understood to mean that the device, when used under the conditions and for the purposes intended, does not present a risk at all or presents a risk that is no more than the maximum acceptable risk related to the product",
+    "references": [
+     "Annex XVI",
+     "Sections 1 and 8"
+    ]
+   }
+  ]
+ },
+ "Annex I §17.1": {
+  "requirements": [
+   {
+    "statement": "The manufacturer shall design devices that incorporate electronic programmable systems, including software, or software that are devices in themselves, to ensure repeatability, reliability and performance in line with their intended use.",
+    "actor": "manufacturer",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "Devices that incorporate electronic programmable systems, including software, or software that are devices in themselves, shall be designed to ensure repeatability, reliability and performance in line with their intended use",
+    "references": []
+   },
+   {
+    "statement": "The manufacturer shall adopt appropriate means to eliminate or reduce as far as possible consequent risks or impairment of performance in the event of a single fault condition of devices incorporating electronic programmable systems or software.",
+    "actor": "manufacturer",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "In the event of a single fault condition, appropriate means shall be adopted to eliminate or reduce as far as possible consequent risks or impairment of performance",
+    "references": []
+   }
+  ]
+ },
+ "Annex I §17.2": {
+  "requirements": [
+   {
+    "statement": "The manufacturer shall develop and manufacture the software of devices that incorporate software, or software that is a device in itself, in accordance with the state of the art taking into account the principles of development life cycle, risk management, including information security, verification and validation.",
+    "actor": "manufacturer",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "For devices that incorporate software or for software that are devices in themselves, the software shall be developed and manufactured in accordance with the state of the art taking into account the principles of development life cycle, risk management, including information security, verification and validation",
+    "references": []
+   }
+  ]
+ },
+ "Annex I §17.3": {
+  "requirements": [
+   {
+    "statement": "The manufacturer shall design and manufacture software intended to be used in combination with mobile computing platforms taking into account the specific features of the mobile platform (e.g. size and contrast ratio of the screen) and the external factors related to their use (varying environment as regards level of light or noise).",
+    "actor": "manufacturer",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "Software referred to in this Section that is intended to be used in combination with mobile computing platforms shall be designed and manufactured taking into account the specific features of the mobile platform (e.g. size and contrast ratio of the screen) and the external factors related to their use (varying environment as regards level of light or noise)",
+    "references": []
+   }
+  ]
+ },
+ "Annex I §17.4": {
+  "requirements": [
+   {
+    "statement": "The manufacturer shall set out minimum requirements concerning hardware, IT networks characteristics and IT security measures, including protection against unauthorised access, necessary to run the software as intended.",
+    "actor": "manufacturer",
+    "actor_explicit": true,
+    "modality": "shall",
+    "source_quote": "Manufacturers shall set out minimum requirements concerning hardware, IT networks characteristics and IT security measures, including protection against unauthorised access, necessary to run the software as intended",
+    "references": []
+   }
+  ]
+ },
+ "Annex II §1.1": {
+  "requirements": [
+   {
+    "statement": "The manufacturer shall include in the technical documentation the product or trade name and a general description of the device including its intended purpose and intended users.",
+    "actor": "manufacturer",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "product or trade name and a general description of the device including its intended purpose and intended users",
+    "references": []
+   },
+   {
+    "statement": "The manufacturer shall include in the technical documentation the Basic UDI-DI assigned by the manufacturer to the device, as soon as identification of the device becomes based on a UDI system, or otherwise a clear identification by means of product code, catalogue number or other unambiguous reference allowing traceability.",
+    "actor": "manufacturer",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "the Basic UDI-DI as referred to in Part C of Annex VI assigned by the manufacturer to the device in question, as soon as identification of this device becomes based on a UDI system, or otherwise a clear identification by means of product code, catalogue number or other unambiguous reference allowing traceability",
+    "references": [
+     "Part C of Annex VI"
+    ]
+   },
+   {
+    "statement": "The manufacturer shall include in the technical documentation the intended patient population and medical conditions to be diagnosed, treated and/or monitored and other considerations such as patient selection criteria, indications, contra-indications and warnings.",
+    "actor": "manufacturer",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "the intended patient population and medical conditions to be diagnosed, treated and/or monitored and other considerations such as patient selection criteria, indications, contra-indications, warnings",
+    "references": []
+   },
+   {
+    "statement": "The manufacturer shall include in the technical documentation the principles of operation of the device and its mode of action, scientifically demonstrated if necessary.",
+    "actor": "manufacturer",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "principles of operation of the device and its mode of action, scientifically demonstrated if necessary",
+    "references": []
+   },
+   {
+    "statement": "The manufacturer shall include in the technical documentation the rationale for the qualification of the product as a device.",
+    "actor": "manufacturer",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "the rationale for the qualification of the product as a device",
+    "references": []
+   },
+   {
+    "statement": "The manufacturer shall include in the technical documentation the risk class of the device and the justification for the classification rule(s) applied in accordance with Annex VIII.",
+    "actor": "manufacturer",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "the risk class of the device and the justification for the classification rule(s) applied in accordance with Annex VIII",
+    "references": [
+     "Annex VIII"
+    ]
+   },
+   {
+    "statement": "The manufacturer shall include in the technical documentation an explanation of any novel features of the device.",
+    "actor": "manufacturer",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "an explanation of any novel features",
+    "references": []
+   },
+   {
+    "statement": "The manufacturer shall include in the technical documentation a description of the accessories for the device, other devices and other products that are not devices, which are intended to be used in combination with it.",
+    "actor": "manufacturer",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "a description of the accessories for a device, other devices and other products that are not devices, which are intended to be used in combination with it",
+    "references": []
+   },
+   {
+    "statement": "The manufacturer shall include in the technical documentation a description or complete list of the various configurations/variants of the device that are intended to be made available on the market.",
+    "actor": "manufacturer",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "a description or complete list of the various configurations/variants of the device that are intended to be made available on the market",
+    "references": []
+   },
+   {
+    "statement": "The manufacturer shall include in the technical documentation a general description of the key functional elements of the device, e.g. its parts/components (including software if appropriate), its formulation, its composition, its functionality and, where relevant, its qualitative and quantitative composition.",
+    "actor": "manufacturer",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "a general description of the key functional elements, e.g. its parts/components (including software if appropriate), its formulation, its composition, its functionality and, where relevant, its qualitative and quantitative composition",
+    "references": []
+   },
+   {
+    "statement": "The manufacturer shall, where appropriate, include in the description of key functional elements labelled pictorial representations (e.g. diagrams, photographs and drawings) clearly indicating key parts/components, with sufficient explanation to understand the drawings and diagrams.",
+    "actor": "manufacturer",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "Where appropriate, this shall include labelled pictorial representations (e.g. diagrams, photographs, and drawings), clearly indicating key parts/components, including sufficient explanation to understand the drawings and diagrams",
+    "references": []
+   },
+   {
+    "statement": "The manufacturer shall include in the technical documentation a description of the raw materials incorporated into key functional elements and those making either direct or indirect contact with the human body, e.g. during extracorporeal circulation of body fluids.",
+    "actor": "manufacturer",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "a description of the raw materials incorporated into key functional elements and those making either direct contact with the human body or indirect contact with the body, e.g., during extracorporeal circulation of body fluids",
+    "references": []
+   },
+   {
+    "statement": "The manufacturer shall include in the technical documentation the technical specifications, such as features, dimensions and performance attributes, of the device and any variants/configurations and accessories that would typically appear in the product specification made available to the user.",
+    "actor": "manufacturer",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "technical specifications, such as features, dimensions and performance attributes, of the device and any variants/configurations and accessories that would typically appear in the product specification made available to the user, for example in brochures, catalogues and similar publications",
+    "references": []
+   }
+  ]
+ },
+ "Annex II §1.2": {
+  "requirements": [
+   {
+    "statement": "The manufacturer shall include in the technical documentation an overview of the previous generation or generations of the device produced by the manufacturer, where such devices exist.",
+    "actor": "manufacturer",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "an overview of the previous generation or generations of the device produced by the manufacturer, where such devices exist",
+    "references": []
+   },
+   {
+    "statement": "The manufacturer shall include in the technical documentation an overview of identified similar devices available on the Union or international markets, where such devices exist.",
+    "actor": "manufacturer",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "an overview of identified similar devices available on the Union or international markets, where such devices exist",
+    "references": []
+   }
+  ]
+ },
+ "Annex II §2": {
+  "requirements": [
+   {
+    "statement": "The manufacturer shall include in the technical documentation a complete set of the label or labels on the device and on its packaging, such as single unit, sales and transport packaging, in the languages accepted in the Member States where the device is envisaged to be sold.",
+    "actor": "manufacturer",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "the label or labels on the device and on its packaging, such as single unit packaging, sales packaging, transport packaging in case of specific management conditions, in the languages accepted in the Member States where the device is envisaged to be sold",
+    "references": []
+   },
+   {
+    "statement": "The manufacturer shall include in the technical documentation a complete set of the instructions for use in the languages accepted in the Member States where the device is envisaged to be sold.",
+    "actor": "manufacturer",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "the instructions for use in the languages accepted in the Member States where the device is envisaged to be sold",
+    "references": []
+   }
+  ]
+ },
+ "Annex II §3": {
+  "requirements": [
+   {
+    "statement": "The manufacturer shall include in the technical documentation information to allow the design stages applied to the device to be understood.",
+    "actor": "manufacturer",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "information to allow the design stages applied to the device to be understood",
+    "references": []
+   },
+   {
+    "statement": "The manufacturer shall include in the technical documentation complete information and specifications, including the manufacturing processes and their validation, their adjuvants, the continuous monitoring and the final product testing.",
+    "actor": "manufacturer",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "complete information and specifications, including the manufacturing processes and their validation, their adjuvants, the continuous monitoring and the final product testing",
+    "references": []
+   },
+   {
+    "statement": "The manufacturer shall fully include the manufacturing data in the technical documentation.",
+    "actor": "manufacturer",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "Data shall be fully included in the technical documentation",
+    "references": []
+   },
+   {
+    "statement": "The manufacturer shall include in the technical documentation the identification of all sites, including suppliers and sub-contractors, where design and manufacturing activities are performed.",
+    "actor": "manufacturer",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "identification of all sites, including suppliers and sub-contractors, where design and manufacturing activities are performed",
+    "references": []
+   }
+  ]
+ },
+ "Annex II §4": {
+  "requirements": [
+   {
+    "statement": "The manufacturer shall include in the technical documentation information for the demonstration of conformity with the general safety and performance requirements set out in Annex I that are applicable to the device taking into account its intended purpose.",
+    "actor": "manufacturer",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "The documentation shall contain information for the demonstration of conformity with the general safety and performance requirements set out in Annex I that are applicable to the device taking into account its intended purpose",
+    "references": [
+     "Annex I"
+    ]
+   },
+   {
+    "statement": "The manufacturer shall include in the technical documentation a justification, validation and verification of the solutions adopted to meet the applicable general safety and performance requirements.",
+    "actor": "manufacturer",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "shall include a justification, validation and verification of the solutions adopted to meet those requirements",
+    "references": []
+   },
+   {
+    "statement": "The manufacturer shall include in the demonstration of conformity the general safety and performance requirements that apply to the device and an explanation as to why others do not apply.",
+    "actor": "manufacturer",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "the general safety and performance requirements that apply to the device and an explanation as to why others do not apply",
+    "references": []
+   },
+   {
+    "statement": "The manufacturer shall include in the demonstration of conformity the method or methods used to demonstrate conformity with each applicable general safety and performance requirement.",
+    "actor": "manufacturer",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "the method or methods used to demonstrate conformity with each applicable general safety and performance requirement",
+    "references": []
+   },
+   {
+    "statement": "The manufacturer shall include in the demonstration of conformity the harmonised standards, CS or other solutions applied.",
+    "actor": "manufacturer",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "the harmonised standards, CS or other solutions applied",
+    "references": []
+   },
+   {
+    "statement": "The manufacturer shall include in the demonstration of conformity the precise identity of the controlled documents offering evidence of conformity with each harmonised standard, CS or other method applied to demonstrate conformity with the general safety and performance requirements.",
+    "actor": "manufacturer",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "the precise identity of the controlled documents offering evidence of conformity with each harmonised standard, CS or other method applied to demonstrate conformity with the general safety and performance requirements",
+    "references": []
+   },
+   {
+    "statement": "The manufacturer shall ensure that the information on controlled documents incorporates a cross-reference to the location of such evidence within the full technical documentation and, if applicable, the summary technical documentation.",
+    "actor": "manufacturer",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "The information referred to under this point shall incorporate a cross-reference to the location of such evidence within the full technical documentation and, if applicable, the summary technical documentation",
+    "references": []
+   }
+  ]
+ },
+ "Annex II §5": {
+  "requirements": [
+   {
+    "statement": "The manufacturer shall include in the technical documentation information on the benefit-risk analysis referred to in Sections 1 and 8 of Annex I.",
+    "actor": "manufacturer",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "the benefit-risk analysis referred to in Sections 1 and 8 of Annex I",
+    "references": [
+     "Sections 1 and 8 of Annex I"
+    ]
+   },
+   {
+    "statement": "The manufacturer shall include in the technical documentation information on the solutions adopted and the results of the risk management referred to in Section 3 of Annex I.",
+    "actor": "manufacturer",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "the solutions adopted and the results of the risk management referred to in Section 3 of Annex I",
+    "references": [
+     "Section 3 of Annex I"
+    ]
+   }
+  ]
+ },
+ "Annex II §6 (introductory text)": {
+  "requirements": [
+   {
+    "statement": "The manufacturer shall include in the technical documentation the results and critical analyses of all verifications and validation tests and/or studies undertaken to demonstrate conformity of the device with the requirements of this Regulation and in particular the applicable general safety and performance requirements.",
+    "actor": "manufacturer",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "The documentation shall contain the results and critical analyses of all verifications and validation tests and/or studies undertaken to demonstrate conformity of the device with the requirements of this Regulation and in particular the applicable general safety and performance requirements",
+    "references": []
+   }
+  ]
+ },
+ "Annex II §6.1": {
+  "requirements": [
+   {
+    "statement": "The manufacturer shall include in the technical documentation the results of tests, such as engineering, laboratory, simulated use and animal tests, and the evaluation of published literature applicable to the device or to similar devices, regarding the pre-clinical safety of the device and its conformity with the specifications.",
+    "actor": "manufacturer",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "results of tests, such as engineering, laboratory, simulated use and animal tests, and evaluation of published literature applicable to the device, taking into account its intended purpose, or to similar devices, regarding the pre-clinical safety of the device and its conformity with the specifications",
+    "references": []
+   },
+   {
+    "statement": "The manufacturer shall include in the technical documentation detailed information regarding test design, complete test or study protocols, methods of data analysis, data summaries and test conclusions regarding the biocompatibility of the device, including the identification of all materials in direct or indirect contact with the patient or user.",
+    "actor": "manufacturer",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "the biocompatibility of the device including the identification of all materials in direct or indirect contact with the patient or user",
+    "references": []
+   },
+   {
+    "statement": "The manufacturer shall include in the technical documentation detailed information regarding test design, complete test or study protocols, methods of data analysis, data summaries and test conclusions regarding physical, chemical and microbiological characterisation.",
+    "actor": "manufacturer",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "physical, chemical and microbiological characterisation",
+    "references": []
+   },
+   {
+    "statement": "The manufacturer shall include in the technical documentation detailed information regarding test design, complete test or study protocols, methods of data analysis, data summaries and test conclusions regarding electrical safety and electromagnetic compatibility.",
+    "actor": "manufacturer",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "electrical safety and electromagnetic compatibility",
+    "references": []
+   },
+   {
+    "statement": "The manufacturer shall include in the technical documentation detailed information on software verification and validation, describing the software design and development process and evidence of the validation of the software as used in the finished device.",
+    "actor": "manufacturer",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "software verification and validation (describing the software design and development process and evidence of the validation of the software, as used in the finished device",
+    "references": []
+   },
+   {
+    "statement": "The manufacturer shall ensure that the software verification and validation information typically includes the summary results of all verification, validation and testing performed both in-house and in a simulated or actual user environment prior to final release.",
+    "actor": "manufacturer",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "This information shall typically include the summary results of all verification, validation and testing performed both in-house and in a simulated or actual user environment prior to final release",
+    "references": []
+   },
+   {
+    "statement": "The manufacturer shall ensure that the software verification and validation information addresses all of the different hardware configurations and, where applicable, operating systems identified in the information supplied by the manufacturer.",
+    "actor": "manufacturer",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "It shall also address all of the different hardware configurations and, where applicable, operating systems identified in the information supplied by the manufacturer",
+    "references": []
+   },
+   {
+    "statement": "The manufacturer shall include in the technical documentation detailed information regarding test design, complete test or study protocols, methods of data analysis, data summaries and test conclusions regarding stability, including shelf life.",
+    "actor": "manufacturer",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "stability, including shelf life",
+    "references": []
+   },
+   {
+    "statement": "The manufacturer shall include in the technical documentation detailed information regarding test design, complete test or study protocols, methods of data analysis, data summaries and test conclusions regarding performance and safety.",
+    "actor": "manufacturer",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "performance and safety",
+    "references": []
+   },
+   {
+    "statement": "The manufacturer shall, where applicable, demonstrate conformity with the provisions of Directive 2004/10/EC.",
+    "actor": "manufacturer",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "Where applicable, conformity with the provisions of Directive 2004/10/EC of the European Parliament and of the Council shall be demonstrated",
+    "references": [
+     "Directive 2004/10/EC"
+    ]
+   },
+   {
+    "statement": "The manufacturer shall, where no new testing has been undertaken, incorporate in the technical documentation a rationale for that decision.",
+    "actor": "manufacturer",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "Where no new testing has been undertaken, the documentation shall incorporate a rationale for that decision",
+    "references": []
+   },
+   {
+    "statement": "The manufacturer shall include in the technical documentation the clinical evaluation report and its updates and the clinical evaluation plan referred to in Article 61(12) and Part A of Annex XIV.",
+    "actor": "manufacturer",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "the clinical evaluation report and its updates and the clinical evaluation plan referred to in Article 61(12) and Part A of Annex XIV",
+    "references": [
+     "Article 61(12)",
+     "Part A of Annex XIV"
+    ]
+   },
+   {
+    "statement": "The manufacturer shall include in the technical documentation the PMCF plan and PMCF evaluation report referred to in Part B of Annex XIV or a justification why a PMCF is not applicable.",
+    "actor": "manufacturer",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "the PMCF plan and PMCF evaluation report referred to in Part B of Annex XIV or a justification why a PMCF is not applicable",
+    "references": [
+     "Part B of Annex XIV"
+    ]
+   }
+  ]
+ },
+ "Annex II §6.2": {
+  "requirements": [
+   {
+    "statement": "The manufacturer shall include in the technical documentation, where a device incorporates as an integral part a substance which, if used separately, may be considered to be a medicinal product, including one derived from human blood or human plasma, a statement indicating this fact.",
+    "actor": "manufacturer",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "Where a device incorporates, as an integral part, a substance which, if used separately, may be considered to be a medicinal product within the meaning of point 2 of Article 1 of Directive 2001/83/EC, including a medicinal product derived from human blood or human plasma, as referred to in the first subparagraph of Article 1(8), a statement indicating this fact",
+    "references": [
+     "point 2 of Article 1 of Directive 2001/83/EC",
+     "first subparagraph of Article 1(8)"
+    ]
+   },
+   {
+    "statement": "The manufacturer shall, for a device incorporating a medicinal substance, identify in the technical documentation the source of that substance and include the data of the tests conducted to assess its safety, quality and usefulness, taking account of the intended purpose of the device.",
+    "actor": "manufacturer",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "In this case, the documentation shall identify the source of that substance and contain the data of the tests conducted to assess its safety, quality and usefulness, taking account of the intended purpose of the device",
+    "references": []
+   },
+   {
+    "statement": "The manufacturer shall include in the technical documentation a statement indicating where a device is manufactured utilising tissues or cells of human or animal origin, or their derivatives, or incorporates as an integral part tissues or cells of human origin or their derivatives with an ancillary action, and is covered by this Regulation.",
+    "actor": "manufacturer",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "Where a device is manufactured utilising tissues or cells of human or animal origin, or their derivatives, and is covered by this Regulation in accordance with points (f) and (g) of Article 1(6, and where a device incorporates, as an integral part, tissues or cells of human origin or their derivatives that have an action ancillary to that of the device and is covered by this Regulation in accordance with the first subparagraph of Article 1(10), a statement indicating this fact",
+    "references": [
+     "points (f) and (g) of Article 1(6)",
+     "first subparagraph of Article 1(10)"
+    ]
+   },
+   {
+    "statement": "The manufacturer shall, for such devices, identify in the technical documentation all materials of human or animal origin used and provide detailed information concerning the conformity with Sections 13.1. or 13.2., respectively, of Annex I.",
+    "actor": "manufacturer",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "In such a case, the documentation shall identify all materials of human or animal origin used and provide detailed information concerning the conformity with Sections 13.1. or 13.2., respectively, of Annex I",
+    "references": [
+     "Sections 13.1. or 13.2. of Annex I"
+    ]
+   },
+   {
+    "statement": "The manufacturer shall include in the technical documentation, for devices composed of substances intended to be introduced into and absorbed by or locally dispersed in the human body, detailed information including test design, protocols, data analysis methods, data summaries and conclusions regarding studies on absorption, distribution, metabolism and excretion.",
+    "actor": "manufacturer",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "absorption, distribution, metabolism and excretion",
+    "references": []
+   },
+   {
+    "statement": "The manufacturer shall include in the technical documentation, for devices composed of substances introduced into the human body, detailed information regarding studies on possible interactions of those substances or their products of metabolism with other devices, medicinal products or other substances, considering the target population and its associated medical conditions.",
+    "actor": "manufacturer",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "possible interactions of those substances, or of their products of metabolism in the human body, with other devices, medicinal products or other substances, considering the target population, and its associated medical conditions",
+    "references": []
+   },
+   {
+    "statement": "The manufacturer shall include in the technical documentation, for devices composed of substances introduced into the human body, detailed information regarding studies on local tolerance.",
+    "actor": "manufacturer",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "local tolerance",
+    "references": []
+   },
+   {
+    "statement": "The manufacturer shall include in the technical documentation, for devices composed of substances introduced into the human body, detailed information regarding studies on toxicity, including single-dose, repeat-dose, genotoxicity, carcinogenicity and reproductive and developmental toxicity, as applicable depending on the level and nature of exposure to the device.",
+    "actor": "manufacturer",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "toxicity, including single-dose toxicity, repeat-dose toxicity, genotoxicity, carcinogenicity and reproductive and developmental toxicity, as applicable depending on the level and nature of exposure to the device",
+    "references": []
+   },
+   {
+    "statement": "The manufacturer shall provide a justification in the technical documentation in the absence of such studies for devices composed of substances introduced into the human body.",
+    "actor": "manufacturer",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "In the absence of such studies, a justification shall be provided",
+    "references": []
+   },
+   {
+    "statement": "The manufacturer shall include in the technical documentation, for devices containing CMR or endocrine-disrupting substances referred to in Section 10.4.1 of Annex I, the justification referred to in Section 10.4.2 of that Annex.",
+    "actor": "manufacturer",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "In the case of devices containing CMR or endocrine-disrupting substances referred to in Section 10.4.1 of Annex I, the justification referred to in Section 10.4.2 of that Annex",
+    "references": [
+     "Section 10.4.1 of Annex I",
+     "Section 10.4.2 of Annex I"
+    ]
+   },
+   {
+    "statement": "The manufacturer shall include in the technical documentation, for devices placed on the market in a sterile or defined microbiological condition, a description of the environmental conditions for the relevant manufacturing steps.",
+    "actor": "manufacturer",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "In the case of devices placed on the market in a sterile or defined microbiological condition, a description of the environmental conditions for the relevant manufacturing steps",
+    "references": []
+   },
+   {
+    "statement": "The manufacturer shall include in the technical documentation, for devices placed on the market in a sterile condition, a description of the methods used, including the validation reports, with respect to packaging, sterilisation and maintenance of sterility.",
+    "actor": "manufacturer",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "In the case of devices placed on the market in a sterile condition, a description of the methods used, including the validation reports, with respect to packaging, sterilisation and maintenance of sterility",
+    "references": []
+   },
+   {
+    "statement": "The manufacturer shall ensure that the sterility validation report addresses bioburden testing, pyrogen testing and, if applicable, testing for sterilant residues.",
+    "actor": "manufacturer",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "The validation report shall address bioburden testing, pyrogen testing and, if applicable, testing for sterilant residues",
+    "references": []
+   },
+   {
+    "statement": "The manufacturer shall include in the technical documentation, for devices placed on the market with a measuring function, a description of the methods used in order to ensure the accuracy as given in the specifications.",
+    "actor": "manufacturer",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "In the case of devices placed on the market with a measuring function, a description of the methods used in order to ensure the accuracy as given in the specifications",
+    "references": []
+   },
+   {
+    "statement": "The manufacturer shall include in the technical documentation, if the device is to be connected to other devices in order to operate as intended, a description of this combination/configuration including proof that it conforms to the general safety and performance requirements when connected to any such devices, having regard to the characteristics specified by the manufacturer.",
+    "actor": "manufacturer",
+    "actor_explicit": false,
+    "modality": "shall",
+    "source_quote": "If the device is to be connected to other device(s) in order to operate as intended, a description of this combination/configuration including proof that it conforms to the general safety and performance requirements when connected to any such device(s) having regard to the characteristics specified by the manufacturer",
+    "references": []
+   }
+  ]
+ }
+}
