@@ -34,6 +34,7 @@ class Settings(BaseSettings):
     request_timeout_s: float = 300.0
 
     embedding_model: str = "intfloat/multilingual-e5-base"
+    embedding_dim: int = 768
     reviewer: str | None = None
 
     data_dir: Path = PROJECT_ROOT / "data"
