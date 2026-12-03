@@ -343,3 +343,23 @@ def test_temporal_queries(driver) -> None:
     assert statuses == {"Art. 9(1)": "covered", "Art. 9(2)(b)": "covered", "Art. 9(2)(a)": "gap"}
     before_any_document = requirement_statuses(driver, DB, "ASM-T", as_of=date(2025, 6, 1))
     assert {s.status for s in before_any_document} == {"gap"}
+
+
+def test_read_guard_holds_even_without_the_static_layer(driver, monkeypatch) -> None:
+    """Layers 2 (EXPLAIN must say read) and 3 (read transaction) stop writes on their own."""
+    from compliance_graph.tools import guard
+
+    monkeypatch.setattr(guard, "static_check", lambda query: None)
+    before = count(driver, "MATCH (n) RETURN count(n)")
+    with pytest.raises(guard.CypherRejectedError, match="not read"):
+        guard.run_read_query(driver, DB, "CREATE (:Intruder) RETURN 1")
+    with pytest.raises(guard.CypherRejectedError, match="not read"):
+        guard.run_read_query(driver, DB, "MATCH (n:Requirement) DETACH DELETE n")
+    assert count(driver, "MATCH (n) RETURN count(n)") == before
+    rows = guard.run_read_query(driver, DB, "MATCH (r:Requirement) RETURN count(r) AS n")
+    assert rows == [{"n": count(driver, "MATCH (r:Requirement) RETURN count(r)")}]
+
+
+def count(driver, query: str) -> int:
+    records, _, _ = driver.execute_query(query, database_=DB)
+    return records[0][0]
