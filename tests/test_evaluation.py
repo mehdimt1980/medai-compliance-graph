@@ -30,7 +30,7 @@ class BagOfWords:
 
     name = "bag-of-words"
 
-    def embed(self, texts: list[str]) -> list[list[float]]:
+    def embed(self, texts: list[str], prefix: str = "query: ") -> list[list[float]]:
         vocab = sorted({w for t in texts for w in re.findall(r"[a-z]+", t.lower())})
         return [[t.lower().split().count(w) + 0.0 for w in vocab] for t in texts]
 

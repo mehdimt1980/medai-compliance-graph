@@ -15,8 +15,8 @@ def test_one_uniqueness_constraint_per_key() -> None:
 
 def test_vector_index_uses_configured_dimension() -> None:
     vector = [s for s in schema_statements(384) if "VECTOR INDEX" in s]
-    assert len(vector) == 1
-    assert "`vector.dimensions`: 384" in vector[0]
+    assert len(vector) == 2
+    assert all("`vector.dimensions`: 384" in v for v in vector)
 
 
 @pytest.mark.parametrize("bad", [0, -1, 10_000, "768"])

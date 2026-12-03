@@ -18,6 +18,7 @@ UNIQUE_KEYS: tuple[tuple[str, str], ...] = (
     ("Document", "id"),
     ("Section", "id"),
     ("Assessment", "id"),
+    ("JudgingRun", "run_id"),
 )
 
 # Lookup indexes for common filters (citations, review queue, actor/modality queries).
@@ -26,14 +27,20 @@ PROPERTY_INDEXES: tuple[tuple[str, str, tuple[str, ...]], ...] = (
     ("provision_path", "Provision", ("path",)),
     ("requirement_review_status", "Requirement", ("review_status",)),
     ("requirement_actor_modality", "Requirement", ("actor", "modality")),
+    ("document_doc_key", "Document", ("doc_key", "version")),
 )
 
 FULLTEXT_INDEXES: tuple[tuple[str, str, tuple[str, ...]], ...] = (
     ("provision_text", "Provision", ("text", "heading")),
     ("requirement_statement", "Requirement", ("statement", "source_quote")),
+    ("section_text", "Section", ("heading", "text")),
 )
 
-VECTOR_INDEX_NAME = "requirement_embedding"
+# (index name, label) of the embedding vector indexes; property is always `embedding`.
+VECTOR_INDEXES: tuple[tuple[str, str], ...] = (
+    ("requirement_embedding", "Requirement"),
+    ("section_embedding", "Section"),
+)
 
 
 def schema_statements(embedding_dim: int) -> list[str]:
@@ -55,12 +62,13 @@ def schema_statements(embedding_dim: int) -> list[str]:
         f"ON EACH [{', '.join(f'n.{p}' for p in props)}]"
         for name, label, props in FULLTEXT_INDEXES
     ]
-    statements.append(
-        f"CREATE VECTOR INDEX {VECTOR_INDEX_NAME} IF NOT EXISTS "
-        "FOR (r:Requirement) ON (r.embedding) OPTIONS {indexConfig: {"
+    statements += [
+        f"CREATE VECTOR INDEX {name} IF NOT EXISTS "
+        f"FOR (n:{label}) ON (n.embedding) OPTIONS {{indexConfig: {{"
         f"`vector.dimensions`: {embedding_dim}, `vector.similarity_function`: 'cosine'"
         "}}"
-    )
+        for name, label in VECTOR_INDEXES
+    ]
     return statements
 
 

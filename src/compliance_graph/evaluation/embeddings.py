@@ -16,7 +16,7 @@ from typing import Protocol
 class Embedder(Protocol):
     name: str
 
-    def embed(self, texts: list[str]) -> list[list[float]]: ...
+    def embed(self, texts: list[str], prefix: str = "query: ") -> list[list[float]]: ...
 
 
 class E5Embedder:
@@ -32,9 +32,11 @@ class E5Embedder:
             model_name, cache_folder=str(cache_dir) if cache_dir else None, device="cpu"
         )
 
-    def embed(self, texts: list[str]) -> list[list[float]]:
+    def embed(self, texts: list[str], prefix: str = "query: ") -> list[list[float]]:
+        """``prefix``: "query: " for symmetric similarity and search queries, "passage: " for
+        documents to be retrieved (the e5 convention)."""
         vectors = self._model.encode(
-            [f"query: {t}" for t in texts], normalize_embeddings=True, batch_size=32
+            [f"{prefix}{t}" for t in texts], normalize_embeddings=True, batch_size=32
         )
         return [list(map(float, v)) for v in vectors]
 

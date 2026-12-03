@@ -18,7 +18,8 @@ from typing import Any
 
 from compliance_graph.providers.base import Message, ProviderError
 
-_PATH_LINE = re.compile(r"^Provision: (.+)$", re.MULTILINE)
+# Extraction prompts are keyed by their provision path, judging tasks by an "Item:" key.
+_PATH_LINE = re.compile(r"^(?:Item|Provision): (.+)$", re.MULTILINE)
 
 
 class ReplayProvider:
@@ -40,7 +41,7 @@ class ReplayProvider:
     def complete_json(self, system: str, messages: list[Message], schema: dict[str, Any]) -> str:
         match = _PATH_LINE.search(messages[0].content)
         if match is None:
-            raise ProviderError("Prompt has no 'Provision:' line to look the answer up by.")
+            raise ProviderError("Prompt has no 'Item:'/'Provision:' line to look the answer up by.")
         path = match.group(1).strip()
         if path not in self._answers:
             raise ProviderError(f"No replayed answer for {path!r}")
