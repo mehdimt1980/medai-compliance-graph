@@ -192,6 +192,30 @@ def eval_agent(
     typer.echo(f"-> {out.relative_to(settings.data_dir.parent)}")
 
 
+@agent_app.command("eval-retrieval")
+def eval_retrieval() -> None:
+    """Compare semantic_search modes with full-text provision search on paraphrased questions
+    (evals/gold/retrieval_questions.json); writes a report. No LLM involved."""
+    from compliance_graph.evaluation.retrieval import load_questions, render, run
+    from compliance_graph.extraction.extractor import git_rev
+    from compliance_graph.graph.db import open_driver
+    from compliance_graph.tools.catalog import call_tool
+
+    settings = _settings()
+    questions = load_questions(settings.evals_dir / "gold" / "retrieval_questions.json")
+    with open_driver(settings) as driver:
+        results = run(
+            questions,
+            lambda name, args: call_tool(driver, settings.neo4j_database, name, args),
+        )
+    stamp = datetime.now(UTC).strftime("%Y-%m-%d_%H%M")
+    out = settings.evals_dir / "results" / f"{stamp}_retrieval.md"
+    out.write_text(
+        render(questions, results, settings.embedding_model, git_rev()), encoding="utf-8"
+    )
+    typer.echo(f"-> {out.relative_to(settings.data_dir.parent)}")
+
+
 def _counts(driver, database: str) -> tuple[int, int]:
     records, _, _ = driver.execute_query(
         "MATCH (n) WITH count(n) AS n MATCH ()-[r]->() RETURN n, count(r) AS r",

@@ -1,0 +1,97 @@
+{
+  "description": "Paraphrased retrieval questions for semantic_search. Each question avoids the wording of its target on purpose (how a product or clinical person would ask). A hit matches a requirement target when the requirement's quoted provision is the target provision or lies under it; a section target matches any version of that document section. Written by the project author (Claude) together with the tool, before the eval was run; see the report for this caveat.",
+  "questions": [
+    {
+      "id": "R01",
+      "query": "keeping an audit trail of what the system did during operation",
+      "targets": [{"kind": "requirement", "regulation": "AI Act", "provision": "art_12"}]
+    },
+    {
+      "id": "R02",
+      "query": "switch the AI off",
+      "targets": [{"kind": "requirement", "regulation": "AI Act", "provision": "art_14.par_4.pt_e"}]
+    },
+    {
+      "id": "R03",
+      "query": "checking training data for discrimination",
+      "targets": [
+        {"kind": "requirement", "regulation": "AI Act", "provision": "art_10.par_2.pt_f"},
+        {"kind": "requirement", "regulation": "AI Act", "provision": "art_10.par_2.pt_g"}
+      ]
+    },
+    {
+      "id": "R04",
+      "query": "hardware the hospital needs to run the software",
+      "targets": [{"kind": "requirement", "regulation": "MDR", "provision": "anx_I.sec_17.4"}]
+    },
+    {
+      "id": "R05",
+      "query": "keeping the technical file up to date",
+      "targets": [
+        {"kind": "requirement", "regulation": "AI Act", "provision": "art_11.par_1"},
+        {"kind": "requirement", "regulation": "MDR", "provision": "art_10.par_4"}
+      ]
+    },
+    {
+      "id": "R06",
+      "query": "protect the model against tampering by attackers",
+      "targets": [{"kind": "requirement", "regulation": "AI Act", "provision": "art_15.par_5"}]
+    },
+    {
+      "id": "R07",
+      "query": "feeding complaints from the field back into the risk analysis",
+      "targets": [
+        {"kind": "requirement", "regulation": "AI Act", "provision": "art_9.par_2.pt_c"},
+        {"kind": "requirement", "regulation": "MDR", "provision": "anx_I.sec_3.pt_e"}
+      ]
+    },
+    {
+      "id": "R08",
+      "query": "doctors must not trust the generated text blindly",
+      "targets": [{"kind": "requirement", "regulation": "AI Act", "provision": "art_14.par_4.pt_b"}]
+    },
+    {
+      "id": "R09",
+      "query": "testing the product before it is sold",
+      "targets": [
+        {"kind": "requirement", "regulation": "AI Act", "provision": "art_9.par_6"},
+        {"kind": "requirement", "regulation": "AI Act", "provision": "art_9.par_8"}
+      ]
+    },
+    {
+      "id": "R10",
+      "query": "written procedures for collecting, labelling and storing data",
+      "targets": [{"kind": "requirement", "regulation": "AI Act", "provision": "art_17.par_1.pt_f"}]
+    },
+    {
+      "id": "S01",
+      "query": "what happens when a component crashes",
+      "targets": [{"kind": "section", "section": "DA-ARC-001#2"}]
+    },
+    {
+      "id": "S02",
+      "query": "who may use the software and where",
+      "targets": [{"kind": "section", "section": "DA-IP-001#3"}]
+    },
+    {
+      "id": "S03",
+      "query": "where the training recordings came from",
+      "targets": [{"kind": "section", "section": "DA-DG-001#2"}]
+    },
+    {
+      "id": "S04",
+      "query": "how clinicians should check a generated draft",
+      "targets": [{"kind": "section", "section": "DA-IFU-001#4"}]
+    },
+    {
+      "id": "S05",
+      "query": "patients the product is not meant for",
+      "targets": [{"kind": "section", "section": "DA-IP-001#4"}]
+    },
+    {
+      "id": "S06",
+      "query": "third-party libraries and how their versions are tracked",
+      "targets": [{"kind": "section", "section": "DA-SDP-001#5"}]
+    }
+  ]
+}
