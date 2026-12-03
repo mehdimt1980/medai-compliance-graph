@@ -105,5 +105,74 @@ def ingest_cmd(
         typer.echo(f"Loaded into Neo4j: {stats}")
 
 
+@app.command()
+def extract(
+    regulation: RegulationOpt,
+    provider: Annotated[
+        str | None, typer.Option(help="anthropic or ollama (default: CGRAPH_PROVIDER)")
+    ] = None,
+    only: Annotated[
+        list[str] | None,
+        typer.Option(help="Restrict to provisions by canonical id, e.g. art_9.par_2"),
+    ] = None,
+    gold_only: Annotated[
+        bool, typer.Option(help="Restrict to the provisions in the extraction gold set")
+    ] = False,
+    force: Annotated[bool, typer.Option(help="Ignore cached LLM responses")] = False,
+    graph: Annotated[bool, typer.Option(help="Store requirements in Neo4j")] = True,
+) -> None:
+    """Extract atomic requirements with an LLM (stored as review_status=proposed)."""
+    from compliance_graph import ingest
+    from compliance_graph.config import get_settings
+    from compliance_graph.extraction.extractor import run_extraction, save_record
+    from compliance_graph.providers import make_provider
+    from compliance_graph.sources.registry import get_spec
+
+    settings = get_settings()
+    spec = get_spec(regulation)
+    celex = ingest.latest_processed(spec, settings.processed_dir)
+    if celex is None:
+        raise typer.BadParameter(f"Run `cgraph ingest -r {regulation}` first.")
+    version = ingest.load_processed(settings.processed_dir, celex)
+    if gold_only:
+        from compliance_graph.evaluation.gold import load_gold
+
+        only = [*(only or []), *(g.canonical_id for g in load_gold(settings.evals_dir / "gold"))]
+    llm = make_provider(settings, provider)
+
+    def progress(outcome) -> None:
+        status = "FAILED" if outcome.error else f"{len(outcome.requirements):>2} req"
+        source = "cache" if outcome.cached else f"{outcome.attempts} call(s)"
+        typer.echo(f"  {status}  {outcome.path}  [{source}]")
+
+    typer.echo(f"Extracting from {celex} with {llm.name}:{llm.model}")
+    record = run_extraction(
+        version,
+        spec,
+        llm,
+        settings.cache_dir,
+        max_retries=settings.max_retries,
+        force=force,
+        only=only,
+        on_unit=progress,
+    )
+    path = save_record(record, settings.data_dir / "extractions")
+    typer.echo(
+        f"{len(record.requirements)} requirements from {len(record.units)} units, "
+        f"{len(record.failures)} failed -> {path.relative_to(settings.data_dir.parent)}"
+    )
+    if graph:
+        from compliance_graph.graph.db import open_driver
+        from compliance_graph.graph.requirements import store_extraction_run
+
+        with open_driver(settings) as driver:
+            stats = store_extraction_run(driver, settings.neo4j_database, record)
+        typer.echo(f"Stored in Neo4j: {stats}")
+    if record.failures:
+        for failed in record.failures:
+            typer.echo(f"FAILED {failed.path}: {failed.error}", err=True)
+        raise typer.Exit(1)
+
+
 if __name__ == "__main__":
     app()
