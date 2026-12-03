@@ -165,7 +165,13 @@ def eval_agent(
     stamp = datetime.now(UTC).strftime("%Y-%m-%d_%H%M")
     out = settings.evals_dir / "results" / f"{stamp}_agent.md"
     out.write_text(
-        render(results, label, git_rev(), graph_unchanged=before == after), encoding="utf-8"
+        render(
+            results,
+            label,
+            git_rev(),
+            graph_unchanged=None if answers is not None else before == after,
+        ),
+        encoding="utf-8",
     )
     (out.with_suffix(".json")).write_text(
         json.dumps([r.model_dump() for r in results], ensure_ascii=False, indent=1) + "\n",

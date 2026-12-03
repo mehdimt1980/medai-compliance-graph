@@ -31,3 +31,6 @@ models/
 
 # Rendered prompts for answering outside the CLI (re-creatable with `cgraph export-prompts`)
 data/agent/prompts_*.jsonl
+
+# Agent-eval working files (regenerated per run)
+data/agent/agent_brief.json

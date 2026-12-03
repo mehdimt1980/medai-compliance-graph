@@ -112,7 +112,7 @@ def score(questions: list[Question], answers: list[AgentAnswer]) -> list[Questio
 
 
 def render(
-    results: list[QuestionResult], label: str, git_rev: str, *, graph_unchanged: bool
+    results: list[QuestionResult], label: str, git_rev: str, *, graph_unchanged: bool | None
 ) -> str:
     def rate(rows: list[QuestionResult], attr: str) -> str:
         return f"{sum(getattr(r, attr) for r in rows)}/{len(rows)}"
@@ -127,8 +127,13 @@ def render(
         "",
         f"- Agent: {label}",
         f"- Code: `{git_rev}`",
-        f"- Graph unchanged by the run (node and relationship counts): "
-        f"**{'yes' if graph_unchanged else 'NO'}**",
+        "- Graph unchanged by the run (node and relationship counts): "
+        + (
+            f"**{'yes' if graph_unchanged else 'NO'}**"
+            if graph_unchanged is not None
+            else "not measured here (answers were produced outside the CLI; every tool call went "
+            "through the read-only tool layer and is in data/agent/tool_log.jsonl)"
+        ),
         "",
         "| Set | Passed | Grounded citations | Required citations | Required facts | "
         "No forbidden claims | Evidence flag |",
