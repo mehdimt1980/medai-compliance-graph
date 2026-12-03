@@ -1,0 +1,62 @@
+{
+  "synthetic": true,
+  "product": "Doku-Assistent",
+  "artifacts": [
+    {
+      "kind": "dataset",
+      "key": "synthetic-encounters",
+      "name": "Synthetic test encounters (text, physician-reviewed, synthesised audio)",
+      "version": "1.0",
+      "released": "2026-02-10"
+    },
+    {
+      "kind": "dataset",
+      "key": "synthetic-encounters",
+      "version": "2.0",
+      "released": "2026-11-15",
+      "supersedes": "1.0",
+      "change_note": "Extended from 24 to 36 encounters: 12 recordings with regional dialects added. The data governance documentation was not updated."
+    },
+    {
+      "kind": "model",
+      "key": "asr",
+      "name": "Speech recognition (local Whisper model)",
+      "version": "1.0",
+      "released": "2026-01-20",
+      "evaluated_on": ["dataset:synthetic-encounters@1.0"]
+    },
+    {
+      "kind": "model",
+      "key": "note-generator",
+      "name": "Structured note generation (language model)",
+      "version": "1.0",
+      "released": "2026-01-20",
+      "evaluated_on": ["dataset:synthetic-encounters@1.0"]
+    },
+    {
+      "kind": "model",
+      "key": "note-generator",
+      "version": "1.1",
+      "released": "2026-11-01",
+      "supersedes": "1.0",
+      "change_note": "Language model behind note generation replaced by a newer version; prompts and temperature unchanged. Performance not yet re-measured."
+    }
+  ],
+  "described_by": [
+    {
+      "artifact": "model:asr@1.0",
+      "sections": ["DA-IFU-001@1.0#3"],
+      "note": "word error rate of about 9 % measured with this version"
+    },
+    {
+      "artifact": "model:note-generator@1.0",
+      "sections": ["DA-IFU-001@1.0#3"],
+      "note": "notes contain 94 % of the relevant statements, measured with this version"
+    },
+    {
+      "artifact": "dataset:synthetic-encounters@1.0",
+      "sections": ["DA-IFU-001@1.0#3", "DA-DG-001@1.0#2", "DA-DG-001@1.0#5"],
+      "note": "results, origin and size (24 encounters) refer to this version of the test set"
+    }
+  ]
+}

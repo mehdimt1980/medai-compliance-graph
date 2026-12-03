@@ -2,6 +2,10 @@
   "description": "Answer key for the planted-gap eval of the synthetic Doku-Assistent technical file (data/product/doku-assistent). Entries select requirements by regulation, the provision their quote is anchored in (canonical id prefix) and, optionally, a substring of the legal text they quote, so the key does not depend on extraction uids. Written together with the technical file; never shown to the evidence-linking or contradiction agents.",
   "synthetic": true,
   "product": "Doku-Assistent",
+  "version": 2,
+  "changelog": [
+    "v2 (2026-12-03): the technical file gained a model/dataset registry (artifacts.json) with a dataset release (synthetic-encounters v2.0, 2026-11-15) and a model release (note-generator v1.1, 2026-11-01). Evidence describing a superseded version is stale. C05 (AI Act Art. 10(2)(b), DA-DG-001 §2) moved to outdated as O4; O5 (Art. 10(2)(e)) added. The model release changes no status: the requirements evidenced by DA-IFU-001 §3 also have other current evidence. Results under v1 of the key stay valid for the file without the registry."
+  ],
   "gaps": [
     {"id": "G1", "regulation": "mdr", "provision": "anx_I.sec_17.4", "quote_contains": null,
      "why": "No minimum hardware, IT network or IT security requirements for the operator; DA-ARC-001 §6 and DA-IFU-001 §6 defer to the hospital IT department."},
@@ -20,14 +24,17 @@
     {"id": "O2", "regulation": "mdr", "provision": "anx_I.sec_3", "quote_contains": "production phase",
      "why": "Evaluation of production and post-market information: only in the superseded DA-RMF-001 v1.0 §6."},
     {"id": "O3", "regulation": "mdr", "provision": "anx_I.sec_3", "quote_contains": "amend control measures",
-     "why": "Amending control measures after that evaluation: only in the superseded DA-RMF-001 v1.0 §6."}
+     "why": "Amending control measures after that evaluation: only in the superseded DA-RMF-001 v1.0 §6."},
+    {"id": "O4", "regulation": "ai_act", "provision": "art_10.par_2.pt_b", "quote_contains": null,
+     "why": "DA-DG-001 §2 describes the origin of test set v1.0 (24 synthetic encounters); v2.0 (2026-11-15, artifacts.json) added 12 dialect recordings whose origin is not documented."},
+    {"id": "O5", "regulation": "ai_act", "provision": "art_10.par_2.pt_e", "quote_contains": null,
+     "why": "DA-DG-001 §5 assesses the quantity and suitability of test set v1.0 (24 encounters); the current v2.0 has 36 and has not been assessed."}
   ],
   "covered": [
     {"id": "C01", "regulation": "ai_act", "provision": "art_9.par_1", "quote_contains": null, "evidence": "DA-RMF-001 §1"},
     {"id": "C02", "regulation": "ai_act", "provision": "art_9.par_2.pt_a", "quote_contains": null, "evidence": "DA-RMF-001 §3"},
     {"id": "C03", "regulation": "ai_act", "provision": "art_9.par_2.pt_b", "quote_contains": null, "evidence": "DA-RMF-001 §4"},
     {"id": "C04", "regulation": "ai_act", "provision": "art_9.par_2.pt_d", "quote_contains": null, "evidence": "DA-RMF-001 §5"},
-    {"id": "C05", "regulation": "ai_act", "provision": "art_10.par_2.pt_b", "quote_contains": null, "evidence": "DA-DG-001 §2"},
     {"id": "C06", "regulation": "ai_act", "provision": "art_10.par_2.pt_c", "quote_contains": null, "evidence": "DA-DG-001 §3"},
     {"id": "C07", "regulation": "ai_act", "provision": "art_11.par_1", "quote_contains": "drawn up before", "evidence": "DA-TD-001 §1"},
     {"id": "C08", "regulation": "ai_act", "provision": "art_14.par_1", "quote_contains": null, "evidence": "DA-HO-001 §1"},
