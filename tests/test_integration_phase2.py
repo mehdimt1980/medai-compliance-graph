@@ -291,3 +291,55 @@ def test_phase2_pipeline(driver, tmp_path) -> None:
     assert store_contradictions(driver, DB, run_c, c_outcomes)["contradictions"] == 1
     (found,) = contradictions(driver, DB, "TestProduct")
     assert {found.a_label, found.b_label} == {"P-1 v1.0 §1", "U-1 v1.0 §1"}
+
+
+def test_temporal_queries(driver) -> None:
+    """Runs after test_phase2_pipeline in the same database (module-scoped container)."""
+    from datetime import date
+
+    from compliance_graph.analysis.asof import versions_in_force
+    from compliance_graph.graph.versions import link_versions
+    from compliance_graph.parsing.model import sha256_text
+    from compliance_graph.versions import diff_versions
+
+    meta = RawDocumentMeta(
+        celex="02024R1689-20260101",
+        celex_base="32024R1689",
+        title="t",
+        source_url="u",
+        cellar_url="c",
+        content_type="application/xhtml+xml",
+        retrieved_at="2026-12-03T00:00:00Z",
+        sha256="0" * 64,
+        amending_acts=[],
+    )
+    old, _ = parse_regulation(FIXTURE.read_bytes(), SPEC, meta)
+    new = old.model_copy(deep=True)
+    new.celex, new.version_date = "02024R1689-20270101", "2027-01-01"
+    par1 = new.find("art_9.par_1")
+    par1.text = par1.full_text = "A risk management system shall be established and audited."
+    par1.text_sha256 = sha256_text(par1.full_text)
+    load_regulation_version(driver, DB, new)
+    stats = link_versions(driver, DB, [old, new], [diff_versions(old, new)])
+    assert stats["versions"] == 2 and stats["next_version_edges"] > 0
+
+    (in_2026,) = versions_in_force(driver, DB, date(2026, 6, 1))
+    assert (in_2026.celex, in_2026.valid_to) == ("02024R1689-20260101", "2027-01-01")
+    assert versions_in_force(driver, DB, date(2025, 1, 1)) == []
+    records, _, _ = driver.execute_query(
+        "MATCH (o:Provision {uid: $u})-[n:NEXT_VERSION]->(p) RETURN n.change AS c",
+        u="02024R1689-20260101/art_9.par_1",
+        database_=DB,
+    )
+    assert records[0]["c"] == "changed"
+
+    # Evidence was judged on R-1 v1.1 §1 only (identical v1.0 text was collapsed in
+    # retrieval) and carried over, so on 2026-03-01 (v1.0 current) Art. 9(1) is covered,
+    # and Art. 9(2)(b) is covered by the then-current post-market section.
+    statuses = {
+        s.quoted_path: s.status
+        for s in requirement_statuses(driver, DB, "ASM-T", as_of=date(2026, 3, 1))
+    }
+    assert statuses == {"Art. 9(1)": "covered", "Art. 9(2)(b)": "covered", "Art. 9(2)(a)": "gap"}
+    before_any_document = requirement_statuses(driver, DB, "ASM-T", as_of=date(2025, 6, 1))
+    assert {s.status for s in before_any_document} == {"gap"}

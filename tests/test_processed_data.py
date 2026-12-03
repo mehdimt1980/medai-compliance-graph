@@ -88,3 +88,10 @@ def test_mdr_annex_ii_sections(mdr: ParsedRegulationVersion) -> None:
     assert labels(mdr, "anx_II") == ["1.", "2.", "3.", "4.", "5.", "6."]
     assert labels(mdr, "anx_II.sec_1") == ["1.1.", "1.2."]
     assert labels(mdr, "anx_II.sec_6") == ["6.1.", "6.2."]
+
+
+def test_articles_record_their_official_division(ai_act: ParsedRegulationVersion) -> None:
+    assert ai_act.find("art_6").division == "cpt_III.sct_1"
+    assert {ai_act.find(f"art_{n}").division for n in range(9, 16)} == {"cpt_III.sct_2"}
+    assert ai_act.find("art_17").division == "cpt_III.sct_3"
+    assert ai_act.find("anx_IV").division is None
