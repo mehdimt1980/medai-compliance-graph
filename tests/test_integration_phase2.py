@@ -345,6 +345,51 @@ def test_temporal_queries(driver) -> None:
     assert {s.status for s in before_any_document} == {"gap"}
 
 
+def test_semantic_search_returns_hits_with_their_graph_neighbourhood(driver, monkeypatch) -> None:
+    """Runs after test_phase2_pipeline (embeddings and evidence links exist)."""
+    from compliance_graph.tools import catalog
+
+    monkeypatch.setattr(catalog, "_embedder", HashEmbedder())
+    sections = catalog.call_tool(
+        driver,
+        DB,
+        "semantic_search",
+        {"query": "risk management system established and maintained", "scope": "sections"},
+    )
+    ids = [r["id"] for r in sections]
+    # Identical text in R-1 v1.0 and v1.1 is one hit, shown as the current version.
+    assert ids[0] == "R-1@1.1#1" and "R-1@1.0#1" not in ids
+    assert sections[0]["current"] is True
+    assert {e["provision"] for e in sections[0]["evidences"]} == {"AI Act Art. 9(1)"}
+    old = next(r for r in sections if r["id"] == "R-1@1.0#2")
+    assert old["current"] is False and old["superseded_by"] == "R-1 v1.1"
+
+    reqs = catalog.call_tool(
+        driver,
+        DB,
+        "semantic_search",
+        {"query": "estimation and evaluation of the risks", "scope": "requirements", "limit": 3},
+    )
+    top = reqs[0]
+    assert top["kind"] == "requirement" and top["canonical_id"] == "art_9.par_2.pt_b"
+    assert top["found_by"] == ["vector", "fulltext"]
+    assert [(e["id"], e["current"]) for e in top["evidence"]] == [("R-1@1.0#2", False)]
+
+    both = catalog.call_tool(
+        driver, DB, "semantic_search", {"query": "risk management system", "limit": 4}
+    )
+    assert {r["kind"] for r in both} == {"requirement", "section"}
+    assert catalog.cited_ids(both) >= {r["id"] for r in both}
+
+    only_text = catalog.call_tool(
+        driver,
+        DB,
+        "semantic_search",
+        {"query": "estimation evaluation risks", "mode": "fulltext", "scope": "requirements"},
+    )
+    assert only_text and all(r["found_by"] == ["fulltext"] for r in only_text)
+
+
 def test_read_guard_holds_even_without_the_static_layer(driver, monkeypatch) -> None:
     """Layers 2 (EXPLAIN must say read) and 3 (read transaction) stop writes on their own."""
     from compliance_graph.tools import guard

@@ -86,6 +86,18 @@ class VersionChanges(_Input):
     provision_prefix: str | None = Field(default=None, pattern=r"^(art|anx)_[0-9A-Za-z_.]+$")
 
 
+class SemanticSearch(_Input):
+    query: str = Field(
+        min_length=2, max_length=300, description="A question or description in plain words"
+    )
+    scope: Literal["requirements", "sections", "both"] = Field(
+        default="both", description="Requirements (legal side), sections (technical file), both"
+    )
+    regulation: Regulation | None = Field(default=None, description="Filters requirements only")
+    limit: int = Field(default=8, ge=1, le=15)
+    mode: Literal["hybrid", "vector", "fulltext"] = "hybrid"
+
+
 class ReadCypher(_Input):
     query: str = Field(min_length=6, max_length=2000)
     parameters: dict[str, Any] = Field(default_factory=dict)
@@ -322,6 +334,219 @@ def read_cypher(driver: Driver, db: str, p: ReadCypher) -> list[dict]:
     return run_read_query(driver, db, p.query, p.parameters)
 
 
+# --- semantic search: hybrid retrieval + graph neighbourhood (GraphRAG) ---------------------
+
+_embedder: Any = None  # an evaluation.embeddings.Embedder, built on first use
+
+
+def set_embedder(embedder: Any) -> None:
+    """Use this embedder for query vectors (tests; or a preloaded model in a long process).
+
+    It must be the model the graph was embedded with: vector hits are restricted to nodes whose
+    ``embedding_model`` equals ``embedder.name``.
+    """
+    global _embedder
+    _embedder = embedder
+
+
+def _get_embedder() -> Any:
+    global _embedder
+    if _embedder is None:
+        from compliance_graph.config import get_settings
+        from compliance_graph.evaluation.embeddings import E5Embedder
+
+        settings = get_settings()
+        try:
+            _embedder = E5Embedder(
+                settings.embedding_model, cache_dir=settings.data_dir.parent / "models"
+            )
+        except RuntimeError as exc:
+            raise ToolError(f"{exc} Use mode 'fulltext' instead.") from exc
+    return _embedder
+
+
+def rrf(rankings: dict[str, list[str]], k: int = 60) -> list[tuple[str, float, list[str]]]:
+    """Reciprocal-rank fusion of named rankings -> (key, score, retrievers that found it)."""
+    scores: dict[str, float] = {}
+    found_by: dict[str, list[str]] = {}
+    for name, ranked in rankings.items():
+        for rank, key in enumerate(ranked, start=1):
+            scores[key] = scores.get(key, 0.0) + 1.0 / (k + rank)
+            found_by.setdefault(key, []).append(name)
+    order = sorted(scores, key=lambda key: (-scores[key], key))
+    return [(key, scores[key], found_by[key]) for key in order]
+
+
+def interleave(a: list, b: list) -> list:
+    """Alternate two ranked lists (legal side and product side both get slots), starting with
+    the list whose best hit scores higher; items are (score, ...) tuples."""
+    if a and b and b[0][0] > a[0][0]:
+        a, b = b, a
+    out = []
+    for i in range(max(len(a), len(b))):
+        out += a[i : i + 1] + b[i : i + 1]
+    return out
+
+
+_REQUIREMENT_HIT = """
+    WITH r, score WHERE r.review_status IN ['proposed', 'accepted']
+    MATCH (unit:Provision)-[:STATES]->(r)
+    WHERE $regulation IS NULL OR unit.regulation = $regulation
+    RETURN r.uid AS key ORDER BY score DESC
+"""
+
+_SECTION_HIT = """
+    MATCH (d:Document)-[:HAS_SECTION]->(s)
+    RETURN s.id AS id, d.doc_key + '|' + s.text_sha256 AS key, d.valid_to IS NULL AS current
+    ORDER BY score DESC
+"""
+
+
+def _requirement_rankings(
+    driver: Driver, db: str, p: SemanticSearch, vector: list[float] | None, fetch: int
+) -> dict[str, list[str]]:
+    from compliance_graph.evidence.candidates import fulltext_query
+
+    rankings: dict[str, list[str]] = {}
+    if vector is not None:
+        rows = run_fixed_query(
+            driver,
+            db,
+            "CALL db.index.vector.queryNodes('requirement_embedding', $fetch, $vector) "
+            "YIELD node AS r, score WHERE r.embedding_model = $model" + _REQUIREMENT_HIT,
+            fetch=fetch,
+            vector=vector,
+            model=_get_embedder().name,
+            regulation=p.regulation,
+        )
+        rankings["vector"] = [row["key"] for row in rows]
+    q = fulltext_query(p.query)
+    if p.mode != "vector" and q:
+        rows = run_fixed_query(
+            driver,
+            db,
+            "CALL db.index.fulltext.queryNodes('requirement_statement', $q, {limit: $fetch}) "
+            "YIELD node AS r, score" + _REQUIREMENT_HIT,
+            q=q,
+            fetch=fetch,
+            regulation=p.regulation,
+        )
+        rankings["fulltext"] = [row["key"] for row in rows]
+    return rankings
+
+
+def _section_rankings(
+    driver: Driver, db: str, p: SemanticSearch, vector: list[float] | None, fetch: int
+) -> tuple[dict[str, list[str]], dict[str, str]]:
+    """Rankings over section *texts*: identical text in several versions of a document is one
+    hit, represented by its current version where there is one."""
+    from compliance_graph.evidence.candidates import fulltext_query
+
+    raw: dict[str, list[dict]] = {}
+    if vector is not None:
+        raw["vector"] = run_fixed_query(
+            driver,
+            db,
+            "CALL db.index.vector.queryNodes('section_embedding', $fetch, $vector) "
+            "YIELD node AS s, score WHERE s.embedding_model = $model" + _SECTION_HIT,
+            fetch=fetch,
+            vector=vector,
+            model=_get_embedder().name,
+        )
+    q = fulltext_query(p.query)
+    if p.mode != "vector" and q:
+        raw["fulltext"] = run_fixed_query(
+            driver,
+            db,
+            "CALL db.index.fulltext.queryNodes('section_text', $q, {limit: $fetch}) "
+            "YIELD node AS s, score" + _SECTION_HIT,
+            q=q,
+            fetch=fetch,
+        )
+    representative: dict[str, tuple[str, bool]] = {}
+    rankings: dict[str, list[str]] = {}
+    for name, rows in raw.items():
+        ranked: list[str] = []
+        for row in rows:
+            kept = representative.get(row["key"])
+            if kept is None or (row["current"] and not kept[1]):
+                representative[row["key"]] = (row["id"], row["current"])
+            if row["key"] not in ranked:
+                ranked.append(row["key"])
+        rankings[name] = ranked
+    return rankings, {key: sid for key, (sid, _) in representative.items()}
+
+
+def _expand_requirements(driver: Driver, db: str, uids: list[str]) -> dict[str, dict]:
+    rows = run_fixed_query(
+        driver,
+        db,
+        """
+        UNWIND $uids AS uid
+        MATCH (unit:Provision)-[:STATES]->(r:Requirement {uid: uid})-[:QUOTES]->(q:Provision)
+        RETURN r.uid AS id, unit.regulation AS regulation, q.path AS provision,
+               q.uid AS provision_id, q.canonical_id AS canonical_id, q.celex AS text_version,
+               r.statement AS statement, r.actor AS actor, r.modality AS modality,
+               r.review_status AS review_status,
+               [(d:Document)-[:HAS_SECTION]->(s:Section)-[e:EVIDENCES]->(r)
+                WHERE coalesce(e.status, 'proposed') <> 'rejected'
+                | {id: s.id, label: s.label, strength: e.strength, status: e.status,
+                   current: d.valid_to IS NULL}] AS evidence,
+               [(r)-[o:OVERLAPS_WITH]-(m:Requirement)-[:QUOTES]->(mq:Provision)
+                WHERE coalesce(o.status, 'proposed') <> 'rejected'
+                | {id: m.uid, provision: mq.regulation + ' ' + mq.path,
+                   relation: o.relation}] AS overlaps
+        """,
+        uids=uids,
+    )
+    return {row["id"]: row for row in rows}
+
+
+def _expand_sections(driver: Driver, db: str, ids: list[str]) -> dict[str, dict]:
+    rows = run_fixed_query(
+        driver,
+        db,
+        """
+        UNWIND $ids AS sid
+        MATCH (d:Document)-[:HAS_SECTION]->(s:Section {id: sid})
+        RETURN s.id AS id, d.doc_key AS document, d.version AS version,
+               d.valid_to IS NULL AS current,
+               [(n:Document)-[:SUPERSEDES]->(d) | n.doc_key + ' v' + n.version][0]
+                 AS superseded_by,
+               s.label AS label, s.heading AS heading, substring(s.text, 0, 400) AS text,
+               [(s)-[e:EVIDENCES]->(r:Requirement)-[:QUOTES]->(q:Provision)
+                WHERE coalesce(e.status, 'proposed') <> 'rejected'
+                | {id: r.uid, provision: q.regulation + ' ' + q.path,
+                   strength: e.strength}][..10] AS evidences
+        """,
+        ids=ids,
+    )
+    return {row["id"]: row for row in rows}
+
+
+def semantic_search(driver: Driver, db: str, p: SemanticSearch) -> list[dict]:
+    vector = _get_embedder().embed([p.query], prefix="query: ")[0] if p.mode != "fulltext" else None
+    fetch = max(30, 3 * p.limit)
+    req_hits: list[tuple[float, str, str, list[str]]] = []  # (score, kind, id, found_by)
+    sec_hits: list[tuple[float, str, str, list[str]]] = []
+    if p.scope in ("requirements", "both"):
+        fused = rrf(_requirement_rankings(driver, db, p, vector, fetch))[: p.limit]
+        req_hits = [(score, "requirement", uid, by) for uid, score, by in fused]
+    if p.scope in ("sections", "both"):
+        rankings, section_of = _section_rankings(driver, db, p, vector, fetch)
+        fused = rrf(rankings)[: p.limit]
+        sec_hits = [(score, "section", section_of[key], by) for key, score, by in fused]
+    hits = interleave(req_hits, sec_hits)[: p.limit]
+    reqs = _expand_requirements(driver, db, [h[2] for h in hits if h[1] == "requirement"])
+    secs = _expand_sections(driver, db, [h[2] for h in hits if h[1] == "section"])
+    out = []
+    for score, kind, hit_id, by in hits:
+        node = (reqs if kind == "requirement" else secs).get(hit_id)
+        if node is not None:
+            out.append({"kind": kind, "score": round(score, 4), "found_by": by, **node})
+    return out
+
+
 # --- registry ------------------------------------------------------------------------------
 
 
@@ -346,6 +571,16 @@ TOOLS: dict[str, ToolSpec] = {
             "Full-text search over the current text of the ingested AI Act and MDR provisions.",
             SearchProvisions,
             search_provisions,
+        ),
+        ToolSpec(
+            "semantic_search",
+            "Search by meaning (embeddings + full text, fused) over extracted requirements and "
+            "technical-file sections. Each requirement hit comes with its quoted provision, the "
+            "sections proposed as evidence and overlapping requirements; each section hit with "
+            "its document version and the requirements it evidences. Use for paraphrased "
+            "questions where exact legal wording is unknown.",
+            SemanticSearch,
+            semantic_search,
         ),
         ToolSpec(
             "get_provision",
