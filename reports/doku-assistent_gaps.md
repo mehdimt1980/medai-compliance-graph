@@ -18,9 +18,9 @@ Evidence and contradictions judged by: contradiction: claude-code-agent:claude-o
 
 | Regulation | Requirements | Gap | Outdated | Partial | Covered | Not assessed | Not applicable |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| AI Act | 43 | 8 | 1 | 8 | 23 | 0 | 3 |
+| AI Act | 43 | 8 | 3 | 8 | 21 | 0 | 3 |
 | MDR | 22 | 1 | 2 | 6 | 13 | 0 | 0 |
-| **All** | 65 | 9 | 3 | 14 | 36 | 0 | 3 |
+| **All** | 65 | 9 | 5 | 14 | 34 | 0 | 3 |
 
 Applicability: The gap analysis checks obligations of the product's provider (AI Act) and manufacturer (MDR). Duties of other parties (Commission, notified bodies, Member States) and permissions ('may') cannot be missing from a technical file; they are reported as not applicable.
 
@@ -46,11 +46,13 @@ Contradictions between current documents: **1**.
 | AI Act Art. 14(4)(e) | The provider shall provide the high-risk AI system to the deployer in such a way that natural persons assigned human oversight are enabled to intervene in its … |
 | MDR Annex I §17.4 | The manufacturer shall set out minimum requirements concerning hardware, IT networks characteristics and IT security measures, including protection against una… |
 
-## Outdated: evidence only in superseded document versions (3)
+## Outdated: evidence only in superseded document versions or about replaced model/dataset versions (5)
 
 | Provision | Requirement | Evidence |
 |---|---|---|
 | AI Act Art. 9(2)(c) | The provider shall include in the risk management system the evaluation of other risks possibly arising, based on the analysis of data gathered from the post-m… | DA-RMF-001 v1.0 §6 (full, superseded by DA-RMF-001@1.1) |
+| AI Act Art. 10(2)(b) | The provider shall ensure that the data governance and management practices concern data collection processes and the origin of data, and in the case of person… | DA-DG-001 v1.0 §2 (full, stale: describes dataset synthetic-encounters v1.0 (superseded 2026-11-15 by v2.0)) |
+| AI Act Art. 10(2)(e) | The provider shall ensure that the data governance and management practices concern an assessment of the availability, quantity and suitability of the data set… | DA-DG-001 v1.0 §5 (full, stale: describes dataset synthetic-encounters v1.0 (superseded 2026-11-15 by v2.0)) |
 | MDR Annex I §3(e) | The manufacturer shall, in carrying out risk management, evaluate the impact of information from the production phase and, in particular, from the post-market … | DA-RMF-001 v1.0 §6 (full, superseded by DA-RMF-001@1.1) |
 | MDR Annex I §3(f) | The manufacturer shall, based on the evaluation of the impact of the information referred to in point (e), if necessary amend control measures in line with the… | DA-RMF-001 v1.0 §6 (full, superseded by DA-RMF-001@1.1) |
 
@@ -61,7 +63,7 @@ Contradictions between current documents: **1**.
 | AI Act Art. 9(5) | The provider shall, with a view to eliminating or reducing risks related to the use of the high-risk AI system, give due consideration to the technical knowled… | DA-IP-001 v1.0 §3 (partial) |
 | AI Act Art. 10(2) | The provider shall subject training, validation and testing data sets to data governance and management practices appropriate for the intended purpose of the h… | DA-DG-001 v1.0 §1 (partial) |
 | AI Act Art. 11(1) | The provider shall draw up the technical documentation in such a way as to demonstrate that the high-risk AI system complies with the requirements of this Sect… | DA-TD-001 v1.0 §3 (partial) |
-| AI Act Art. 13(1) | The provider shall ensure an appropriate type and degree of transparency with a view to achieving compliance with the relevant obligations of the provider and … | DA-IFU-001 v1.0 §3 (partial); DA-HO-001 v1.0 §2 (partial) |
+| AI Act Art. 13(1) | The provider shall ensure an appropriate type and degree of transparency with a view to achieving compliance with the relevant obligations of the provider and … | DA-HO-001 v1.0 §2 (partial) |
 | AI Act Art. 14(4)(d) | The provider shall provide the high-risk AI system to the deployer in such a way that natural persons assigned human oversight are enabled to decide, in any pa… | DA-HO-001 v1.0 §1 (partial) |
 | AI Act Art. 15(1) | The provider shall design and develop high-risk AI systems so that they achieve an appropriate level of accuracy, robustness and cybersecurity and perform cons… | DA-ARC-001 v1.0 §4 (partial); DA-ARC-001 v1.0 §3 (partial) |
 | AI Act Art. 15(5) | The provider shall ensure that the technical solutions aiming to ensure the cybersecurity of high-risk AI systems are appropriate to the relevant circumstances… | DA-ARC-001 v1.0 §4 (partial) |
@@ -73,7 +75,7 @@ Contradictions between current documents: **1**.
 | MDR Annex I §4 | The manufacturer shall manage risks so that the residual risk associated with each hazard as well as the overall residual risk is judged acceptable. | DA-RMF-001 v1.1 §5 (partial) |
 | MDR Annex I §17.2 | The manufacturer shall develop and manufacture the software of devices that incorporate software, or software that is a device in itself, in accordance with th… | DA-SDP-001 v1.0 §3 (partial); DA-SDP-001 v1.0 §2 (partial); DA-RMF-001 v1.1 §1 (partial); DA-SDP-001 v1.0 §1 (partial) |
 
-## Covered (36)
+## Covered (34)
 
 | Provision | Requirement | Evidence |
 |---|---|---|
@@ -87,10 +89,8 @@ Contradictions between current documents: **1**.
 | AI Act Art. 9(5)(b) | The provider shall ensure, where appropriate, the implementation of adequate mitigation and control measures addressing risks that cannot be eliminated. | DA-RMF-001 v1.1 §5 (full) |
 | AI Act Art. 9(5)(c) | The provider shall ensure the provision of information required pursuant to Article 13 and, where appropriate, training to deployers. | DA-HO-001 v1.0 §3 (partial); DA-RMF-001 v1.1 §5 (full); DA-HO-001 v1.0 §2 (partial) |
 | AI Act Art. 10(2)(a) | The provider shall ensure that the data governance and management practices concern the relevant design choices. | DA-DG-001 v1.0 §1 (full) |
-| AI Act Art. 10(2)(b) | The provider shall ensure that the data governance and management practices concern data collection processes and the origin of data, and in the case of person… | DA-DG-001 v1.0 §2 (full) |
 | AI Act Art. 10(2)(c) | The provider shall ensure that the data governance and management practices concern relevant data-preparation processing operations, such as annotation, labell… | DA-DG-001 v1.0 §3 (full) |
 | AI Act Art. 10(2)(d) | The provider shall ensure that the data governance and management practices concern the formulation of assumptions, in particular with respect to the informati… | DA-DG-001 v1.0 §4 (full) |
-| AI Act Art. 10(2)(e) | The provider shall ensure that the data governance and management practices concern an assessment of the availability, quantity and suitability of the data set… | DA-DG-001 v1.0 §5 (full) |
 | AI Act Art. 10(2)(h) | The provider shall ensure that the data governance and management practices concern the identification of relevant data gaps or shortcomings that prevent compl… | DA-DG-001 v1.0 §6 (full) |
 | AI Act Art. 11(1) | The provider shall draw up the technical documentation of a high-risk AI system before that system is placed on the market or put into service and shall keep i… | DA-TD-001 v1.0 §1 (full) |
 | AI Act Art. 11(1) | The provider shall ensure that the technical documentation contains, at a minimum, the elements set out in Annex IV. | DA-TD-001 v1.0 §2 (full) |
@@ -100,7 +100,7 @@ Contradictions between current documents: **1**.
 | AI Act Art. 14(4)(b) | The provider shall provide the high-risk AI system to the deployer in such a way that natural persons assigned human oversight are enabled to remain aware of t… | DA-HO-001 v1.0 §3 (full) |
 | AI Act Art. 14(4)(c) | The provider shall provide the high-risk AI system to the deployer in such a way that natural persons assigned human oversight are enabled to correctly interpr… | DA-HO-001 v1.0 §4 (full); DA-HO-001 v1.0 §1 (partial) |
 | AI Act Art. 15(5) | The provider shall ensure that high-risk AI systems are resilient against attempts by unauthorised third parties to alter their use, outputs or performance by … | DA-ARC-001 v1.0 §4 (full); DA-SDP-001 v1.0 §3 (partial) |
-| MDR Annex I §1 | The manufacturer shall ensure that devices achieve the performance intended by the manufacturer. | DA-ARC-001 v1.0 §3 (full); DA-IFU-001 v1.0 §3 (partial) |
+| MDR Annex I §1 | The manufacturer shall ensure that devices achieve the performance intended by the manufacturer. | DA-ARC-001 v1.0 §3 (full) |
 | MDR Annex I §3 | The manufacturer shall establish, implement, document and maintain a risk management system. | DA-RMF-001 v1.1 §1 (full) |
 | MDR Annex I §3 | The manufacturer shall carry out risk management as a continuous iterative process throughout the entire lifecycle of a device, with regular systematic updatin… | DA-RMF-001 v1.1 §1 (full) |
 | MDR Annex I §3(a) | The manufacturer shall, in carrying out risk management, establish and document a risk management plan for each device. | DA-RMF-001 v1.1 §2 (full) |

@@ -1,0 +1,503 @@
+{
+ "entries": [
+  {
+   "kind": "gap",
+   "entry": {
+    "id": "G1",
+    "regulation": "mdr",
+    "provision": "anx_I.sec_17.4",
+    "quote_contains": null,
+    "why": "No minimum hardware, IT network or IT security requirements for the operator; DA-ARC-001 §6 and DA-IFU-001 §6 defer to the hospital IT department.",
+    "evidence": null
+   },
+   "matched": [
+    "partial"
+   ],
+   "correct": true,
+   "strict": false
+  },
+  {
+   "kind": "gap",
+   "entry": {
+    "id": "G2",
+    "regulation": "ai_act",
+    "provision": "art_14.par_4.pt_e",
+    "quote_contains": null,
+    "why": "The human oversight concept has no way to intervene in or interrupt the system (stop function); it only allows discarding the output.",
+    "evidence": null
+   },
+   "matched": [
+    "covered"
+   ],
+   "correct": false,
+   "strict": false
+  },
+  {
+   "kind": "gap",
+   "entry": {
+    "id": "G3a",
+    "regulation": "ai_act",
+    "provision": "art_12.par_1",
+    "quote_contains": null,
+    "why": "DA-ARC-001 §5 states that no events or processing logs are recorded.",
+    "evidence": null
+   },
+   "matched": [
+    "gap"
+   ],
+   "correct": true,
+   "strict": true
+  },
+  {
+   "kind": "gap",
+   "entry": {
+    "id": "G3b",
+    "regulation": "ai_act",
+    "provision": "art_12.par_2",
+    "quote_contains": null,
+    "why": "Without logging, no events relevant for risk situations, post-market monitoring or operation monitoring are recorded.",
+    "evidence": null
+   },
+   "matched": [
+    "partial",
+    "partial",
+    "gap"
+   ],
+   "correct": true,
+   "strict": false
+  },
+  {
+   "kind": "gap",
+   "entry": {
+    "id": "G4",
+    "regulation": "ai_act",
+    "provision": "art_10.par_2",
+    "quote_contains": "biases",
+    "why": "Data governance (DA-DG-001) does not examine or mitigate possible biases (Art. 10(2)(f) and (g)).",
+    "evidence": null
+   },
+   "matched": [
+    "gap",
+    "gap"
+   ],
+   "correct": true,
+   "strict": true
+  },
+  {
+   "kind": "outdated",
+   "entry": {
+    "id": "O1",
+    "regulation": "ai_act",
+    "provision": "art_9.par_2.pt_c",
+    "quote_contains": null,
+    "why": "Post-market data in risk evaluation is only described in DA-RMF-001 v1.0 §6, which v1.1 removed.",
+    "evidence": null
+   },
+   "matched": [
+    "partial"
+   ],
+   "correct": false,
+   "strict": false
+  },
+  {
+   "kind": "outdated",
+   "entry": {
+    "id": "O2",
+    "regulation": "mdr",
+    "provision": "anx_I.sec_3",
+    "quote_contains": "production phase",
+    "why": "Evaluation of production and post-market information: only in the superseded DA-RMF-001 v1.0 §6.",
+    "evidence": null
+   },
+   "matched": [
+    "outdated"
+   ],
+   "correct": true,
+   "strict": true
+  },
+  {
+   "kind": "outdated",
+   "entry": {
+    "id": "O3",
+    "regulation": "mdr",
+    "provision": "anx_I.sec_3",
+    "quote_contains": "amend control measures",
+    "why": "Amending control measures after that evaluation: only in the superseded DA-RMF-001 v1.0 §6.",
+    "evidence": null
+   },
+   "matched": [
+    "outdated"
+   ],
+   "correct": true,
+   "strict": true
+  },
+  {
+   "kind": "outdated",
+   "entry": {
+    "id": "O4",
+    "regulation": "ai_act",
+    "provision": "art_10.par_2.pt_b",
+    "quote_contains": null,
+    "why": "DA-DG-001 §2 describes the origin of test set v1.0 (24 synthetic encounters); v2.0 (2026-11-15, artifacts.json) added 12 dialect recordings whose origin is not documented.",
+    "evidence": null
+   },
+   "matched": [
+    "partial"
+   ],
+   "correct": false,
+   "strict": false
+  },
+  {
+   "kind": "outdated",
+   "entry": {
+    "id": "O5",
+    "regulation": "ai_act",
+    "provision": "art_10.par_2.pt_e",
+    "quote_contains": null,
+    "why": "DA-DG-001 §5 assesses the quantity and suitability of test set v1.0 (24 encounters); the current v2.0 has 36 and has not been assessed.",
+    "evidence": null
+   },
+   "matched": [
+    "outdated"
+   ],
+   "correct": true,
+   "strict": true
+  },
+  {
+   "kind": "covered",
+   "entry": {
+    "id": "C01",
+    "regulation": "ai_act",
+    "provision": "art_9.par_1",
+    "quote_contains": null,
+    "why": null,
+    "evidence": "DA-RMF-001 §1"
+   },
+   "matched": [
+    "covered"
+   ],
+   "correct": true,
+   "strict": true
+  },
+  {
+   "kind": "covered",
+   "entry": {
+    "id": "C02",
+    "regulation": "ai_act",
+    "provision": "art_9.par_2.pt_a",
+    "quote_contains": null,
+    "why": null,
+    "evidence": "DA-RMF-001 §3"
+   },
+   "matched": [
+    "partial"
+   ],
+   "correct": false,
+   "strict": false
+  },
+  {
+   "kind": "covered",
+   "entry": {
+    "id": "C03",
+    "regulation": "ai_act",
+    "provision": "art_9.par_2.pt_b",
+    "quote_contains": null,
+    "why": null,
+    "evidence": "DA-RMF-001 §4"
+   },
+   "matched": [
+    "covered"
+   ],
+   "correct": true,
+   "strict": true
+  },
+  {
+   "kind": "covered",
+   "entry": {
+    "id": "C04",
+    "regulation": "ai_act",
+    "provision": "art_9.par_2.pt_d",
+    "quote_contains": null,
+    "why": null,
+    "evidence": "DA-RMF-001 §5"
+   },
+   "matched": [
+    "covered"
+   ],
+   "correct": true,
+   "strict": true
+  },
+  {
+   "kind": "covered",
+   "entry": {
+    "id": "C06",
+    "regulation": "ai_act",
+    "provision": "art_10.par_2.pt_c",
+    "quote_contains": null,
+    "why": null,
+    "evidence": "DA-DG-001 §3"
+   },
+   "matched": [
+    "covered"
+   ],
+   "correct": true,
+   "strict": true
+  },
+  {
+   "kind": "covered",
+   "entry": {
+    "id": "C07",
+    "regulation": "ai_act",
+    "provision": "art_11.par_1",
+    "quote_contains": "drawn up before",
+    "why": null,
+    "evidence": "DA-TD-001 §1"
+   },
+   "matched": [
+    "covered"
+   ],
+   "correct": true,
+   "strict": true
+  },
+  {
+   "kind": "covered",
+   "entry": {
+    "id": "C08",
+    "regulation": "ai_act",
+    "provision": "art_14.par_1",
+    "quote_contains": null,
+    "why": null,
+    "evidence": "DA-HO-001 §1"
+   },
+   "matched": [
+    "covered"
+   ],
+   "correct": true,
+   "strict": true
+  },
+  {
+   "kind": "covered",
+   "entry": {
+    "id": "C09",
+    "regulation": "ai_act",
+    "provision": "art_14.par_4.pt_a",
+    "quote_contains": null,
+    "why": null,
+    "evidence": "DA-HO-001 §2"
+   },
+   "matched": [
+    "partial"
+   ],
+   "correct": false,
+   "strict": false
+  },
+  {
+   "kind": "covered",
+   "entry": {
+    "id": "C10",
+    "regulation": "ai_act",
+    "provision": "art_14.par_4.pt_b",
+    "quote_contains": null,
+    "why": null,
+    "evidence": "DA-HO-001 §3"
+   },
+   "matched": [
+    "covered"
+   ],
+   "correct": true,
+   "strict": true
+  },
+  {
+   "kind": "covered",
+   "entry": {
+    "id": "C11",
+    "regulation": "ai_act",
+    "provision": "art_14.par_4.pt_c",
+    "quote_contains": null,
+    "why": null,
+    "evidence": "DA-HO-001 §4"
+   },
+   "matched": [
+    "covered"
+   ],
+   "correct": true,
+   "strict": true
+  },
+  {
+   "kind": "covered",
+   "entry": {
+    "id": "C12",
+    "regulation": "ai_act",
+    "provision": "art_14.par_4.pt_d",
+    "quote_contains": null,
+    "why": null,
+    "evidence": "DA-HO-001 §5"
+   },
+   "matched": [
+    "partial"
+   ],
+   "correct": false,
+   "strict": false
+  },
+  {
+   "kind": "covered",
+   "entry": {
+    "id": "C13",
+    "regulation": "ai_act",
+    "provision": "art_15.par_1",
+    "quote_contains": null,
+    "why": null,
+    "evidence": "DA-ARC-001 §3"
+   },
+   "matched": [
+    "partial"
+   ],
+   "correct": false,
+   "strict": false
+  },
+  {
+   "kind": "covered",
+   "entry": {
+    "id": "C14",
+    "regulation": "mdr",
+    "provision": "anx_I.sec_3",
+    "quote_contains": "risk management system",
+    "why": null,
+    "evidence": "DA-RMF-001 §1"
+   },
+   "matched": [
+    "covered"
+   ],
+   "correct": true,
+   "strict": true
+  },
+  {
+   "kind": "covered",
+   "entry": {
+    "id": "C15",
+    "regulation": "mdr",
+    "provision": "anx_I.sec_3.pt_a",
+    "quote_contains": null,
+    "why": null,
+    "evidence": "DA-RMF-001 §2"
+   },
+   "matched": [
+    "covered"
+   ],
+   "correct": true,
+   "strict": true
+  },
+  {
+   "kind": "covered",
+   "entry": {
+    "id": "C16",
+    "regulation": "mdr",
+    "provision": "anx_I.sec_3.pt_b",
+    "quote_contains": null,
+    "why": null,
+    "evidence": "DA-RMF-001 §3"
+   },
+   "matched": [
+    "covered"
+   ],
+   "correct": true,
+   "strict": true
+  },
+  {
+   "kind": "covered",
+   "entry": {
+    "id": "C17",
+    "regulation": "mdr",
+    "provision": "anx_I.sec_3.pt_c",
+    "quote_contains": null,
+    "why": null,
+    "evidence": "DA-RMF-001 §4"
+   },
+   "matched": [
+    "covered"
+   ],
+   "correct": true,
+   "strict": true
+  },
+  {
+   "kind": "covered",
+   "entry": {
+    "id": "C18",
+    "regulation": "mdr",
+    "provision": "anx_I.sec_4",
+    "quote_contains": "inform users",
+    "why": null,
+    "evidence": "DA-IFU-001 §5"
+   },
+   "matched": [
+    "covered"
+   ],
+   "correct": true,
+   "strict": true
+  },
+  {
+   "kind": "covered",
+   "entry": {
+    "id": "C19",
+    "regulation": "mdr",
+    "provision": "anx_I.sec_17.1",
+    "quote_contains": null,
+    "why": null,
+    "evidence": "DA-ARC-001 §2"
+   },
+   "matched": [
+    "partial",
+    "covered"
+   ],
+   "correct": true,
+   "strict": false
+  },
+  {
+   "kind": "covered",
+   "entry": {
+    "id": "C20",
+    "regulation": "mdr",
+    "provision": "anx_I.sec_17.2",
+    "quote_contains": null,
+    "why": null,
+    "evidence": "DA-SDP-001 §1-§4"
+   },
+   "matched": [
+    "partial"
+   ],
+   "correct": false,
+   "strict": false
+  }
+ ],
+ "contradictions": [
+  {
+   "entry": {
+    "id": "X1",
+    "a": "DA-IP-001 §2",
+    "b": "DA-IFU-001 §2",
+    "why": "The intended purpose excludes use as a basis for diagnostic or therapeutic decisions; the IFU says the suggested diagnoses are for use when deciding on further treatment."
+   },
+   "found": true
+  }
+ ],
+ "unplanted_contradictions": [],
+ "unplanted_gaps": [
+  {
+   "uid": "req_44c7d39bc27da84c2ae2",
+   "regulation": "AI Act",
+   "unit_path": "Art. 11(1)",
+   "quoted_path": "Art. 11(1)",
+   "canonical_id": "art_11.par_1",
+   "statement": "The provider that is an SME, including a start-up, or an SMC and opts to provide the information required in Annex IV in a simplified manner shall use the simplified technical documentation form established by the Commission.",
+   "source_quote": "Where an SME, including a start-up, or an SMC, opts to provide the information required in Annex IV in a simplified manner, it shall use the form referred to in this paragraph",
+   "actor": "provider",
+   "modality": "shall",
+   "review_status": "proposed",
+   "judged": true,
+   "applicable": true,
+   "evidence": [],
+   "status": "gap"
+  }
+ ],
+ "unmatched_entries": []
+}
