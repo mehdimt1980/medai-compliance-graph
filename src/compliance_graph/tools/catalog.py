@@ -62,6 +62,10 @@ class AssessmentStatus(_Input):
     as_of: date | None = None
 
 
+class GetAssessment(_Input):
+    assessment_id: str = Field(default="ASM-DA-001", pattern=r"^ASM-[A-Z0-9-]+$")
+
+
 class Contradictions(_Input):
     product: str = Field(default="Doku-Assistent", max_length=80)
 
@@ -211,6 +215,24 @@ def assessment_status(driver: Driver, db: str, p: AssessmentStatus) -> list[dict
     return out
 
 
+def get_assessment(driver: Driver, db: str, p: GetAssessment) -> list[dict]:
+    return run_fixed_query(
+        driver,
+        db,
+        """
+        MATCH (a:Assessment {id: $id})-[:ABOUT]->(product:Product)
+        OPTIONAL MATCH (a)-[:CITES]->(c)
+        WITH a, product, collect(DISTINCT {id: coalesce(c.uid, c.id),
+             label: coalesce(c.regulation + ' ' + c.path, c.label)}) AS cites
+        RETURN a.id AS id, product.name AS product, a.question AS question,
+               a.assumptions AS assumptions, a.reasoning AS reasoning,
+               a.conclusion AS conclusion, a.applicability_rationale AS applicability,
+               [c IN cites WHERE c.id IS NOT NULL] AS cites
+        """,
+        id=p.assessment_id,
+    )
+
+
 def contradictions(driver: Driver, db: str, p: Contradictions) -> list[dict]:
     from compliance_graph.analysis.gaps import contradictions as find
 
@@ -351,6 +373,14 @@ TOOLS: dict[str, ToolSpec] = {
             "scope (covered/partial/outdated/gap/not_applicable), optionally as of a date.",
             AssessmentStatus,
             assessment_status,
+        ),
+        ToolSpec(
+            "get_assessment",
+            "An assessment's question, assumptions, reasoning, conclusion and cited "
+            "provisions/sections (e.g. ASM-DA-001 baseline, ASM-DA-002 what-if on the intended "
+            "purpose).",
+            GetAssessment,
+            get_assessment,
         ),
         ToolSpec(
             "contradictions",

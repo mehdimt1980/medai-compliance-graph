@@ -7,6 +7,7 @@ from typing import Annotated
 
 import typer
 
+from compliance_graph.cli_agent import agent_app
 from compliance_graph.cli_law import law_app
 from compliance_graph.cli_product import product_app
 
@@ -18,6 +19,24 @@ app = typer.Typer(
 
 app.add_typer(product_app, name="product")
 app.add_typer(law_app, name="law")
+app.add_typer(agent_app, name="agent")
+
+
+@app.command("mcp")
+def mcp_cmd() -> None:
+    """Serve the read-only graph tools over MCP (stdio) for any MCP client."""
+    import anyio
+
+    from compliance_graph.config import get_settings
+    from compliance_graph.graph.db import make_driver
+    from compliance_graph.mcp_server import serve_stdio
+
+    settings = get_settings()
+    driver = make_driver(settings)
+    try:
+        anyio.run(serve_stdio, driver, settings.neo4j_database)
+    finally:
+        driver.close()
 
 
 @app.callback()
