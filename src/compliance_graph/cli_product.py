@@ -221,6 +221,76 @@ def link_evidence(
         )
 
 
+@product_app.command("overlaps")
+def overlaps(
+    k: Annotated[int, typer.Option(help="MDR candidates per AI Act requirement")] = 4,
+    provider: ProviderOpt = None,
+    export: ExportOpt = None,
+    answers: AnswersOpt = None,
+    check: CheckOpt = None,
+    answers_source: SourceOpt = "claude-code-agent",
+    answers_model: ModelOpt = None,
+) -> None:
+    """Map in-scope AI Act requirements to overlapping MDR requirements (OVERLAPS_WITH)."""
+    from compliance_graph.cli import _embedder
+    from compliance_graph.evidence.overlaps import (
+        OVERLAP_PROMPTS,
+        embed_requirements,
+        overlap_candidates,
+        overlap_task,
+        store_overlaps,
+    )
+    from compliance_graph.graph.db import open_driver
+
+    settings = _settings()
+    with open_driver(settings) as driver:
+        db = settings.neo4j_database
+        if check is None:  # candidates must be computed on complete, current embeddings
+            embedder = _embedder(settings)
+            for regulation in ("MDR", "AI Act"):
+                embed_requirements(driver, db, regulation, embedder)
+        pairs = overlap_candidates(driver, db, settings.assessment_id, k)
+        tasks = [overlap_task(p) for p in pairs]
+        _run_judging(
+            "overlap",
+            tasks,
+            OVERLAP_PROMPTS,
+            provider=provider,
+            export=export,
+            answers=answers,
+            check=check,
+            answers_source=answers_source,
+            answers_model=answers_model,
+            store=lambda run, outcomes: store_overlaps(driver, db, run, pairs, outcomes),
+        )
+
+
+@product_app.command("eval-overlaps")
+def eval_overlaps() -> None:
+    """Score the latest overlap judgements against evals/gold/overlaps.json."""
+    from compliance_graph.evaluation.overlaps import evaluate, load_gold, render
+    from compliance_graph.evidence.overlaps import overlap_candidates
+    from compliance_graph.extraction.extractor import git_rev
+    from compliance_graph.graph.db import open_driver
+
+    settings = _settings()
+    runs = sorted((settings.data_dir / "judgements").glob("*-overlap-*.json"))
+    if not runs:
+        raise typer.BadParameter("No overlap judgements yet: run `cgraph product overlaps`.")
+    record = json.loads(runs[-1].read_text(encoding="utf-8"))
+    relations = {
+        o["key"]: o["value"]["relation"] for o in record["outcomes"] if o["value"] is not None
+    }
+    with open_driver(settings) as driver:
+        pairs = overlap_candidates(driver, settings.neo4j_database, settings.assessment_id, k=4)
+    results = evaluate(load_gold(settings.evals_dir / "gold" / "overlaps.json"), pairs, relations)
+    models = [f"overlap: {record['provider']}:{record['model']}"]
+    stamp = datetime.now(UTC).strftime("%Y-%m-%d_%H%M")
+    out = settings.evals_dir / "results" / f"{stamp}_overlaps.md"
+    out.write_text(render(results, models, git_rev()), encoding="utf-8")
+    typer.echo(f"{sum(r.correct for r in results)}/{len(results)} gold pairs correct -> {out.name}")
+
+
 @product_app.command("diff-docs")
 def diff_docs(
     doc_key: Annotated[str, typer.Argument(help="Document key, e.g. DA-RMF-001")],
