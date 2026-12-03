@@ -71,3 +71,37 @@ def test_cited_ids_collects_top_level_and_nested_ids() -> None:
         {"id": "req_2", "statement": "not an id", "evidence": []},
     ]
     assert cited_ids(rows) == {"req_1", "X/art_9", "DOC@1#2", "req_2"}
+
+
+def test_database_rejections_become_tool_errors(monkeypatch) -> None:
+    from neo4j.exceptions import CypherTypeError, ServiceUnavailable
+
+    from compliance_graph.tools import catalog
+
+    spec = catalog.TOOLS["read_cypher"]
+
+    class TypeMismatchError(CypherTypeError):
+        code = "Neo.ClientError.Statement.TypeError"
+        message = "Type mismatch: expected String but was List"
+
+    def raise_type_error(driver, db, params):
+        raise TypeMismatchError("Type mismatch: expected String but was List")
+
+    monkeypatch.setitem(
+        catalog.TOOLS,
+        "read_cypher",
+        spec.__class__(spec.name, spec.description, spec.input_model, raise_type_error),
+    )
+    with pytest.raises(ToolError, match=r"Query failed: Neo\.ClientError\.Statement\.TypeError"):
+        call_tool(None, "neo4j", "read_cypher", {"query": "MATCH (n) RETURN n.x + [1]"})
+
+    def unavailable(driver, db, params):
+        raise ServiceUnavailable("database down")
+
+    monkeypatch.setitem(
+        catalog.TOOLS,
+        "read_cypher",
+        spec.__class__(spec.name, spec.description, spec.input_model, unavailable),
+    )
+    with pytest.raises(ServiceUnavailable):
+        call_tool(None, "neo4j", "read_cypher", {"query": "MATCH (n) RETURN count(n)"})

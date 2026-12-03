@@ -14,6 +14,7 @@ from datetime import date
 from typing import Any, Literal
 
 from neo4j import Driver
+from neo4j.exceptions import ClientError
 from pydantic import BaseModel, ConfigDict, Field
 
 from compliance_graph.tools.guard import run_fixed_query, run_read_query
@@ -430,7 +431,14 @@ def call_tool(driver: Driver, database: str, name: str, arguments: dict[str, Any
         params = spec.input_model.model_validate(arguments)
     except Exception as exc:
         raise ToolError(f"Invalid input for {name}: {exc}") from exc
-    return spec.run(driver, database, params)
+    try:
+        return spec.run(driver, database, params)
+    except ClientError as exc:
+        # A query the database rejects (syntax, type or semantic error in model-written Cypher)
+        # goes back to the caller as a tool error so the model can correct it. Infrastructure
+        # failures (database unavailable, ...) are not ClientErrors and still fail loudly.
+        detail = getattr(exc, "message", None) or str(exc)
+        raise ToolError(f"Query failed: {getattr(exc, 'code', 'ClientError')}: {detail}") from exc
 
 
 def cited_ids(results: list[dict]) -> set[str]:
