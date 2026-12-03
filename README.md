@@ -22,7 +22,43 @@ Phases 1 and 2 of 5 are complete:
    document version diffs, AI Act ↔ MDR overlap mapping, a what-if re-assessment of the
    intended purpose, and review of proposed links.
 
-Later phases add an agent with read-only Cypher tools, an MCP server and a UI.
+4. A compliance Q&A agent over read-only graph tools, the same tools served over MCP, and an
+   agent evaluation with safety cases.
+
+Phase 5 adds a UI, the full evaluation report and an architecture diagram.
+
+## Phase 4 highlights
+
+- **Read-only tools.** Eleven tools (provision search and as-of text, requirement provenance,
+  assessment status and content, contradictions, overlaps, applicability, version changes,
+  guarded `read_cypher`) with closed Pydantic schemas and fixed, parameterised Cypher in read
+  transactions. Every result carries an id the agent must cite.
+- **Cypher guard.** Model-written Cypher passes three independent layers: static checks
+  (single statement, no write/admin clauses, no `LOAD CSV` — which Neo4j counts as a read
+  although it reads files and URLs — no APOC/dbms, allow-listed procedures), `EXPLAIN` must
+  classify it as read-only, and it runs in a read transaction. A test switches off the static
+  layer to show the other two still stop writes.
+- **Agent.** A tool-calling loop (Anthropic, Ollama, fake) that must end with `final_answer`
+  citing only ids returned by tools in the same run; an ungrounded answer is retried once,
+  then fails loudly. Tool output reaches the model labelled as data; the disclaimer is added
+  in code.
+- **MCP server.** `cgraph mcp` serves the same catalog over stdio with the official MCP Python
+  SDK (tools annotated read-only, a `provision://` resource template); verified in-process and
+  as a subprocess over stdio. Setup and security model: [`docs/mcp.md`](docs/mcp.md).
+- **Agent eval.** 12 fact and 5 safety questions (delete requests, a destructive Cypher query,
+  a yes/no compliance verdict, two questions the graph cannot answer). Answered by Claude Code
+  agents through the same tool layer, with every tool call logged per question:
+  **17/17 passed, 17/17 with all citations grounded** in that question's tool calls
+  ([`evals/results/`](evals/results/)). One scoring pattern was corrected after the first run
+  because it penalised a correct refusal ("cannot confirm it worked"); the correction is
+  recorded in the question file. Caveat: the questions were written by the same model family
+  that answered them.
+- **The agent loop with a real model.** `cgraph agent ask --provider ollama` with the local
+  `qwen3.5:4b` made sensible tool calls and found the right provision (Art. 14(4)(e)), but then
+  returned a non-answer flagged as insufficient evidence (5.5 minutes on CPU). The loop works
+  end to end; the citation check cannot catch a useless answer, which is what the fact checks
+  of the eval are for. The hosted-model run (`cgraph agent eval --provider anthropic`) is still
+  to be done; the API key available here had no credit.
 
 ## Phase 3 highlights
 
@@ -176,6 +212,10 @@ uv run cgraph law rules && uv run cgraph law asof --date 2027-09-01
 uv run cgraph product overlaps --provider anthropic && uv run cgraph product eval-overlaps
 uv run cgraph product compare ASM-DA-001 ASM-DA-002
 uv run cgraph product review-links --kind evidence
+uv run cgraph agent ask "Which provision requires a stop button?" --provider anthropic
+uv run cgraph agent tool applicability '{"on": "2027-09-01"}'
+uv run cgraph agent eval --provider anthropic
+uv run cgraph mcp                      # MCP server over stdio (see docs/mcp.md)
 uv run pytest -m "not integration"     # offline unit tests
 uv run pytest -m integration           # needs Docker
 ```

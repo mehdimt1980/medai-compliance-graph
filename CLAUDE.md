@@ -81,7 +81,7 @@ It must read as professional engineering: clean code, tests, small commits, hone
 
 Work one phase at a time; stop and report at the end of each phase.
 
-Status (2026-12-03): Phases 1-3 done.
+Status (2026-12-03): Phases 1-4 done.
 - Phase 1: 282 requirements extracted by Claude Code agents (claude-opus-5-5, replay
   provider) because the Anthropic API key had no credit; all still `proposed`. The extraction
   gold set was drafted by Claude, so that eval carries an independence caveat.
@@ -94,6 +94,12 @@ Status (2026-12-03): Phases 1-3 done.
   verified against stored text); `law asof`; `product diff-docs`; AI Act<->MDR OVERLAPS_WITH
   (gold 10/11, negatives never reached the judge); what-if assessment ASM-DA-002 (Rule 11,
   MDR Art. 2(12)); `product review-links`.
+- Phase 4: tools/catalog.py (11 read-only tools, closed schemas, citable ids) + tools/guard.py
+  (static checks, EXPLAIN query_type == "r", read transaction; LOAD CSV counts as read in
+  Neo4j, so it is blocked statically); agent.py (final_answer must cite ids returned by tools;
+  one retry, then AgentError); mcp_server.py (MCP SDK 2.x low-level Server; `cgraph mcp`);
+  agent eval 17/17 by Claude Code agents via `cgraph agent tool --session` (tool_log.jsonl
+  for grounding). Never show evals/gold/agent_questions.json to an answering agent.
 - Known weaknesses: retrieval misses (Art. 14(4)(d) evidence, P07 overlap pair); changed
   sections of superseded documents are only judged if retrieval surfaced them; conditional
   obligations ("SMEs that opt ... shall") are not modelled; MDR application dates (Art. 123)
@@ -119,8 +125,11 @@ src/compliance_graph/
   legal/           curated application rules, verified against stored text
   versions.py      diffs between text versions (why: amendment markers)
   tasks.py         generic validated LLM task runner (cache, export, replay check)
+  tools/           read-only tool catalog + Cypher guard (shared by agent and MCP)
+  agent.py         tool-calling compliance agent with grounded final answers
+  mcp_server.py    MCP server over the tool catalog
   cli.py           Typer CLI `cgraph`; cli_product.py `cgraph product ...`, cli_law.py
-                   `cgraph law ...` (versions, rules, asof)
+                   `cgraph law ...`, cli_agent.py `cgraph agent ...`; `cgraph mcp`
 data/raw/          raw Cellar downloads (git-ignored)
 data/processed/    parsed regulations as versioned JSON (committed; graph rebuilds offline)
 evals/gold/        hand-written gold requirements + matching calibration pairs
@@ -165,6 +174,9 @@ uv run cgraph law versions -r ai_act && uv run cgraph law rules
 uv run cgraph law asof --date 2027-09-01
 uv run cgraph product overlaps && uv run cgraph product eval-overlaps
 uv run cgraph product compare ASM-DA-001 ASM-DA-002 && uv run cgraph product review-links
+uv run cgraph agent ask "..." --provider anthropic   # or: agent tool NAME 'JSON' --session ID
+uv run cgraph agent eval --provider anthropic        # or --answers FILE --answers-model M
+uv run cgraph mcp                                    # MCP server (stdio)
 uv run pytest -m "not integration"        # fast, offline
 uv run pytest -m integration              # needs Docker
 ```
