@@ -31,6 +31,13 @@ CheckOpt = Annotated[
 ]
 SourceOpt = Annotated[str, typer.Option(help="Provider name recorded for replayed answers")]
 ModelOpt = Annotated[str | None, typer.Option(help="Model that produced the replayed answers")]
+StoreOpt = Annotated[
+    bool,
+    typer.Option(
+        help="Store the judgements in Neo4j; --no-store only writes the run record (e.g. to "
+        "evaluate another judge without mixing its links into the graph)"
+    ),
+]
 
 
 def _settings():
@@ -129,7 +136,7 @@ def _run_judging(
     check: Path | None,
     answers_source: str,
     answers_model: str | None,
-    store: Callable[[Any, list], dict],
+    store: Callable[[Any, list], dict] | None,
 ) -> None:
     from compliance_graph import prompts
     from compliance_graph.evidence.judging import RunInfo
@@ -192,7 +199,7 @@ def _run_judging(
     }
     path = out_dir / f"{run.run_id}__{llm.model.replace('/', '_').replace(':', '_')}.json"
     path.write_text(json.dumps(record, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    stats = store(run, outcomes)
+    stats = store(run, outcomes) if store is not None else {"stored": "no (--no-store)"}
     failed = [o for o in outcomes if o.error]
     first_ok = sum(o.first_attempt_valid for o in outcomes)
     typer.echo(
@@ -214,6 +221,7 @@ def link_evidence(
     check: CheckOpt = None,
     answers_source: SourceOpt = "claude-code-agent",
     answers_model: ModelOpt = None,
+    store: StoreOpt = True,
 ) -> None:
     """Propose EVIDENCES links: vector candidates, then an LLM judgement per requirement."""
     from compliance_graph.evidence.candidates import evidence_candidates
@@ -243,8 +251,14 @@ def link_evidence(
             check=check,
             answers_source=answers_source,
             answers_model=answers_model,
-            store=lambda run, outcomes: store_evidence(
-                driver, db, run, outcomes, evidence_links(candidates, outcomes)
+            store=(
+                (
+                    lambda run, outcomes: store_evidence(
+                        driver, db, run, outcomes, evidence_links(candidates, outcomes)
+                    )
+                )
+                if store
+                else None
             ),
         )
 
@@ -423,6 +437,7 @@ def find_contradictions(
     check: CheckOpt = None,
     answers_source: SourceOpt = "claude-code-agent",
     answers_model: ModelOpt = None,
+    store: StoreOpt = True,
 ) -> None:
     """Check pairs of similar sections from different current documents for contradictions."""
     from compliance_graph.evidence.candidates import contradiction_candidates
@@ -449,7 +464,11 @@ def find_contradictions(
             check=check,
             answers_source=answers_source,
             answers_model=answers_model,
-            store=lambda run, outcomes: store_contradictions(driver, db, run, outcomes),
+            store=(
+                (lambda run, outcomes: store_contradictions(driver, db, run, outcomes))
+                if store
+                else None
+            ),
         )
 
 
@@ -506,29 +525,98 @@ def gap_report(
 
 
 @product_app.command("eval")
-def eval_planted() -> None:
-    """Score the gap analysis against the planted answer key (synthetic file only)."""
-    from compliance_graph.analysis.gaps import contradictions, requirement_statuses
+def eval_planted(
+    evidence_run: Annotated[
+        Path | None,
+        typer.Option(help="Score this evidence run record (e.g. one made with --no-store)"),
+    ] = None,
+    contradiction_run: Annotated[
+        Path | None, typer.Option(help="Contradiction run record to score with it")
+    ] = None,
+    k: Annotated[int, typer.Option(help="k used for the evidence run")] = 8,
+) -> None:
+    """Score the gap analysis against the planted answer key (synthetic file only).
+
+    By default the stored graph evidence is scored. With --evidence-run and
+    --contradiction-run, another judge's run records are scored offline instead, under the
+    same status rules, without touching the stored evidence.
+    """
+    from compliance_graph.analysis.gaps import Contradiction, contradictions, requirement_statuses
     from compliance_graph.evaluation.planted import (
+        SectionInfo,
         evaluate,
         load_answer_key,
         render_planted_report,
+        statuses_from_judgements,
     )
+    from compliance_graph.evidence.candidates import evidence_candidates
     from compliance_graph.extraction.extractor import git_rev
     from compliance_graph.graph.db import open_driver
 
+    if (evidence_run is None) != (contradiction_run is None):
+        raise typer.BadParameter("Give both --evidence-run and --contradiction-run, or neither.")
     settings = _settings()
     key = load_answer_key(settings.evals_dir / "planted" / "answer_key.json")
     with open_driver(settings) as driver:
         db = settings.neo4j_database
         statuses = requirement_statuses(driver, db, settings.assessment_id)
-        found = contradictions(driver, db, key.product)
-        models = _judging_models(driver, db)
+        if evidence_run is None:
+            found = contradictions(driver, db, key.product)
+            models = _judging_models(driver, db)
+        else:
+            ev = json.loads(evidence_run.read_text(encoding="utf-8"))
+            co = json.loads(contradiction_run.read_text(encoding="utf-8"))  # type: ignore[union-attr]
+            candidates = {
+                c.uid: [x.id for x in c.sections]
+                for c in evidence_candidates(driver, db, settings.assessment_id, k)
+            }
+            records, _, _ = driver.execute_query(
+                """
+                MATCH (d:Document)-[:HAS_SECTION]->(s:Section)
+                OPTIONAL MATCH (newer:Document)-[:SUPERSEDES]->(d)
+                RETURN s.id AS id, s.label AS label, s.heading AS heading,
+                       s.doc_key AS doc_key, s.text_sha256 AS text_sha256,
+                       d.valid_to IS NULL AS current, newer.id AS superseded_by
+                """,
+                database_=db,
+            )
+            sections = {r["id"]: SectionInfo(**dict(r)) for r in records}
+            outcomes = {o["key"]: o["value"] for o in ev["outcomes"]}
+            statuses = statuses_from_judgements(statuses, outcomes, candidates, sections)
+            found = []
+            for o in co["outcomes"]:
+                if o["value"] and o["value"]["contradicts"]:
+                    a, b = o["key"].split("|")
+                    found.append(
+                        Contradiction(
+                            a=a,
+                            a_label=sections[a].label,
+                            b=b,
+                            b_label=sections[b].label,
+                            quote_a=o["value"]["quote_a"],
+                            quote_b=o["value"]["quote_b"],
+                            rationale=o["value"]["rationale"],
+                            status="proposed",
+                            model=co["model"],
+                        )
+                    )
+            models = [
+                f"evidence: {ev['provider']}:{ev['model']} (run {ev['run_id']}, not stored)",
+                f"contradiction: {co['provider']}:{co['model']} (run {co['run_id']}, not stored)",
+            ]
     result = evaluate(key, statuses, found)
     stamp = datetime.now(UTC).strftime("%Y-%m-%d_%H%M")
     out_dir = settings.evals_dir / "results"
     out_dir.mkdir(parents=True, exist_ok=True)
-    base = out_dir / f"{stamp}_planted_gaps"
+    suffix = (
+        ""
+        if evidence_run is None
+        else "_"
+        + json.loads(evidence_run.read_text(encoding="utf-8"))["model"]
+        .replace("/", "_")
+        .replace(":", "_")
+    )
+    base = out_dir / f"{stamp}_planted_gaps{suffix}"
     base.with_suffix(".md").write_text(
         render_planted_report(result, models, git_rev()), encoding="utf-8"
     )

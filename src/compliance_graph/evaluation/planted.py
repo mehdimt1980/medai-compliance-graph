@@ -144,6 +144,76 @@ def evaluate(
     )
 
 
+class SectionInfo(BaseModel):
+    id: str
+    label: str
+    heading: str
+    doc_key: str
+    text_sha256: str
+    current: bool
+    superseded_by: str | None
+
+
+def statuses_from_judgements(
+    base: list[RequirementStatus],
+    evidence_outcomes: dict[str, dict | None],
+    candidate_sections: dict[str, list[str]],
+    sections: dict[str, SectionInfo],
+) -> list[RequirementStatus]:
+    """Statuses from one judge's evidence run, without reading or writing graph evidence.
+
+    ``evidence_outcomes`` maps requirement uid -> the judge's answer (``{"judgements": [...]}``)
+    or None if it failed; ``candidate_sections`` maps uid -> section ids in label order (S1..).
+    Links carry over to identical text in other versions of the same document, as in the
+    stored path, so both judges are scored under the same rules.
+    """
+    from compliance_graph.analysis.gaps import EvidenceRef, classify
+
+    out = []
+    for s in base:
+        answer = evidence_outcomes.get(s.uid)
+        judged = answer is not None
+        linked: dict[str, tuple[str, str | None]] = {}
+        for j in (answer or {}).get("judgements", []):
+            if j["verdict"] == "none":
+                continue
+            index = int(j["section"][1:]) - 1
+            section_id = candidate_sections[s.uid][index]
+            linked[section_id] = (j["verdict"], j.get("quote"))
+            origin = sections[section_id]
+            for other in sections.values():
+                if (
+                    other.id != origin.id
+                    and other.doc_key == origin.doc_key
+                    and other.text_sha256 == origin.text_sha256
+                ):
+                    linked.setdefault(other.id, (j["verdict"], j.get("quote")))
+        evidence = [
+            EvidenceRef(
+                section=sid,
+                label=sections[sid].label,
+                heading=sections[sid].heading,
+                strength=strength,
+                quote=quote,
+                rationale=None,
+                status="proposed",
+                current=sections[sid].current,
+                superseded_by=sections[sid].superseded_by,
+            )
+            for sid, (strength, quote) in linked.items()
+        ]
+        out.append(
+            s.model_copy(
+                update={
+                    "judged": judged,
+                    "evidence": evidence,
+                    "status": classify(judged, evidence, s.applicable),
+                }
+            )
+        )
+    return out
+
+
 def _rate(results: list[EntryResult], kind: str, strict: bool = False) -> str:
     subset = [r for r in results if r.kind == kind]
     if not subset:

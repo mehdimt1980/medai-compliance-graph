@@ -270,3 +270,53 @@ def test_fusion_ranks_by_both_lists_and_prefers_current_duplicates() -> None:
     fused = _fuse([[old, other], [new]], k=5)
     assert [row["id"] for row, _ in fused] == ["R@1.1#1", "X@1.0#1"]
     assert _fuse([[old, other], [new]], k=1)[0][0]["id"] == "R@1.1#1"
+
+
+def test_statuses_from_judgements_maps_labels_and_carries_identical_text() -> None:
+    from compliance_graph.evaluation.planted import SectionInfo, statuses_from_judgements
+
+    sections = {
+        "R@1.1#1": SectionInfo(
+            id="R@1.1#1",
+            label="R v1.1 §1",
+            heading="h",
+            doc_key="R",
+            text_sha256="same",
+            current=True,
+            superseded_by=None,
+        ),
+        "R@1.0#1": SectionInfo(
+            id="R@1.0#1",
+            label="R v1.0 §1",
+            heading="h",
+            doc_key="R",
+            text_sha256="same",
+            current=False,
+            superseded_by="R@1.1",
+        ),
+        "R@1.0#6": SectionInfo(
+            id="R@1.0#6",
+            label="R v1.0 §6",
+            heading="h",
+            doc_key="R",
+            text_sha256="old",
+            current=False,
+            superseded_by="R@1.1",
+        ),
+    }
+    base = [
+        status("a", "art_9.par_1", "q", "gap"),
+        status("b", "art_9.par_2.pt_c", "q", "gap"),
+        status("c", "art_12.par_1", "q", "gap"),
+    ]
+    outcomes = {
+        "a": {"judgements": [{"section": "S2", "verdict": "full", "quote": "x"}]},
+        "b": {"judgements": [{"section": "S1", "verdict": "full", "quote": "y"}]},
+        "c": None,  # the judge failed on this one
+    }
+    candidates = {"a": ["R@1.0#6", "R@1.1#1"], "b": ["R@1.0#6"], "c": []}
+    result = {s.uid: s for s in statuses_from_judgements(base, outcomes, candidates, sections)}
+    assert result["a"].status == "covered"
+    assert {e.section for e in result["a"].evidence} == {"R@1.1#1", "R@1.0#1"}  # carried over
+    assert result["b"].status == "outdated"
+    assert result["c"].status == "not_assessed"
