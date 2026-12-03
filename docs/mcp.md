@@ -34,6 +34,7 @@ Claude Desktop or another client (`mcpServers` configuration):
 | Tool | What it returns |
 |---|---|
 | `search_provisions` | Full-text search over the current AI Act and MDR provision texts |
+| `semantic_search` | Requirements and technical-file sections by meaning (embeddings + full text), each with its provision, evidence and overlaps; needs `uv sync --extra embeddings` except in `fulltext` mode |
 | `get_provision` | One provision, current or as in force on a date, with source and amendment markers |
 | `list_requirements` | Extracted requirements by regulation, provision prefix and actor |
 | `get_requirement` | Provenance of one requirement (quote, text version, actor basis, producer, review) |

@@ -10,7 +10,7 @@ A knowledge-graph copilot for checking a medical AI product against the **EU AI 
 
 ## Status
 
-Phases 1 and 2 of 5 are complete:
+Phases 1 to 4 of 5 are complete:
 
 1. Regulation ingestion from official EU sources into Neo4j, LLM requirement extraction with
    provenance, a human review CLI and an extraction evaluation.
@@ -22,22 +22,45 @@ Phases 1 and 2 of 5 are complete:
    document version diffs, AI Act ↔ MDR overlap mapping, a what-if re-assessment of the
    intended purpose, and review of proposed links.
 
-4. A compliance Q&A agent over read-only graph tools, the same tools served over MCP, and an
-   agent evaluation with safety cases.
+4. A compliance Q&A agent over read-only graph tools (including graph-aware semantic search),
+   the same tools served over MCP, an agent evaluation with safety cases and a retrieval
+   evaluation.
 
 Phase 5 adds a UI, the full evaluation report and an architecture diagram.
 
 ## Phase 4 highlights
 
-- **Read-only tools.** Eleven tools (provision search and as-of text, requirement provenance,
-  assessment status and content, contradictions, overlaps, applicability, version changes,
-  guarded `read_cypher`) with closed Pydantic schemas and fixed, parameterised Cypher in read
+- **Read-only tools.** Twelve tools (provision search and as-of text, semantic search,
+  requirement provenance, assessment status and content, contradictions, overlaps,
+  applicability, version changes, guarded `read_cypher`) with closed Pydantic schemas and fixed, parameterised Cypher in read
   transactions. Every result carries an id the agent must cite.
 - **Cypher guard.** Model-written Cypher passes three independent layers: static checks
   (single statement, no write/admin clauses, no `LOAD CSV` — which Neo4j counts as a read
   although it reads files and URLs — no APOC/dbms, allow-listed procedures), `EXPLAIN` must
   classify it as read-only, and it runs in a read transaction. A test switches off the static
   layer to show the other two still stop writes.
+- **Graph-aware retrieval (GraphRAG).** `semantic_search` runs vector search (e5 embeddings in
+  Neo4j vector indexes) and BM25 full-text search over requirements and technical-file
+  sections, fuses them with reciprocal-rank fusion, and returns each hit with its graph
+  neighbourhood: a requirement with its quoted provision and text version, the sections
+  proposed as evidence and the overlapping requirements of the other regulation; a section
+  with its document version (or what superseded it) and the requirements it evidences.
+  Identical text in several document versions is one hit. This is retrieval plus a one-hop
+  neighbourhood, not community summaries. On 16 paraphrased questions
+  ([`evals/results/`](evals/results/), `cgraph agent eval-retrieval`):
+
+  | Method | Requirement targets: hit@10 / MRR | Section targets: hit@10 / MRR |
+  |---|---:|---:|
+  | `search_provisions` (full text over provisions, before) | 6/10 / 0.35 | – |
+  | `semantic_search`, full text only | 7/10 / 0.42 | 4/6 / 0.44 |
+  | `semantic_search`, embeddings only | 9/10 / 0.42 | 6/6 / **0.88** |
+  | `semantic_search`, hybrid (default) | **9/10 / 0.55** | 6/6 / 0.73 |
+
+  Hybrid helps on requirements; on sections the full-text side adds noise and embeddings alone
+  rank better. One question ("doctors must not trust the generated text blindly", target
+  Art. 14(4)(b) automation bias) was missed by every method. Caveat: the questions were
+  written by the author of the tool, before the run; 16 questions is a smoke test. The agent
+  eval below ran before this tool existed.
 - **Agent.** A tool-calling loop (Anthropic, Ollama, fake) that must end with `final_answer`
   citing only ids returned by tools in the same run; an ungrounded answer is retried once,
   then fails loudly. Tool output reaches the model labelled as data; the disclaimer is added

@@ -94,12 +94,17 @@ Status (2026-12-03): Phases 1-4 done.
   verified against stored text); `law asof`; `product diff-docs`; AI Act<->MDR OVERLAPS_WITH
   (gold 10/11, negatives never reached the judge); what-if assessment ASM-DA-002 (Rule 11,
   MDR Art. 2(12)); `product review-links`.
-- Phase 4: tools/catalog.py (11 read-only tools, closed schemas, citable ids) + tools/guard.py
+- Phase 4: tools/catalog.py (12 read-only tools, closed schemas, citable ids) + tools/guard.py
   (static checks, EXPLAIN query_type == "r", read transaction; LOAD CSV counts as read in
   Neo4j, so it is blocked statically); agent.py (final_answer must cite ids returned by tools;
   one retry, then AgentError); mcp_server.py (MCP SDK 2.x low-level Server; `cgraph mcp`);
   agent eval 17/17 by Claude Code agents via `cgraph agent tool --session` (tool_log.jsonl
   for grounding). Never show evals/gold/agent_questions.json to an answering agent.
+- GraphRAG: `semantic_search` tool (vector + full text over requirements and sections, RRF,
+  one-hop graph neighbourhood; `both` scope interleaves the two kinds). Retrieval eval
+  (evals/gold/retrieval_questions.json, 16 questions by the tool's author): requirements
+  hit@10 9/10 hybrid vs 6/10 search_provisions (MRR 0.55 vs 0.35); sections vector-only MRR
+  0.88 > hybrid 0.73. Agent evals predate the tool.
 - Independent checks with OpenAI gpt-6-luna (provider "openai"; JSON via Chat Completions,
   tools via the Responses API): extraction F1 0.89/0.86 (semantic/quote); agent eval 15, 16,
   14 of 17 (S05 answered from memory in 2 of 4 runs); planted gaps judged offline with
@@ -181,6 +186,7 @@ uv run cgraph product overlaps && uv run cgraph product eval-overlaps
 uv run cgraph product compare ASM-DA-001 ASM-DA-002 && uv run cgraph product review-links
 uv run cgraph agent ask "..." --provider anthropic   # or: agent tool NAME 'JSON' --session ID
 uv run cgraph agent eval --provider anthropic        # or --answers FILE --answers-model M
+uv run cgraph agent eval-retrieval                   # semantic_search vs full text, no LLM
 uv run cgraph mcp                                    # MCP server (stdio)
 uv run pytest -m "not integration"        # fast, offline
 uv run pytest -m integration              # needs Docker
