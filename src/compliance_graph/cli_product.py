@@ -46,6 +46,14 @@ def _settings():
     return get_settings()
 
 
+def _allow_real(settings) -> bool:
+    """Real documents and assessments only from data/private/ or outside the repository."""
+    from compliance_graph.config import PROJECT_ROOT
+    from compliance_graph.product.documents import real_documents_allowed
+
+    return real_documents_allowed(settings.product_dir, PROJECT_ROOT)
+
+
 def _versions(settings) -> dict:
     from compliance_graph import ingest
     from compliance_graph.sources.registry import get_spec
@@ -66,14 +74,16 @@ def load() -> None:
     from compliance_graph.graph.db import open_driver
     from compliance_graph.graph.product_load import load_technical_file as store
     from compliance_graph.product.assessment import load_assessment, resolve, store_assessment
-    from compliance_graph.product.documents import load_technical_file
+    from compliance_graph.product.documents import load_technical_file, real_documents_allowed
 
     settings = _settings()
-    docs = load_technical_file(settings.product_dir, PROJECT_ROOT)
+    allow_real = real_documents_allowed(settings.product_dir, PROJECT_ROOT)
+    docs = load_technical_file(settings.product_dir, PROJECT_ROOT, allow_real)
     section_ids = {s.id for d in docs for s in d.sections}
     versions = _versions(settings)
     assessments = [
-        load_assessment(p) for p in sorted(settings.product_dir.glob("assessment*.json"))
+        load_assessment(p, allow_real)
+        for p in sorted(settings.product_dir.glob("assessment*.json"))
     ]
     resolved = [(a, *resolve(a, versions, section_ids)) for a in assessments]
     with open_driver(settings) as driver:
@@ -100,7 +110,11 @@ def compare(
 
     settings = _settings()
     by_id = {
-        x.id: x for x in (load_assessment(p) for p in settings.product_dir.glob("assessment*.json"))
+        x.id: x
+        for x in (
+            load_assessment(p, _allow_real(settings))
+            for p in settings.product_dir.glob("assessment*.json")
+        )
     }
     with open_driver(settings) as driver:
         result = compare_assessments(driver, settings.neo4j_database, by_id[a], by_id[b])
@@ -389,7 +403,7 @@ def diff_docs(
     versions = sorted(
         (
             d
-            for d in load_technical_file(settings.product_dir, PROJECT_ROOT)
+            for d in load_technical_file(settings.product_dir, PROJECT_ROOT, _allow_real(settings))
             if d.doc_key == doc_key
         ),
         key=lambda d: d.valid_from,
@@ -488,6 +502,119 @@ def _judging_models(driver, database: str) -> list[str]:
     return [r["m"] for r in records]
 
 
+@product_app.command("import")
+def import_document(
+    source: Annotated[Path, typer.Argument(help=".docx, .pdf, .md or .txt file", exists=True)],
+    product: Annotated[str, typer.Option(help="Product name (one technical file per product)")],
+    doc_key: Annotated[str, typer.Option(help="Stable document key, e.g. QM-RMF-001")],
+    version: Annotated[str, typer.Option(help="Document version, e.g. 2.1")],
+    valid_from: Annotated[str, typer.Option(help="ISO date the version took effect")],
+    doc_type: Annotated[str, typer.Option(help="e.g. risk_management, ifu, architecture")] = (
+        "other"
+    ),
+    title: Annotated[str | None, typer.Option(help="Defaults to the document's title")] = None,
+    supersedes: Annotated[str | None, typer.Option(help="Version this one replaces")] = None,
+    change_note: Annotated[str | None, typer.Option(help="What changed")] = None,
+    out_dir: Annotated[
+        Path | None, typer.Option(help="Default: data/private/<product> (git-ignored)")
+    ] = None,
+    force: Annotated[bool, typer.Option(help="Overwrite an existing import")] = False,
+) -> None:
+    """Import a real technical-file document into the document format (text unchanged, split
+    at headings, with source locations). Load it with CGRAPH_PRODUCT_DIR=<out dir> product load."""
+    import re
+    from datetime import date
+
+    from rich.console import Console
+    from rich.table import Table
+
+    from compliance_graph.config import PROJECT_ROOT
+    from compliance_graph.product.documents import parse_document, real_documents_allowed
+    from compliance_graph.product.importers import (
+        DocumentImportError,
+        DocumentMeta,
+        read_document,
+        section_summary,
+        to_markdown,
+    )
+
+    slug = re.sub(r"[^a-z0-9]+", "-", product.lower()).strip("-") or "product"
+    target_dir = out_dir or PROJECT_ROOT / "data" / "private" / slug
+    if not real_documents_allowed(target_dir, PROJECT_ROOT):
+        raise typer.BadParameter(
+            f"{target_dir} is inside the repository; real documents go to data/private/ "
+            "(git-ignored) or a folder outside it."
+        )
+    meta = DocumentMeta(
+        product=product,
+        doc_key=doc_key,
+        title=title,
+        doc_type=doc_type,
+        version=version,
+        valid_from=date.fromisoformat(valid_from),
+        supersedes=supersedes,
+        change_note=change_note,
+    )
+    try:
+        doc = read_document(source)
+        text = to_markdown(source, doc, meta)
+    except DocumentImportError as exc:
+        typer.echo(f"Import failed: {exc}", err=True)
+        raise typer.Exit(1) from exc
+    target = target_dir / f"{doc_key}_v{version}.md"
+    if target.exists() and not force:
+        raise typer.BadParameter(f"{target} exists; use --force to overwrite.")
+    target_dir.mkdir(parents=True, exist_ok=True)
+    target.write_text(text, encoding="utf-8")
+    parsed = parse_document(target, allow_real=True)  # the loader must accept what we wrote
+
+    table = Table(
+        title=f"{parsed.id}: {parsed.title} ({doc.kind}, {len(parsed.sections)} sections)"
+    )
+    for col in ("§", "Heading", "Chars", "Source"):
+        table.add_column(col)
+    for section, (heading, chars, location) in zip(
+        parsed.sections, section_summary(doc), strict=True
+    ):
+        table.add_row(section.number, heading[:70], str(chars), location)
+    Console().print(table)
+    if doc.dropped:
+        shown = "; ".join(sorted(set(doc.dropped))[:5])
+        typer.echo(f"Left out as header/footer ({len(doc.dropped)} lines): {shown}")
+    typer.echo(f"-> {target}")
+    typer.echo(
+        "Check the sections above against the source. Then: "
+        f"CGRAPH_PRODUCT_DIR={target_dir} uv run cgraph product load"
+    )
+
+
+@product_app.command("eval-import")
+def eval_import(
+    keep: Annotated[Path | None, typer.Option(help="Keep the rendered .docx/.pdf here")] = None,
+) -> None:
+    """Round-trip the synthetic technical file through Word and PDF and import it again."""
+    import tempfile
+
+    from compliance_graph.config import PROJECT_ROOT
+    from compliance_graph.evaluation.import_roundtrip import render, run
+    from compliance_graph.extraction.extractor import git_rev
+    from compliance_graph.product.documents import load_technical_file
+
+    settings = _settings()
+    docs = load_technical_file(settings.product_dir, PROJECT_ROOT)
+    with tempfile.TemporaryDirectory() as tmp:
+        results = run(docs, keep or Path(tmp))
+    stamp = datetime.now(UTC).strftime("%Y-%m-%d_%H%M")
+    out = settings.evals_dir / "results" / f"{stamp}_import.md"
+    out.write_text(render(results, git_rev()), encoding="utf-8")
+    for fmt in ("docx", "pdf"):
+        rs = [r for r in results if r.format == fmt]
+        if rs:
+            n = sum(r.expected for r in rs)
+            typer.echo(f"{fmt}: {sum(r.texts_identical for r in rs)}/{n} section texts identical")
+    typer.echo(f"-> {out.relative_to(settings.data_dir.parent)}")
+
+
 @product_app.command("export-matrix")
 def export_matrix(
     assessment: Annotated[str | None, typer.Option(help="Assessment id")] = None,
@@ -538,7 +665,7 @@ def gap_report(
     from compliance_graph.product.assessment import load_assessment
 
     settings = _settings()
-    assessment = load_assessment(settings.product_dir / "assessment.json")
+    assessment = load_assessment(settings.product_dir / "assessment.json", _allow_real(settings))
     with open_driver(settings) as driver:
         db = settings.neo4j_database
         day = date.fromisoformat(as_of) if as_of else None

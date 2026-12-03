@@ -100,7 +100,8 @@ def requirement_statuses(
         MATCH (r)-[:QUOTES]->(q:Provision)
         OPTIONAL MATCH (run:JudgingRun)-[:JUDGED {ok: true}]->(r)
         WITH a, scope, unit, r, q, count(run) > 0 AS judged
-        OPTIONAL MATCH (d:Document)-[:HAS_SECTION]->(s:Section)-[e:EVIDENCES]->(r)
+        OPTIONAL MATCH (a)-[:ABOUT]->(:Product)-[:DOCUMENTED_BY]->(d:Document)
+                       -[:HAS_SECTION]->(s:Section)-[e:EVIDENCES]->(r)
         WHERE $day IS NULL OR d.valid_from <= $day
         OPTIONAL MATCH (newer:Document)-[:SUPERSEDES]->(d)
         WHERE $day IS NULL OR newer.valid_from <= $day

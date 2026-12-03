@@ -51,10 +51,15 @@ class Assessment(BaseModel):
     scope: dict[RegulationKey, list[str]]
 
 
-def load_assessment(path: Path) -> Assessment:
+def load_assessment(path: Path, allow_real: bool = False) -> Assessment:
+    """``allow_real``: accept an assessment of a real product (only from data/private/ or a
+    folder outside the repository, see documents.real_documents_allowed)."""
     assessment = Assessment.model_validate(json.loads(path.read_text(encoding="utf-8")))
-    if not assessment.synthetic:
-        raise AssessmentError("Only synthetic assessments are allowed in this repository.")
+    if not assessment.synthetic and not allow_real:
+        raise AssessmentError(
+            f"{path.name}: an assessment of a real product; keep it in data/private/ or a "
+            "folder outside the repository"
+        )
     return assessment
 
 

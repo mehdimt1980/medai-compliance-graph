@@ -131,10 +131,11 @@ def _details(driver: Driver, db: str, uids: list[str]) -> dict[str, dict[str, An
 def _evidence_rows(driver: Driver, db: str, assessment: str, day: date) -> list[EvidenceRow]:
     records, _, _ = driver.execute_query(
         """
-        MATCH (:Assessment {id: $assessment})-[:IN_SCOPE]->(:Provision)-[:STATES]->(r)
+        MATCH (a:Assessment {id: $assessment})-[:IN_SCOPE]->(:Provision)-[:STATES]->(r)
               -[:QUOTES]->(q:Provision)
         WHERE r.review_status IN ['proposed', 'accepted']
-        MATCH (d:Document)-[:HAS_SECTION]->(s:Section)-[e:EVIDENCES]->(r)
+        MATCH (a)-[:ABOUT]->(:Product)-[:DOCUMENTED_BY]->(d:Document)-[:HAS_SECTION]->(s:Section)
+              -[e:EVIDENCES]->(r)
         WHERE d.valid_from <= $day
         RETURN r.uid AS requirement_id, q.regulation + ' ' + q.path AS provision,
                s.id AS section_id, s.label + ' ' + s.heading AS section,

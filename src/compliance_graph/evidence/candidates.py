@@ -171,8 +171,10 @@ def evidence_candidates(
         database_=database,
         routing_="r",
     )
+    # Only sections of the assessed product: another product's file is never evidence here.
     section_fields = """
-        MATCH (d:Document)-[:HAS_SECTION]->(node)
+        MATCH (:Assessment {id: $assessment})-[:ABOUT]->(:Product)-[:DOCUMENTED_BY]->
+              (d:Document)-[:HAS_SECTION]->(node)
         RETURN node.id AS id, node.label AS label, node.heading AS heading, node.text AS text,
                node.text_sha256 AS sha, d.valid_to IS NULL AS current, score
         ORDER BY score DESC
@@ -186,6 +188,7 @@ def evidence_candidates(
             uid=req["uid"],
             index=SECTION_INDEX,
             fetch=fetch,
+            assessment=assessment,
             database_=database,
             routing_="r",
         )
@@ -198,6 +201,7 @@ def evidence_candidates(
                 index=FULLTEXT_INDEX,
                 query=query,
                 fetch=fetch,
+                assessment=assessment,
                 database_=database,
                 routing_="r",
             )
@@ -216,12 +220,14 @@ def evidence_candidates(
 def contradiction_candidates(
     driver: Driver, database: str, per_section: int, min_score: float
 ) -> list[SectionPair]:
-    """Pairs of similar sections from different current documents (each pair once)."""
+    """Pairs of similar sections from different current documents of the same product (each
+    pair once)."""
     records, _, _ = driver.execute_query(
         """
-        MATCH (d:Document)-[:HAS_SECTION]->(s:Section) WHERE d.valid_to IS NULL
+        MATCH (p:Product)-[:DOCUMENTED_BY]->(d:Document)-[:HAS_SECTION]->(s:Section)
+        WHERE d.valid_to IS NULL
         CALL db.index.vector.queryNodes($index, $fetch, s.embedding) YIELD node, score
-        MATCH (d2:Document)-[:HAS_SECTION]->(node)
+        MATCH (p)-[:DOCUMENTED_BY]->(d2:Document)-[:HAS_SECTION]->(node)
         WHERE d2.valid_to IS NULL AND d2.doc_key <> d.doc_key AND score >= $min_score
         WITH s, node, score ORDER BY score DESC
         WITH s, collect({node: node, score: score})[..$per_section] AS top

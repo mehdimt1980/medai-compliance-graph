@@ -25,7 +25,8 @@ def load_technical_file(driver: Driver, database: str, docs: list[ProductDocumen
                 "change_note": d.change_note,
                 "source_path": d.source_path,
                 "sha256": d.sha256,
-                "synthetic": True,
+                "synthetic": d.synthetic,
+                **{f"import_{k}": v for k, v in d.provenance.items()},
             },
             "sections": [
                 {
@@ -39,6 +40,7 @@ def load_technical_file(driver: Driver, database: str, docs: list[ProductDocumen
                         "text_sha256": s.text_sha256,
                         "doc_key": d.doc_key,
                         "version": d.version,
+                        "source_location": s.source_location,
                     },
                 }
                 for i, s in enumerate(d.sections)
@@ -48,15 +50,38 @@ def load_technical_file(driver: Driver, database: str, docs: list[ProductDocumen
     ]
     supersedes = [{"new": d.id, "old": f"{d.doc_key}@{d.supersedes}"} for d in docs if d.supersedes]
     with driver.session(database=database) as session:
-        session.execute_write(_write, docs[0].product, rows, supersedes, now)
+        session.execute_write(
+            _write, docs[0].product, all(d.synthetic for d in docs), rows, supersedes, now
+        )
     return {"documents": len(rows), "sections": sum(len(r["sections"]) for r in rows)}
 
 
-def _write(tx: Any, product: str, rows: list[dict], supersedes: list[dict], now: str) -> None:
+class ProductLoadError(ValueError):
+    """The documents clash with another product's documents in the graph."""
+
+
+def _write(
+    tx: Any, product: str, synthetic: bool, rows: list[dict], supersedes: list[dict], now: str
+) -> None:
+    clashes = tx.run(
+        """
+        UNWIND $ids AS id
+        MATCH (other:Product)-[:DOCUMENTED_BY]->(d:Document {id: id})
+        WHERE other.name <> $product
+        RETURN d.id AS id, other.name AS product
+        """,
+        ids=[r["id"] for r in rows],
+        product=product,
+    ).data()
+    if clashes:
+        # Document and section ids are <doc_key>@<version>; two products must not share them.
+        found = ", ".join(f"{c['id']} ({c['product']})" for c in clashes)
+        raise ProductLoadError(f"Document ids already used by another product: {found}")
     tx.run(
         """
         MERGE (p:Product {name: $product})
-          ON CREATE SET p.recorded_at = $now, p.synthetic = true
+          ON CREATE SET p.recorded_at = $now
+        SET p.synthetic = $synthetic
         WITH p
         UNWIND $rows AS row
         MERGE (d:Document {id: row.id})
@@ -72,6 +97,7 @@ def _write(tx: Any, product: str, rows: list[dict], supersedes: list[dict], now:
         SET r.order = s.order
         """,
         product=product,
+        synthetic=synthetic,
         rows=rows,
         now=now,
     ).consume()

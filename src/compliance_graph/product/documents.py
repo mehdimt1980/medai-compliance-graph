@@ -16,7 +16,12 @@ Format::
     ## 1. Section heading
     Section text ...
 
-Every document must declare ``synthetic: true`` (no real product data in this repository).
+Documents in this repository must declare ``synthetic: true``. Real documents (imported with
+``cgraph product import``, ``synthetic: false``) are accepted only from a folder outside the
+repository or under the git-ignored ``data/private/`` (see ``real_documents_allowed``). Imported
+documents also carry ``source_file``, ``source_sha256``, ``imported_with`` and ``imported_at``,
+and a ``<!-- source: p. 3 – p. 4 -->`` line under each heading with the section's location in
+the source file.
 """
 
 from __future__ import annotations
@@ -32,6 +37,8 @@ from compliance_graph.parsing.model import sha256_text
 from compliance_graph.parsing.text import normalize
 
 _HEADING = re.compile(r"^## (\d+)\.\s+(.+)$")
+_SOURCE = re.compile(r"^<!-- source: (.+) -->$")
+_PROVENANCE = ("source_file", "source_sha256", "imported_with", "imported_at")
 _REQUIRED = ("product", "doc_key", "title", "doc_type", "version", "valid_from")
 
 
@@ -46,6 +53,7 @@ class ProductSection(BaseModel):
     heading: str
     text: str
     text_sha256: str
+    source_location: str | None = None  # imported documents: pages / paragraphs in the source
 
 
 class ProductDocument(BaseModel):
@@ -62,6 +70,8 @@ class ProductDocument(BaseModel):
     source_path: str
     sha256: str
     sections: list[ProductSection]
+    synthetic: bool = True
+    provenance: dict[str, str] = {}  # import provenance (source file, hash, importer, time)
 
 
 def _front_matter(text: str, path: Path) -> tuple[dict[str, str], str]:
@@ -81,11 +91,27 @@ def _front_matter(text: str, path: Path) -> tuple[dict[str, str], str]:
     return fields, text[end + 5 :]
 
 
-def parse_document(path: Path, root: Path | None = None) -> ProductDocument:
+def real_documents_allowed(directory: Path, project_root: Path) -> bool:
+    """Real (non-synthetic) documents may be loaded from outside the repository or from the
+    git-ignored data/private/ folder, never from a tracked folder."""
+    directory, project_root = directory.resolve(), project_root.resolve()
+    private = project_root / "data" / "private"
+    return not directory.is_relative_to(project_root) or directory.is_relative_to(private)
+
+
+def parse_document(
+    path: Path, root: Path | None = None, allow_real: bool = False
+) -> ProductDocument:
     raw = path.read_bytes()
     fields, body = _front_matter(raw.decode("utf-8"), path)
-    if fields.get("synthetic") != "true":
-        raise DocumentError(f"{path.name}: only synthetic documents are allowed")
+    synthetic = fields.get("synthetic")
+    if synthetic not in ("true", "false"):
+        raise DocumentError(f"{path.name}: front matter must say synthetic: true or false")
+    if synthetic == "false" and not allow_real:
+        raise DocumentError(
+            f"{path.name}: a real (non-synthetic) document; load it from data/private/ or a "
+            "folder outside the repository"
+        )
     missing = [k for k in _REQUIRED if not fields.get(k)]
     if missing:
         raise DocumentError(f"{path.name}: missing {', '.join(missing)}")
@@ -94,6 +120,7 @@ def parse_document(path: Path, root: Path | None = None) -> ProductDocument:
     sections: list[ProductSection] = []
     current: tuple[str, str] | None = None
     buffer: list[str] = []
+    location: str | None = None
 
     def flush() -> None:
         if current is None:
@@ -112,13 +139,16 @@ def parse_document(path: Path, root: Path | None = None) -> ProductDocument:
                 heading=heading,
                 text=text,
                 text_sha256=sha256_text(text),
+                source_location=location,
             )
         )
 
     for line in body.splitlines():
         if m := _HEADING.match(line):
             flush()
-            current, buffer = (m.group(1), m.group(2).strip()), []
+            current, buffer, location = (m.group(1), m.group(2).strip()), [], None
+        elif (m := _SOURCE.match(line)) and current is not None and not normalize(" ".join(buffer)):
+            location = m.group(1)
         else:
             buffer.append(line)
     flush()
@@ -139,12 +169,16 @@ def parse_document(path: Path, root: Path | None = None) -> ProductDocument:
         source_path=str(path.relative_to(root) if root else path),
         sha256=hashlib.sha256(raw).hexdigest(),
         sections=sections,
+        synthetic=synthetic == "true",
+        provenance={k: fields[k] for k in _PROVENANCE if fields.get(k)},
     )
 
 
-def load_technical_file(directory: Path, root: Path | None = None) -> list[ProductDocument]:
+def load_technical_file(
+    directory: Path, root: Path | None = None, allow_real: bool = False
+) -> list[ProductDocument]:
     """Parse every document in ``directory`` and close superseded validity intervals."""
-    docs = [parse_document(p, root) for p in sorted(directory.glob("*.md"))]
+    docs = [parse_document(p, root, allow_real) for p in sorted(directory.glob("*.md"))]
     if not docs:
         raise DocumentError(f"No documents in {directory}")
     by_id = {d.id: d for d in docs}

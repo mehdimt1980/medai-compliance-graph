@@ -65,11 +65,13 @@ def neighbourhood(uid: str):
 
 
 def assessment_files() -> dict[str, object]:
+    from compliance_graph.config import PROJECT_ROOT
     from compliance_graph.product.assessment import load_assessment
+    from compliance_graph.product.documents import real_documents_allowed
 
     found = {}
     for path in sorted(SETTINGS.product_dir.glob("assessment*.json")):
-        a = load_assessment(path)
+        a = load_assessment(path, real_documents_allowed(SETTINGS.product_dir, PROJECT_ROOT))
         found[a.id] = a
     return found
 
@@ -249,7 +251,8 @@ def gaps() -> None:
 
     from compliance_graph.analysis.gaps import contradictions
 
-    found = contradictions(driver(), DB, "Doku-Assistent")
+    product = next(a["product"] for a in data.assessments(driver(), DB) if a["id"] == assessment)
+    found = contradictions(driver(), DB, product)
     if found:
         st.subheader("Contradictions between current documents")
         for c in found:

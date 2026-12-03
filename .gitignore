@@ -34,3 +34,6 @@ data/agent/prompts_*.jsonl
 
 # Agent-eval working files (regenerated per run)
 data/agent/agent_brief.json
+
+# Real (non-synthetic) technical-file documents and assessments: never committed
+data/private/

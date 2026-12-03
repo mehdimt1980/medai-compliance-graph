@@ -126,12 +126,14 @@ def answer_as_of(
 
     docs, _, _ = driver.execute_query(
         """
-        MATCH (:Product)-[:DOCUMENTED_BY]->(d:Document)
+        MATCH (:Assessment {id: $assessment})-[:ABOUT]->(:Product)-[:DOCUMENTED_BY]->
+              (d:Document)
         WHERE d.valid_from <= $day AND (d.valid_to IS NULL OR d.valid_to > $day)
         RETURN d.id AS id, d.title AS title, d.version AS version, d.valid_from AS valid_from,
                d.valid_to AS valid_to
         ORDER BY id
         """,
+        assessment=assessment,
         day=day.isoformat(),
         database_=database,
         routing_="r",

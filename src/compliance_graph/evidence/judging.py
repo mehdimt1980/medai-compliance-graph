@@ -185,9 +185,10 @@ def carry_evidence_to_identical_sections(driver: Driver, database: str) -> int:
     now = datetime.now(UTC).isoformat()
     records, _, _ = driver.execute_query(
         """
-        MATCH (s1:Section)-[e:EVIDENCES]->(r:Requirement)
+        MATCH (p:Product)-[:DOCUMENTED_BY]->(:Document)-[:HAS_SECTION]->(s1:Section)
+              -[e:EVIDENCES]->(r:Requirement)
         WHERE e.copied_from IS NULL
-        MATCH (d2:Document)-[:HAS_SECTION]->(s2:Section)
+        MATCH (p)-[:DOCUMENTED_BY]->(d2:Document)-[:HAS_SECTION]->(s2:Section)
         WHERE s2.doc_key = s1.doc_key AND s2.text_sha256 = s1.text_sha256 AND s2 <> s1
           AND NOT (s2)-[:EVIDENCES]->(r)
         CREATE (s2)-[c:EVIDENCES]->(r)

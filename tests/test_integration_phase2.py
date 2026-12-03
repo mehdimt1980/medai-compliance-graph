@@ -419,6 +419,78 @@ def test_traceability_matrix_from_the_graph(driver, tmp_path) -> None:
     assert load_workbook(path)["Traceability matrix"].max_row == 4
 
 
+def test_a_second_product_never_counts_as_evidence(driver) -> None:
+    """Runs after test_phase2_pipeline. Another product's sections, even with identical text and
+    an evidence link, must not change ASM-T's statuses, matrix or contradiction pairs."""
+    from datetime import date
+
+    from compliance_graph.graph.product_load import ProductLoadError
+    from compliance_graph.parsing.model import sha256_text
+    from compliance_graph.product.documents import ProductDocument, ProductSection
+
+    def document(product: str, key: str) -> ProductDocument:
+        text = "Suggestions are not used for treatment decisions by anyone."
+        return ProductDocument(
+            id=f"{key}@1.0",
+            product=product,
+            doc_key=key,
+            title="Other",
+            doc_type="test",
+            version="1.0",
+            valid_from=date(2026, 1, 1),
+            source_path="x.md",
+            sha256="0" * 64,
+            synthetic=False,
+            sections=[
+                ProductSection(
+                    id=f"{key}@1.0#1",
+                    label=f"{key} v1.0 §1",
+                    number="1",
+                    heading="Purpose",
+                    text=text,
+                    text_sha256=sha256_text(text),
+                    source_location="p. 1",
+                )
+            ],
+        )
+
+    before = {s.uid: s.status for s in requirement_statuses(driver, DB, "ASM-T")}
+    store_docs(driver, DB, [document("OtherProduct", "O-1")])
+    with pytest.raises(ProductLoadError, match=r"R-1@1\.0"):
+        store_docs(driver, DB, [document("OtherProduct", "R-1")])  # id of TestProduct's doc
+    gap = next(uid for uid, status in before.items() if status == "gap")
+    driver.execute_query(
+        "MATCH (s:Section {id: 'O-1@1.0#1'}), (r:Requirement {uid: $uid}) "
+        "CREATE (s)-[:EVIDENCES {strength: 'full', status: 'accepted'}]->(r)",
+        uid=gap,
+        database_=DB,
+    )
+    assert {s.uid: s.status for s in requirement_statuses(driver, DB, "ASM-T")} == before
+
+    # O-1's text is close to TestProduct's U-1 §1, so unscoped retrieval would pair them.
+    assert embed_scope(driver, DB, "ASM-T", HashEmbedder()) == {"requirements": 0, "sections": 1}
+    pairs = contradiction_candidates(driver, DB, per_section=5, min_score=0.0)
+    assert pairs and not any("O-1" in p.key for p in pairs)
+    candidates = evidence_candidates(driver, DB, "ASM-T", k=10)
+    assert not any(c.id.startswith("O-1") for r in candidates for c in r.sections)
+
+    from compliance_graph.analysis.matrix import build_matrix
+    from compliance_graph.legal.applicability import load_rules
+
+    rules = load_rules(Path(__file__).resolve().parents[1] / "data/legal/application_rules.json")
+    matrix = build_matrix(driver, DB, "ASM-T", date(2026, 12, 3), rules, "test")
+    assert not any(e.section_id.startswith("O-1") for e in matrix.evidence)
+
+    records, _, _ = driver.execute_query(
+        "MATCH (p:Product {name: 'OtherProduct'}) RETURN p.synthetic AS synthetic", database_=DB
+    )
+    assert records[0]["synthetic"] is False
+    section = driver.execute_query(
+        "MATCH (s:Section {id: 'O-1@1.0#1'}) RETURN s.source_location AS loc", database_=DB
+    ).records[0]
+    assert section["loc"] == "p. 1"
+
+
 def test_read_guard_holds_even_without_the_static_layer(driver, monkeypatch) -> None:
     """Layers 2 (EXPLAIN must say read) and 3 (read transaction) stop writes on their own."""
     from compliance_graph.tools import guard
