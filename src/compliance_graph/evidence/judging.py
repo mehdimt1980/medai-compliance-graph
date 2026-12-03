@@ -168,7 +168,38 @@ def store_evidence(
         now=now,
         database_=database,
     )
-    return {"judged": len(judged), "links": len(links), "new": records[0]["created"]}
+    carried = carry_evidence_to_identical_sections(driver, database)
+    return {
+        "judged": len(judged),
+        "links": len(links),
+        "new": records[0]["created"],
+        "carried_over": carried,
+    }
+
+
+def carry_evidence_to_identical_sections(driver: Driver, database: str) -> int:
+    """Copy evidence links to sections with the same text in other versions of the same
+    document. Retrieval collapses unchanged sections onto the current version, so without
+    this an older version would look unevidenced for text it shares with the current one.
+    Copies record where they come from and are never treated as independent judgements."""
+    now = datetime.now(UTC).isoformat()
+    records, _, _ = driver.execute_query(
+        """
+        MATCH (s1:Section)-[e:EVIDENCES]->(r:Requirement)
+        WHERE e.copied_from IS NULL
+        MATCH (d2:Document)-[:HAS_SECTION]->(s2:Section)
+        WHERE s2.doc_key = s1.doc_key AND s2.text_sha256 = s1.text_sha256 AND s2 <> s1
+          AND NOT (s2)-[:EVIDENCES]->(r)
+        CREATE (s2)-[c:EVIDENCES]->(r)
+        SET c = properties(e), c.copied_from = s1.id,
+            c.method = 'identical text in another version of the document',
+            c.valid_from = d2.valid_from, c.valid_to = d2.valid_to, c.recorded_at = $now
+        RETURN count(c) AS n
+        """,
+        now=now,
+        database_=database,
+    )
+    return records[0]["n"]
 
 
 # --- contradictions ------------------------------------------------------------------------
