@@ -110,10 +110,11 @@ RETURN p.name AS product, a.assumptions AS assumptions,
         {"assessment": "ASM-DA-001"},
     ),
     (
-        "Gaps: in-scope requirements judged without any evidence in any document version",
+        "Gaps: applicable in-scope requirements judged without evidence in any document version",
         """
-MATCH (:Assessment {id: $assessment})-[:IN_SCOPE]->(unit:Provision)-[:STATES]->(r:Requirement)
+MATCH (a:Assessment {id: $assessment})-[:IN_SCOPE]->(unit:Provision)-[:STATES]->(r:Requirement)
 WHERE r.review_status IN ['proposed', 'accepted']
+  AND r.actor IN a.applicable_actors AND r.modality IN a.applicable_modalities
   AND EXISTS { (:JudgingRun)-[:JUDGED {ok: true}]->(r) }
   AND NOT EXISTS { (:Section)-[e:EVIDENCES]->(r) WHERE e.status <> 'rejected' }
 MATCH (r)-[:QUOTES]->(q:Provision)

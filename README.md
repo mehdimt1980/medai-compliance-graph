@@ -10,11 +10,32 @@ A knowledge-graph copilot for checking a medical AI product against the **EU AI 
 
 ## Status
 
-Phase 1 of 5 is complete: regulation ingestion from official EU sources into Neo4j, LLM
-requirement extraction with provenance, a human review CLI, and an extraction evaluation.
-Later phases add a synthetic technical file for the sibling project Doku-Assistent (a German
-clinical voice-to-documentation prototype), gap and contradiction analysis, "as of" temporal
-queries, an agent with read-only Cypher tools, an MCP server and a UI.
+Phases 1 and 2 of 5 are complete:
+
+1. Regulation ingestion from official EU sources into Neo4j, LLM requirement extraction with
+   provenance, a human review CLI and an extraction evaluation.
+2. A synthetic technical file for the sibling project Doku-Assistent (a German clinical
+   voice-to-documentation prototype), evidence linking, gap, outdated-evidence and
+   contradiction analysis, and a planted-gap evaluation.
+
+Later phases add "as of" temporal queries, cross-regulation overlaps, an agent with read-only
+Cypher tools, an MCP server and a UI.
+
+## Phase 2 results (synthetic technical file, planted gaps)
+
+| Check | Result |
+|---|---:|
+| Planted gaps found (5 gaps over 9 requirements) | 5/5 |
+| Outdated evidence found (only in a superseded document version) | 3/3 |
+| Documented controls rated covered (no false gap) | 17/20 (3 rated *partial*) |
+| Planted contradiction found (intended purpose vs IFU) | 1/1, no false contradictions in 92 pairs |
+
+Report: [`evals/results/`](evals/results/); gap report:
+[`reports/doku-assistent_gaps.md`](reports/doku-assistent_gaps.md); queries with their output:
+[`docs/phase2_example_queries.md`](docs/phase2_example_queries.md). Caveats: the technical file
+and its answer key were written by the same author (Claude) and the judgements were made by
+Claude agents that did not see the key; it is a small, synthetic file, so these numbers show
+that the pipeline works, not how it performs on a real technical file.
 
 ## What Phase 1 does
 
@@ -60,6 +81,42 @@ Cellar (Publications Office) ──fetch──> data/raw/*.xhtml + provenance
   annotation guidelines (`evals/gold/README.md`). Scored by precision/recall with semantic
   matching at a calibrated threshold, plus a deterministic quote-overlap matcher.
 
+## What Phase 2 does
+
+```
+data/product/doku-assistent/*.md ──load──> Product ─DOCUMENTED_BY─ Document (versions,
+ (synthetic, versioned)                      SUPERSEDES, valid_from/valid_to) ─HAS_SECTION─ Section
+assessment.json ──load──> Assessment ─CITES─ Provision|Section, ─IN_SCOPE─ Provision
+                                         │ embed (e5) -> Neo4j vector indexes
+                                         ▼
+     per requirement: vector + BM25 full-text candidates (RRF) -> LLM judgement
+       -> Section ─EVIDENCES {strength, quote, rationale, status, valid_from/to}─ Requirement
+     per similar section pair (current docs) -> LLM judgement -> Section ─CONTRADICTS─ Section
+                                         │
+                                         ▼
+     gap report: covered / partial / outdated / gap / not applicable, contradictions
+```
+
+- **Technical file.** Eight synthetic documents (intended purpose, IFU, risk management file in
+  two versions, software development plan, architecture, data governance, human oversight,
+  documentation index) in versioned markdown. Superseded versions get a closed validity
+  interval; nothing is deleted.
+- **Assessment, not a fact.** Whether the AI Act's high-risk requirements apply is an
+  `Assessment` node with explicit assumptions (the stated intended purpose, the manufacturer's
+  own MDR class), reasoning that cites stored provisions (AI Act Art. 6(1), Annex I point 11,
+  Art. 16(a), Art. 113(c)(ii); MDR Art. 10(1)), and a scope of 18 provisions. It also states
+  which actors and modalities it applies to, so duties of the Commission or notified bodies
+  and permissions (`may`) are reported as *not applicable*, never as gaps.
+- **Evidence linking.** Requirements and sections are embedded into Neo4j vector indexes.
+  Candidates come from hybrid retrieval: vector search fused with Neo4j's BM25 full-text index
+  by reciprocal-rank fusion, with unchanged sections of superseded versions collapsed. An LLM
+  judges each requirement against 8 candidates (full / partial / none) with a verbatim quote
+  from the section. Links are stored as `proposed`.
+- **Statuses.** Covered (full evidence in a current document), partial, outdated (evidence
+  only in superseded versions), gap (judged, no evidence), not applicable.
+- **Contradictions.** Similar sections from different current documents are checked pairwise;
+  a contradiction needs a verbatim quote from each side.
+
 ## Quick start
 
 ```bash
@@ -71,6 +128,12 @@ uv run cgraph ingest -r ai_act --offline && uv run cgraph ingest -r mdr --offlin
 uv run cgraph extract -r ai_act --provider anthropic
 uv run cgraph review
 uv run cgraph eval-extraction
+uv run cgraph product load             # technical file + assessment
+uv run cgraph product embed
+uv run cgraph product link-evidence --provider anthropic
+uv run cgraph product find-contradictions --provider anthropic
+uv run cgraph product gap-report
+uv run cgraph product eval             # planted-gap eval
 uv run pytest -m "not integration"     # offline unit tests
 uv run pytest -m integration           # needs Docker
 ```

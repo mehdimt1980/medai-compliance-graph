@@ -81,12 +81,19 @@ It must read as professional engineering: clean code, tests, small commits, hone
 
 Work one phase at a time; stop and report at the end of each phase.
 
-Status (2026-12-03): Phase 1 done. 282 requirements extracted by Claude Code agents
-(claude-opus-5-5, replay provider) because the Anthropic API key had no credit; all still
-`proposed` (not human-reviewed). The extraction gold set was drafted by Claude, so the eval
-carries an independence caveat; an API run with another model is the pending independent check.
-Known parser weakness: a DELETED marker in the flat layout attaches to the preceding open
-paragraph (e.g. Art. 10(4) shows the deletion of 10(5)).
+Status (2026-12-03): Phases 1 and 2 done.
+- Phase 1: 282 requirements extracted by Claude Code agents (claude-opus-5-5, replay
+  provider) because the Anthropic API key had no credit; all still `proposed`. The extraction
+  gold set was drafted by Claude, so that eval carries an independence caveat.
+- Phase 2: synthetic technical file (data/product/doku-assistent), assessment ASM-DA-001
+  (scope 18 provisions, applies to provider/manufacturer shall/shall_not/should), 80 proposed
+  EVIDENCES links and 1 CONTRADICTS from agent judgements. Planted-gap eval: gaps 5/5,
+  outdated 3/3, controls covered 17/20, contradiction 1/1. The answer key
+  (evals/planted/answer_key.json) must never be shown to judging agents/models.
+- Known weaknesses: a DELETED marker in the flat layout attaches to the preceding open
+  paragraph (Art. 10(4) shows the deletion of 10(5)); retrieval misses the expected evidence
+  for Art. 14(4)(d) even at k=8; conditional obligations (e.g. "SMEs that opt ... shall")
+  are reported as gaps because applicability conditions are not modelled.
 
 ## Layout
 ```
@@ -100,12 +107,21 @@ src/compliance_graph/
   prompts/         prompt templates (*.md)
   extraction/      requirement schema, verbatim-quote check, extractor
   review/          interactive review CLI
-  evaluation/      gold loading, semantic matching, metrics, markdown report
-  cli.py           Typer CLI `cgraph`
+  evaluation/      gold loading, semantic matching, metrics, reports, planted-gap eval
+  product/         technical-file documents (versioned markdown) and Assessment
+  evidence/        embeddings + hybrid retrieval (Neo4j vector + full-text, RRF), judging
+  analysis/        requirement statuses (covered/partial/outdated/gap/not_applicable), report
+  tasks.py         generic validated LLM task runner (cache, export, replay check)
+  cli.py           Typer CLI `cgraph`; cli_product.py has `cgraph product ...`
 data/raw/          raw Cellar downloads (git-ignored)
 data/processed/    parsed regulations as versioned JSON (committed; graph rebuilds offline)
 evals/gold/        hand-written gold requirements + matching calibration pairs
+data/product/      synthetic technical file + assessment.json
+data/agent/        prompts answered by agent sessions (answers committed, prompts ignored)
+data/judgements/   evidence/contradiction run records
+evals/planted/     answer key of the planted-gap eval (never show it to a judge)
 evals/results/     committed markdown eval reports
+reports/           generated gap report
 tests/             pytest; `-m integration` needs Docker
 ```
 
@@ -133,6 +149,10 @@ uv run cgraph check-answers -r ai_act --answers data/agent/answers_ai_act.json -
 uv run cgraph extract -r ai_act --answers data/agent/answers_ai_act.json --answers-model claude-opus-5-5
 uv run cgraph review
 uv run cgraph eval-extraction
+uv run cgraph product load && uv run cgraph product embed
+uv run cgraph product link-evidence --provider anthropic   # or --export / --answers ... --check
+uv run cgraph product find-contradictions --provider anthropic
+uv run cgraph product gap-report && uv run cgraph product eval
 uv run pytest -m "not integration"        # fast, offline
 uv run pytest -m integration              # needs Docker
 ```
