@@ -1,10 +1,10 @@
 # Extraction gold set
 
 `requirements.json` holds hand-written requirements for 12 provisions (6 AI Act, 6 MDR), used
-by `cgraph eval-extraction`. **Status: draft.** It was drafted from the ingested consolidated
-texts and has not yet been reviewed by a person; until it is, results measure agreement with
-one annotator's reading, not ground truth. To review: edit `requirements.json`, then set
-`"status": "reviewed"` and `"reviewed_by"`.
+by `cgraph eval-extraction`. **Status: reviewed.** It was drafted by Claude from the ingested
+consolidated texts and approved by the project owner without changes (2026-12-03). It is one
+reading of the provisions by one drafter and one reviewer, not legal ground truth; the
+judgment calls are listed under "Annotation guidelines".
 
 Texts: AI Act consolidated version `02024R1689-20260727` (includes Regulation (EU) 2026/1744,
 the Digital Omnibus on AI) and MDR consolidated version `02017R0745-20261109`.

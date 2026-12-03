@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "status": "draft",
+  "status": "reviewed",
   "annotator": "Claude (drafted from the consolidated texts; awaiting human review)",
-  "reviewed_by": null,
+  "reviewed_by": "project owner (approved as drafted, 2026-12-03)",
   "guidelines": "evals/gold/README.md",
   "provisions": [
     {
