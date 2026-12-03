@@ -1,0 +1,39 @@
+{
+  "id": "ASM-DA-002",
+  "synthetic": true,
+  "product": "Doku-Assistent",
+  "question": "What if the intended purpose is the one described in the instructions for use (DA-IFU-001 §2): diagnosis suggestions that the physician uses when deciding on treatment? How does the assessment change compared with ASM-DA-001?",
+  "assumptions": [
+    "B1: The intended purpose includes providing diagnosis suggestions with ICD-10-GM codes that the treating physician uses when deciding on the further treatment of the patient, as written in DA-IFU-001 §2.",
+    "B2: The severity of harm that a wrong treatment decision based on a wrong suggestion could cause has not been assessed in the technical file; it is therefore open whether such decisions may cause a serious or irreversible deterioration of a person's state of health.",
+    "B3: As in ASM-DA-001, the conformity assessment under the MDR is assumed to involve a notified body for the resulting class; the MDR conformity assessment procedures are not ingested, so this is not verified here."
+  ],
+  "reasoning": [
+    {
+      "text": "Under MDR Art. 2(12), the intended purpose is the use intended according to the data supplied by the manufacturer, including the instructions for use. B1 is therefore not only hypothetical: as long as the IFU says so, it is part of the intended purpose, and it contradicts DA-IP-001 §2.",
+      "cites": ["mdr:art_2.pt_12", "section:DA-IFU-001@1.0#2", "section:DA-IP-001@1.0#2"]
+    },
+    {
+      "text": "Under Rule 11 (MDR Annex VIII, Section 6.3), software intended to provide information used to take decisions with diagnosis or therapeutic purposes is class IIa, class IIb if such decisions may cause a serious deterioration of a person's state of health or a surgical intervention, and class III if they may cause death or an irreversible deterioration. With B1 the software falls under this rule; with B2 open, the class is IIa or higher, not determined.",
+      "cites": ["mdr:anx_VIII.sec_6.3", "section:DA-IFU-001@1.0#2"]
+    },
+    {
+      "text": "With B3, the device is a product covered by Annex I point 11 that undergoes third-party conformity assessment, so it is high-risk under AI Act Art. 6(1); the provider must ensure compliance with Chapter III Section 2 (Art. 16(a)), applicable from the date in Art. 113 point (c)(ii).",
+      "cites": ["ai_act:art_6.par_1.pt_a", "ai_act:art_6.par_1.pt_b", "ai_act:anx_I.pt_11", "ai_act:art_16.pt_a", "ai_act:art_113.pt_c.subpt_ii"]
+    },
+    {
+      "text": "Compared with ASM-DA-001, the high-risk conclusion is reached from a derivation under the stored Rule 11 text instead of the manufacturer's own class, but the class may be higher than the claimed IIa. The assessed AI Act and MDR requirements stay the same; their evidence must then cover treatment-decision use, for example risk estimation for wrong treatment decisions under MDR Annex I §3 and human oversight under AI Act Art. 14.",
+      "cites": ["mdr:anx_I.sec_3", "ai_act:art_14.par_1"]
+    }
+  ],
+  "conclusion": "If B1-B3 hold, Doku-Assistent is software under MDR Rule 11 in class IIa or higher (the class depends on the unassessed severity, B2) and a high-risk AI system under AI Act Art. 6(1). The requirement scope does not change, but the technical file must resolve the intended-purpose contradiction and assess risks of treatment decisions. This is a reasoned assessment for a research prototype, not a legal determination.",
+  "applies_to": {
+    "actors": ["provider", "manufacturer"],
+    "modalities": ["shall", "shall_not", "should"],
+    "rationale": "Same as ASM-DA-001: obligations of the provider and manufacturer; other parties' duties and permissions are not applicable."
+  },
+  "scope": {
+    "ai_act": ["art_9.par_1", "art_9.par_2", "art_9.par_5", "art_10.par_2", "art_11.par_1", "art_12.par_1", "art_12.par_2", "art_13.par_1", "art_14.par_1", "art_14.par_4", "art_15.par_1", "art_15.par_5"],
+    "mdr": ["anx_I.sec_1", "anx_I.sec_3", "anx_I.sec_4", "anx_I.sec_17.1", "anx_I.sec_17.2", "anx_I.sec_17.4"]
+  }
+}

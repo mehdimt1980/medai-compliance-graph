@@ -53,7 +53,7 @@ def _versions(settings) -> dict:
 
 @product_app.command("load")
 def load() -> None:
-    """Load the technical file (all versions) and the assessment into Neo4j."""
+    """Load the technical file (all versions) and every assessment*.json into Neo4j."""
     from compliance_graph.config import PROJECT_ROOT
     from compliance_graph.graph.db import open_driver
     from compliance_graph.graph.product_load import load_technical_file as store
@@ -62,17 +62,44 @@ def load() -> None:
 
     settings = _settings()
     docs = load_technical_file(settings.product_dir, PROJECT_ROOT)
-    assessment = load_assessment(settings.product_dir / "assessment.json")
     section_ids = {s.id for d in docs for s in d.sections}
-    cited_p, cited_s, scope = resolve(assessment, _versions(settings), section_ids)
+    versions = _versions(settings)
+    assessments = [
+        load_assessment(p) for p in sorted(settings.product_dir.glob("assessment*.json"))
+    ]
+    resolved = [(a, *resolve(a, versions, section_ids)) for a in assessments]
     with open_driver(settings) as driver:
         stats = store(driver, settings.neo4j_database, docs)
-        store_assessment(driver, settings.neo4j_database, assessment, cited_p, cited_s, scope)
-    typer.echo(
-        f"Loaded {stats['documents']} documents / {stats['sections']} sections; assessment "
-        f"{assessment.id} cites {len(cited_p)} provisions and {len(cited_s)} sections, "
-        f"scope {len(scope)} provisions."
-    )
+        for assessment, cited_p, cited_s, scope in resolved:
+            store_assessment(driver, settings.neo4j_database, assessment, cited_p, cited_s, scope)
+    typer.echo(f"Loaded {stats['documents']} documents / {stats['sections']} sections.")
+    for assessment, cited_p, cited_s, scope in resolved:
+        typer.echo(
+            f"Assessment {assessment.id}: cites {len(cited_p)} provisions and "
+            f"{len(cited_s)} sections, scope {len(scope)} provisions."
+        )
+
+
+@product_app.command("compare")
+def compare(
+    a: Annotated[str, typer.Argument(help="Baseline assessment id")] = "ASM-DA-001",
+    b: Annotated[str, typer.Argument(help="What-if assessment id")] = "ASM-DA-002",
+) -> None:
+    """Compare two assessments (e.g. a changed intended purpose) and their effects."""
+    from compliance_graph.graph.db import open_driver
+    from compliance_graph.product.assessment import load_assessment
+    from compliance_graph.product.compare import compare_assessments, render_comparison
+
+    settings = _settings()
+    by_id = {
+        x.id: x for x in (load_assessment(p) for p in settings.product_dir.glob("assessment*.json"))
+    }
+    with open_driver(settings) as driver:
+        result = compare_assessments(driver, settings.neo4j_database, by_id[a], by_id[b])
+    text = render_comparison(result)
+    out = settings.data_dir.parent / "reports" / f"what_if_{a}_vs_{b}.md"
+    out.write_text(text, encoding="utf-8")
+    typer.echo(text)
 
 
 @product_app.command("embed")
@@ -289,6 +316,41 @@ def eval_overlaps() -> None:
     out = settings.evals_dir / "results" / f"{stamp}_overlaps.md"
     out.write_text(render(results, models, git_rev()), encoding="utf-8")
     typer.echo(f"{sum(r.correct for r in results)}/{len(results)} gold pairs correct -> {out.name}")
+
+
+@product_app.command("review-links")
+def review_links(
+    kind: Annotated[str, typer.Option(help="evidence, contradiction or overlap")] = "evidence",
+    reviewer: Annotated[str | None, typer.Option(help="Name stored on review events")] = None,
+    limit: Annotated[int, typer.Option(help="Review at most this many")] = 50,
+) -> None:
+    """Accept or reject proposed evidence, contradiction or overlap links one by one."""
+    from rich.console import Console
+
+    from compliance_graph.graph.db import open_driver
+    from compliance_graph.review.links import decide_link, fetch_links, run_link_review
+    from compliance_graph.review.session import default_reviewer
+
+    if kind not in {"evidence", "contradiction", "overlap"}:
+        raise typer.BadParameter("kind must be evidence, contradiction or overlap")
+    settings = _settings()
+    name = default_reviewer(reviewer or settings.reviewer)
+    console = Console()
+    with open_driver(settings) as driver:
+        db = settings.neo4j_database
+        items = fetch_links(driver, db, kind, limit)  # type: ignore[arg-type]
+        if not items:
+            console.print(f"No proposed {kind} links to review.")
+            return
+        summary = run_link_review(
+            items,
+            lambda item, decision, note: decide_link(driver, db, item, decision, name, note),
+            lambda q, d: typer.prompt(q, default=d or "", show_default=bool(d)),
+            console,
+        )
+    console.print(
+        f"accepted {summary.accepted}, rejected {summary.rejected}, skipped {summary.skipped}"
+    )
 
 
 @product_app.command("diff-docs")
