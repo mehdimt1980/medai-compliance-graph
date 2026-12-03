@@ -18,8 +18,45 @@ Phases 1 and 2 of 5 are complete:
    voice-to-documentation prototype), evidence linking, gap, outdated-evidence and
    contradiction analysis, and a planted-gap evaluation.
 
-Later phases add "as of" temporal queries, cross-regulation overlaps, an agent with read-only
-Cypher tools, an MCP server and a UI.
+3. Version history and "as of" queries (law and technical file), verified application dates,
+   document version diffs, AI Act ↔ MDR overlap mapping, a what-if re-assessment of the
+   intended purpose, and review of proposed links.
+
+Later phases add an agent with read-only Cypher tools, an MCP server and a UI.
+
+## Phase 3 highlights
+
+- **What changed and why.** The pre-omnibus AI Act exists in Cellar only as the Official
+  Journal original, in a different markup; an adapter converts it to the consolidated
+  structure so the same validated parser reads both. The version diff finds 25 material
+  changes in scope, every one explained by an amendment marker of Regulation (EU) 2026/1744
+  except one consequential punctuation change ([`reports/ai_act_changes.md`](reports/ai_act_changes.md)).
+  Five MDR versions (2024-07 to 2026-11) show no change in the ingested scope.
+- **As of a date.** Text versions are valid from their OJ publication or consolidation date.
+  Application dates are curated rules that quote the stored Art. 113 text of each version
+  and are verified against it; which articles they cover comes from the official chapter and
+  section ids in the source. Example: on 2027-09-01 the high-risk requirements for an
+  Art. 6(1) product do **not** yet apply under the amended text (from 2028-08-02), although
+  the original text set 2027-08-02 ([`docs/asof/`](docs/asof/)). Cellar's own
+  "entry into force" metadata still lists the pre-omnibus date, which is why dates come from
+  the legal text, not metadata. Gap reports can be produced as of a date
+  (`--as-of`): on 2026-06-01 the post-market evidence was still current.
+- **Document versions.** `product diff-docs` matches sections by heading and shows the
+  evidence impact: risk management file v1.1 dropped the post-market section and with it the
+  evidence for three requirements.
+- **Overlaps.** 160 candidate pairs judged into 6 equivalent, 11 overlapping and 87 related
+  links; on hand-written gold pairs 10/11 overlaps found (the miss was never retrieved), with
+  the caveat that the 4 gold negatives never reached the judge
+  ([`evals/results/`](evals/results/)). Overlaps enable evidence reuse queries.
+- **What if the intended purpose changes.** A second assessment takes the intended purpose
+  from the IFU. Citing MDR Art. 2(12) (the IFU is part of the intended purpose) and the stored
+  text of Rule 11 (Annex VIII §6.3), it derives class IIa *or higher* depending on an
+  unassessed severity, where the baseline relied on the manufacturer's own class
+  ([`reports/what_if_ASM-DA-001_vs_ASM-DA-002.md`](reports/what_if_ASM-DA-001_vs_ASM-DA-002.md)).
+- **Review.** `product review-links` accepts or rejects proposed evidence, contradiction and
+  overlap links with reviewer, time and note.
+
+Queries with their output: [`docs/phase3_example_queries.md`](docs/phase3_example_queries.md).
 
 ## Phase 2 results (synthetic technical file, planted gaps)
 
@@ -134,6 +171,11 @@ uv run cgraph product link-evidence --provider anthropic
 uv run cgraph product find-contradictions --provider anthropic
 uv run cgraph product gap-report
 uv run cgraph product eval             # planted-gap eval
+uv run cgraph law versions -r ai_act   # version diff + linking (needs the OJ text parsed)
+uv run cgraph law rules && uv run cgraph law asof --date 2027-09-01
+uv run cgraph product overlaps --provider anthropic && uv run cgraph product eval-overlaps
+uv run cgraph product compare ASM-DA-001 ASM-DA-002
+uv run cgraph product review-links --kind evidence
 uv run pytest -m "not integration"     # offline unit tests
 uv run pytest -m integration           # needs Docker
 ```

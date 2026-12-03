@@ -81,19 +81,23 @@ It must read as professional engineering: clean code, tests, small commits, hone
 
 Work one phase at a time; stop and report at the end of each phase.
 
-Status (2026-12-03): Phases 1 and 2 done.
+Status (2026-12-03): Phases 1-3 done.
 - Phase 1: 282 requirements extracted by Claude Code agents (claude-opus-5-5, replay
   provider) because the Anthropic API key had no credit; all still `proposed`. The extraction
   gold set was drafted by Claude, so that eval carries an independence caveat.
-- Phase 2: synthetic technical file (data/product/doku-assistent), assessment ASM-DA-001
-  (scope 18 provisions, applies to provider/manufacturer shall/shall_not/should), 80 proposed
-  EVIDENCES links and 1 CONTRADICTS from agent judgements. Planted-gap eval: gaps 5/5,
-  outdated 3/3, controls covered 17/20, contradiction 1/1. The answer key
-  (evals/planted/answer_key.json) must never be shown to judging agents/models.
-- Known weaknesses: a DELETED marker in the flat layout attaches to the preceding open
-  paragraph (Art. 10(4) shows the deletion of 10(5)); retrieval misses the expected evidence
-  for Art. 14(4)(d) even at k=8; conditional obligations (e.g. "SMEs that opt ... shall")
-  are reported as gaps because applicability conditions are not modelled.
+- Phase 2: synthetic technical file, assessment ASM-DA-001, proposed EVIDENCES (+ copies onto
+  identical sections of other versions) and 1 CONTRADICTS. Planted-gap eval: gaps 5/5,
+  outdated 3/3, controls covered 17/20, contradiction 1/1. Never show
+  evals/planted/answer_key.json or evals/gold/* to judging agents/models.
+- Phase 3: AI Act OJ original (via parsing/oj_adapter.py) + 5 MDR consolidated versions;
+  `law versions` diff/linking; curated application rules (data/legal/application_rules.json,
+  verified against stored text); `law asof`; `product diff-docs`; AI Act<->MDR OVERLAPS_WITH
+  (gold 10/11, negatives never reached the judge); what-if assessment ASM-DA-002 (Rule 11,
+  MDR Art. 2(12)); `product review-links`.
+- Known weaknesses: retrieval misses (Art. 14(4)(d) evidence, P07 overlap pair); changed
+  sections of superseded documents are only judged if retrieval surfaced them; conditional
+  obligations ("SMEs that opt ... shall") are not modelled; MDR application dates (Art. 123)
+  are not ingested; MDR texts before 2024-07 use an older layout and are not parsed.
 
 ## Layout
 ```
@@ -110,9 +114,13 @@ src/compliance_graph/
   evaluation/      gold loading, semantic matching, metrics, reports, planted-gap eval
   product/         technical-file documents (versioned markdown) and Assessment
   evidence/        embeddings + hybrid retrieval (Neo4j vector + full-text, RRF), judging
-  analysis/        requirement statuses (covered/partial/outdated/gap/not_applicable), report
+  analysis/        requirement statuses (covered/partial/outdated/gap/not_applicable, as of a
+                   date), gap report, as-of answers
+  legal/           curated application rules, verified against stored text
+  versions.py      diffs between text versions (why: amendment markers)
   tasks.py         generic validated LLM task runner (cache, export, replay check)
-  cli.py           Typer CLI `cgraph`; cli_product.py has `cgraph product ...`
+  cli.py           Typer CLI `cgraph`; cli_product.py `cgraph product ...`, cli_law.py
+                   `cgraph law ...` (versions, rules, asof)
 data/raw/          raw Cellar downloads (git-ignored)
 data/processed/    parsed regulations as versioned JSON (committed; graph rebuilds offline)
 evals/gold/        hand-written gold requirements + matching calibration pairs
@@ -153,6 +161,10 @@ uv run cgraph product load && uv run cgraph product embed
 uv run cgraph product link-evidence --provider anthropic   # or --export / --answers ... --check
 uv run cgraph product find-contradictions --provider anthropic
 uv run cgraph product gap-report && uv run cgraph product eval
+uv run cgraph law versions -r ai_act && uv run cgraph law rules
+uv run cgraph law asof --date 2027-09-01
+uv run cgraph product overlaps && uv run cgraph product eval-overlaps
+uv run cgraph product compare ASM-DA-001 ASM-DA-002 && uv run cgraph product review-links
 uv run pytest -m "not integration"        # fast, offline
 uv run pytest -m integration              # needs Docker
 ```

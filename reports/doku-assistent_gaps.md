@@ -7,12 +7,12 @@ Assessment `ASM-DA-001`: Which AI Act and MDR requirements must the Doku-Assiste
 **Assumptions**
 
 - A1: The intended purpose is the one stated in DA-IP-001 §2: documentation support with ICD-10-GM code proposals, not a basis for diagnostic or therapeutic decisions.
-- A2: The manufacturer's qualification of the software as a medical device of class IIa (DA-IP-001 §5) is taken as given. MDR qualification and classification rules (Art. 2, Annex VIII) are not ingested, so this is not verified here.
+- A2: The manufacturer's classification of the software as a medical device of class IIa (DA-IP-001 §5) is taken as given and not derived here. (ASM-DA-002 derives the class under MDR Rule 11 for the intended purpose described in the IFU.)
 - A3: Following A2, the device's conformity assessment under the MDR involves a notified body. This is an assumption, not verified against ingested provisions.
 
 **Conclusion (conditional on the assumptions):** If assumptions A1-A3 hold, Doku-Assistent is assessed as a high-risk AI system under AI Act Art. 6(1), and the requirements of the assessed provisions below apply to its provider (AI Act) and manufacturer (MDR). This is a reasoned assessment for a research prototype, not a legal determination.
 
-Evidence and contradictions judged by: contradiction: claude-code-agent:claude-opus-5-5, evidence: claude-code-agent:claude-opus-5-5.
+Evidence and contradictions judged by: contradiction: claude-code-agent:claude-opus-5-5, evidence: claude-code-agent:claude-opus-5-5, overlap: claude-code-agent:claude-opus-5-5.
 
 ## Summary
 

@@ -1,0 +1,802 @@
+{
+ "req_c56649909f5d0b909a37|req_187b41dfff2038354e8d": {
+  "relation": "none",
+  "rationale": "Data governance and management practices for training, validation and testing data sets have no meaningful link to estimating and evaluating risks of intended use and foreseeable misuse beyond a shared reference to intended purpose.",
+  "confidence": 0.6
+ },
+ "req_c56649909f5d0b909a37|req_e170897f323fc46d5fdd": {
+  "relation": "related",
+  "rationale": "Both concern governance and management processes; the MDR requires a QMS governing processes for compliance generally, while the AI Act requires specific data governance practices for data sets, which the QMS obligation would not itself evidence.",
+  "confidence": 0.5
+ },
+ "req_c56649909f5d0b909a37|req_9b4ded6be54681198170": {
+  "relation": "none",
+  "rationale": "Data governance for training, validation and testing data sets is a different obligation from documenting justification, validation and verification of solutions meeting the general safety and performance requirements; the shared word 'validation' is incidental.",
+  "confidence": 0.55
+ },
+ "req_c56649909f5d0b909a37|req_128fa0cdd5ec71a1896a": {
+  "relation": "none",
+  "rationale": "Data governance for data sets and providing safety information and user training address unrelated subjects.",
+  "confidence": 0.85
+ },
+ "req_a678d76aa1449e10d700|req_e861032fd50ea8ce97dd": {
+  "relation": "none",
+  "rationale": "Data governance covering relevant design choices has no meaningful connection to the requirement that technical documentation allow conformity to be assessed.",
+  "confidence": 0.65
+ },
+ "req_a678d76aa1449e10d700|req_c4e3db39d38b39f7380f": {
+  "relation": "none",
+  "rationale": "Data governance concerning design choices is unrelated to QMS resource management and supplier control.",
+  "confidence": 0.8
+ },
+ "req_a678d76aa1449e10d700|req_a5d00a95ce93a1c62817": {
+  "relation": "related",
+  "rationale": "Both touch the design process: the QMS must cover product realisation including design, while the AI Act requires data governance to address relevant design choices; covering one does not show the other.",
+  "confidence": 0.55
+ },
+ "req_a678d76aa1449e10d700|req_edfdef13239c7592c77b": {
+  "relation": "related",
+  "rationale": "Both concern design-stage decision-making (design choices vs. exploring options to meet requirements), but the obligations differ in object: data governance vs. QMS coverage of GSPR identification.",
+  "confidence": 0.45
+ },
+ "req_dfa3480ec00a42c2c404|req_b7a7cfa9d03540e38a65": {
+  "relation": "related",
+  "rationale": "Both deal with data-related processes, but the AI Act concerns collection and origin of training data, while the MDR QMS covers monitoring and analysis of output data for product improvement.",
+  "confidence": 0.45
+ },
+ "req_dfa3480ec00a42c2c404|req_e170897f323fc46d5fdd": {
+  "relation": "related",
+  "rationale": "Both concern managed processes; the MDR QMS governs processes for compliance generally, while the AI Act specifically requires data governance to address data collection and origin.",
+  "confidence": 0.45
+ },
+ "req_dfa3480ec00a42c2c404|req_5ab59cb3ed32499c98af": {
+  "relation": "none",
+  "rationale": "Data collection processes and data origin are unrelated to processes for reporting serious incidents and field safety corrective actions.",
+  "confidence": 0.85
+ },
+ "req_dfa3480ec00a42c2c404|req_f65c16e8bd057cfa05ae": {
+  "relation": "none",
+  "rationale": "Identifying the source of a medicinal substance and its test data is a different subject from the origin and collection of AI data sets; the similarity is only lexical.",
+  "confidence": 0.7
+ },
+ "req_d4fea5f7e2bc6dc152b5|req_b7a7cfa9d03540e38a65": {
+  "relation": "related",
+  "rationale": "Both involve data handling processes, but data-preparation operations (annotation, labelling, cleaning) differ from QMS processes for monitoring output and data analysis.",
+  "confidence": 0.45
+ },
+ "req_d4fea5f7e2bc6dc152b5|req_e170897f323fc46d5fdd": {
+  "relation": "related",
+  "rationale": "Both concern defined processes; the MDR QMS governs processes generally, while the AI Act requires data governance specifically to cover data-preparation operations.",
+  "confidence": 0.45
+ },
+ "req_d4fea5f7e2bc6dc152b5|req_7248e92bf3341ebcdc18": {
+  "relation": "none",
+  "rationale": "Data-preparation operations for AI data sets have no connection to sterile packaging and sterilisation methods.",
+  "confidence": 0.95
+ },
+ "req_d4fea5f7e2bc6dc152b5|req_a5d00a95ce93a1c62817": {
+  "relation": "related",
+  "rationale": "Data preparation is part of developing the AI system, and the QMS must cover product realisation including development, but the obligations differ in object and detail.",
+  "confidence": 0.45
+ },
+ "req_00504935c4030c831884|req_b7a7cfa9d03540e38a65": {
+  "relation": "related",
+  "rationale": "Both concern data and measurement, but formulating assumptions about what data measure differs from QMS processes for monitoring and measuring output and analysing data.",
+  "confidence": 0.4
+ },
+ "req_00504935c4030c831884|req_e170897f323fc46d5fdd": {
+  "relation": "related",
+  "rationale": "Both concern governance processes; the generic QMS obligation does not show that data governance addresses formulation of assumptions about the data.",
+  "confidence": 0.45
+ },
+ "req_00504935c4030c831884|req_edfdef13239c7592c77b": {
+  "relation": "none",
+  "rationale": "Formulating assumptions about what data measure and represent is not meaningfully connected to identifying applicable GSPRs and exploring options to address them.",
+  "confidence": 0.55
+ },
+ "req_00504935c4030c831884|req_187b41dfff2038354e8d": {
+  "relation": "none",
+  "rationale": "Assumptions about data representation and risk estimation for intended use and foreseeable misuse are different subjects with no shared obligation.",
+  "confidence": 0.6
+ },
+ "req_3c46b80a42419a53d527|req_edfdef13239c7592c77b": {
+  "relation": "none",
+  "rationale": "Assessing availability, quantity and suitability of data sets is not meaningfully connected to identifying GSPRs and exploring options to meet them.",
+  "confidence": 0.55
+ },
+ "req_3c46b80a42419a53d527|req_b7a7cfa9d03540e38a65": {
+  "relation": "related",
+  "rationale": "Both concern data assessment, but the AI Act assesses suitability of data sets needed for the system while the MDR QMS covers analysis of output data for improvement.",
+  "confidence": 0.45
+ },
+ "req_3c46b80a42419a53d527|req_e170897f323fc46d5fdd": {
+  "relation": "related",
+  "rationale": "Both concern governance processes; the generic QMS obligation does not demonstrate the specific assessment of data set availability, quantity and suitability.",
+  "confidence": 0.45
+ },
+ "req_3c46b80a42419a53d527|req_402bfad2a3661bb840a3": {
+  "relation": "none",
+  "rationale": "Assessing data set suitability is unrelated to managing corrective and preventive actions.",
+  "confidence": 0.75
+ },
+ "req_b3dc90bb97bd850f8a3e|req_08905e421699401fb3fa": {
+  "relation": "none",
+  "rationale": "Examining data for biases is unrelated to a competent authority facilitating information to injured patients; the actors and subjects differ.",
+  "confidence": 0.95
+ },
+ "req_b3dc90bb97bd850f8a3e|req_aae443ad8902b472a52e": {
+  "relation": "related",
+  "rationale": "Both concern evaluating effects that may harm health and safety, including feedback from operation, but bias examination of data differs from evaluating post-market information within risk management.",
+  "confidence": 0.5
+ },
+ "req_b3dc90bb97bd850f8a3e|req_5a973383b39e3ad25d62": {
+  "relation": "none",
+  "rationale": "Examining data for biases is a different obligation from considering user knowledge and conditions to reduce use-error risks.",
+  "confidence": 0.6
+ },
+ "req_b3dc90bb97bd850f8a3e|req_28d79b110e5cd9766eca": {
+  "relation": "related",
+  "rationale": "Both address health and safety risks, but the AI Act requires examining data for biases while the MDR requires minimising all risks to an acceptable benefit-risk level.",
+  "confidence": 0.5
+ },
+ "req_22732baece511a148f30|req_b7a7cfa9d03540e38a65": {
+  "relation": "related",
+  "rationale": "Detecting biases can involve data analysis, but measures against identified biases differ from QMS processes for monitoring output and product improvement.",
+  "confidence": 0.4
+ },
+ "req_22732baece511a148f30|req_402bfad2a3661bb840a3": {
+  "relation": "related",
+  "rationale": "Both concern preventive and corrective measures, but the AI Act targets identified data biases while the MDR QMS covers CAPA management and effectiveness verification generally.",
+  "confidence": 0.45
+ },
+ "req_22732baece511a148f30|req_5ab59cb3ed32499c98af": {
+  "relation": "none",
+  "rationale": "Measures to mitigate data biases are unrelated to vigilance reporting of serious incidents and field safety corrective actions.",
+  "confidence": 0.75
+ },
+ "req_22732baece511a148f30|req_41564e8fcfa8688ab6d9": {
+  "relation": "none",
+  "rationale": "Bias mitigation measures have no meaningful connection to a regulatory compliance strategy covering conformity assessment and modification management.",
+  "confidence": 0.65
+ },
+ "req_491fb9611901b76a3b40|req_41564e8fcfa8688ab6d9": {
+  "relation": "related",
+  "rationale": "Both aim at achieving regulatory compliance, but identifying data gaps that prevent compliance differs from a QMS strategy for regulatory compliance and conformity assessment.",
+  "confidence": 0.5
+ },
+ "req_491fb9611901b76a3b40|req_e170897f323fc46d5fdd": {
+  "relation": "related",
+  "rationale": "Both are oriented to achieving compliance with the respective Regulation, but the AI Act concerns data gaps and how to address them while the MDR concerns the QMS structure generally.",
+  "confidence": 0.5
+ },
+ "req_491fb9611901b76a3b40|req_edfdef13239c7592c77b": {
+  "relation": "related",
+  "rationale": "Both require identifying what is needed for compliance and how to address it, but the AI Act targets data gaps while the MDR targets applicable GSPRs and options to meet them.",
+  "confidence": 0.5
+ },
+ "req_491fb9611901b76a3b40|req_b7a7cfa9d03540e38a65": {
+  "relation": "related",
+  "rationale": "Both involve data analysis and improvement, but identifying data gaps for compliance differs from QMS processes for monitoring output and product improvement.",
+  "confidence": 0.4
+ },
+ "req_2a8727ca2e95a0860306|req_64d1f120bed46a3bb425": {
+  "relation": "overlapping",
+  "rationale": "Both require drawing up and keeping technical documentation up to date; the AI Act adds that it exist before placing on the market and concerns the AI system, while the MDR covers the device documentation.",
+  "confidence": 0.65
+ },
+ "req_2a8727ca2e95a0860306|req_98f3d8952c84c43f6bfc": {
+  "relation": "related",
+  "rationale": "Both concern technical documentation, but drawing it up and updating it differs from retaining it for 15 years for implantable devices.",
+  "confidence": 0.6
+ },
+ "req_2a8727ca2e95a0860306|req_ba73e002c04b17195b34": {
+  "relation": "none",
+  "rationale": "Drawing up technical documentation and implementing a post-market surveillance system are different obligations; only 'keep up to date' is shared.",
+  "confidence": 0.6
+ },
+ "req_2a8727ca2e95a0860306|req_d8260100981f3887aec5": {
+  "relation": "related",
+  "rationale": "Both are pre-market obligations tied to placing on the market, but drawing up documentation differs from ensuring design and manufacture comply with the Regulation.",
+  "confidence": 0.45
+ },
+ "req_223366d4ef32494d0cf1|req_adb2c3e0b55b39fcb180": {
+  "relation": "related",
+  "rationale": "Both concern technical documentation serving authorities, but the AI Act governs how it is drawn up to demonstrate compliance while the MDR requires providing it on request.",
+  "confidence": 0.55
+ },
+ "req_223366d4ef32494d0cf1|req_f692761c8847de531bf7": {
+  "relation": "overlapping",
+  "rationale": "Both require technical documentation that demonstrates conformity with the applicable requirements; they differ in the requirements covered (AI Act Section requirements vs. MDR Annex I GSPRs) and the AI Act adds clarity for authorities and notified bodies.",
+  "confidence": 0.7
+ },
+ "req_223366d4ef32494d0cf1|req_9b4ded6be54681198170": {
+  "relation": "related",
+  "rationale": "Both serve demonstrating compliance through technical documentation, but the MDR specifically requires justification, validation and verification of solutions for GSPRs.",
+  "confidence": 0.5
+ },
+ "req_223366d4ef32494d0cf1|req_1d2ffa6916427c4db4b1": {
+  "relation": "related",
+  "rationale": "Both aim at documentation demonstrating conformity, but the MDR specifically requires results and critical analyses of verification and validation tests, which the general AI Act duty does not specify.",
+  "confidence": 0.5
+ },
+ "req_29fede77b70eb0018abe|req_8b09cd7d09ccd90eaa0b": {
+  "relation": "overlapping",
+  "rationale": "Both require the technical documentation to contain elements listed in an annex; the required content differs (AI Act Annex IV vs. MDR Annexes II and III).",
+  "confidence": 0.55
+ },
+ "req_29fede77b70eb0018abe|req_e861032fd50ea8ce97dd": {
+  "relation": "related",
+  "rationale": "Both concern technical documentation content and adequacy, but containing Annex IV elements differs from documentation enabling assessment of MDR conformity.",
+  "confidence": 0.55
+ },
+ "req_29fede77b70eb0018abe|req_6caf3c968c615122a8af": {
+  "relation": "related",
+  "rationale": "Both set technical documentation content, but Annex IV elements differ from the MDR requirement to include risk management solutions and results.",
+  "confidence": 0.5
+ },
+ "req_29fede77b70eb0018abe|req_f3e6f2dc2ccd2d86d52c": {
+  "relation": "related",
+  "rationale": "Both set technical documentation content, but Annex IV elements differ from the MDR requirement to include the benefit-risk analysis.",
+  "confidence": 0.5
+ },
+ "req_44c7d39bc27da84c2ae2|req_adb2c3e0b55b39fcb180": {
+  "relation": "related",
+  "rationale": "Both concern the form in which technical documentation is provided, but an SME simplified form is a different obligation from supplying documentation or a summary on authority request.",
+  "confidence": 0.4
+ },
+ "req_44c7d39bc27da84c2ae2|req_f692761c8847de531bf7": {
+  "relation": "related",
+  "rationale": "Both concern technical documentation, but the SME simplified form rule does not address MDR conformity demonstration content.",
+  "confidence": 0.4
+ },
+ "req_44c7d39bc27da84c2ae2|req_6caf3c968c615122a8af": {
+  "relation": "related",
+  "rationale": "Same documentation topic, but using a simplified SME form is unrelated in substance to including risk management results.",
+  "confidence": 0.35
+ },
+ "req_44c7d39bc27da84c2ae2|req_5794dfb97c0b54aac789": {
+  "relation": "none",
+  "rationale": "Using a simplified technical documentation form is unrelated to disclosing the identity of a subcontracted designer or manufacturer in registration information.",
+  "confidence": 0.65
+ },
+ "req_787b4f6c131b78511c7a|req_18594ebf6755117f450f": {
+  "relation": "none",
+  "rationale": "Automatic event logging over the system lifetime and continuous lifecycle risk management are different obligations; only the lifecycle framing is shared.",
+  "confidence": 0.5
+ },
+ "req_787b4f6c131b78511c7a|req_a7562ef4293372aebcc8": {
+  "relation": "related",
+  "rationale": "Both concern recording of events, but automatic technical logging by the AI system differs from an organisational system for recording and reporting incidents and FSCAs.",
+  "confidence": 0.55
+ },
+ "req_787b4f6c131b78511c7a|req_f92dbb913c43f1d606a3": {
+  "relation": "none",
+  "rationale": "Technical logging capability and identifying foreseeable hazards are different obligations with no shared core.",
+  "confidence": 0.55
+ },
+ "req_787b4f6c131b78511c7a|req_0762852796742dbba756": {
+  "relation": "none",
+  "rationale": "Automatic logging and establishing a risk management plan are unrelated obligations.",
+  "confidence": 0.7
+ },
+ "req_5acf5d936362cc1ca777|req_a7562ef4293372aebcc8": {
+  "relation": "related",
+  "rationale": "Both concern recording risk-relevant events, but logging capability to identify risk situations differs from a system for recording and reporting incidents and FSCAs.",
+  "confidence": 0.55
+ },
+ "req_5acf5d936362cc1ca777|req_aae443ad8902b472a52e": {
+  "relation": "related",
+  "rationale": "Both concern identifying risks emerging in operation, but logging capability differs from evaluating post-market information within risk management.",
+  "confidence": 0.55
+ },
+ "req_5acf5d936362cc1ca777|req_f3e6f2dc2ccd2d86d52c": {
+  "relation": "none",
+  "rationale": "Logging to identify risk situations is not meaningfully connected to including a benefit-risk analysis in the technical documentation.",
+  "confidence": 0.6
+ },
+ "req_5acf5d936362cc1ca777|req_5ab59cb3ed32499c98af": {
+  "relation": "related",
+  "rationale": "Both relate to detecting and handling risk situations in use, but logging capability differs from QMS processes for reporting serious incidents.",
+  "confidence": 0.5
+ },
+ "req_952d4ef66ffcefe8f086|req_a7562ef4293372aebcc8": {
+  "relation": "related",
+  "rationale": "Both relate to post-market recording, but logging capability supporting post-market monitoring differs from a system for recording and reporting incidents.",
+  "confidence": 0.55
+ },
+ "req_952d4ef66ffcefe8f086|req_30ef5da2ae4fd8c53f7c": {
+  "relation": "related",
+  "rationale": "Both concern post-market monitoring, but the AI Act requires logs that facilitate it while the MDR requires the QMS to set up and maintain a PMS system.",
+  "confidence": 0.6
+ },
+ "req_952d4ef66ffcefe8f086|req_ba73e002c04b17195b34": {
+  "relation": "related",
+  "rationale": "Both concern post-market monitoring, but enabling it through logs differs from implementing and maintaining the PMS system itself.",
+  "confidence": 0.6
+ },
+ "req_952d4ef66ffcefe8f086|req_aae443ad8902b472a52e": {
+  "relation": "related",
+  "rationale": "Both connect to post-market information, but logging capability differs from evaluating PMS information within risk management.",
+  "confidence": 0.5
+ },
+ "req_89c0c9014fe9c80429e2|req_a7562ef4293372aebcc8": {
+  "relation": "related",
+  "rationale": "Both concern recording during operation, but logs for operational monitoring differ from an incident and FSCA recording and reporting system.",
+  "confidence": 0.45
+ },
+ "req_89c0c9014fe9c80429e2|req_5ab59cb3ed32499c98af": {
+  "relation": "related",
+  "rationale": "Both relate to monitoring use, but logs enabling operational monitoring differ from QMS vigilance reporting processes.",
+  "confidence": 0.4
+ },
+ "req_89c0c9014fe9c80429e2|req_aae443ad8902b472a52e": {
+  "relation": "related",
+  "rationale": "Both relate to information from operation, but logging capability for monitoring differs from evaluating post-market information in risk management.",
+  "confidence": 0.4
+ },
+ "req_89c0c9014fe9c80429e2|req_4c4a725c225168309b0f": {
+  "relation": "none",
+  "rationale": "Logs for monitoring operation are unrelated to verifying UDI assignments and registration information.",
+  "confidence": 0.85
+ },
+ "req_9acef5cfd35c4469d37c|req_187b41dfff2038354e8d": {
+  "relation": "none",
+  "rationale": "Designing for transparency of outputs and estimating risks of intended use and misuse are different obligations with no shared core.",
+  "confidence": 0.6
+ },
+ "req_9acef5cfd35c4469d37c|req_d8260100981f3887aec5": {
+  "relation": "related",
+  "rationale": "Both are design obligations, but the MDR general duty to design per the Regulation does not show the specific transparency design required by the AI Act.",
+  "confidence": 0.4
+ },
+ "req_9acef5cfd35c4469d37c|req_edfdef13239c7592c77b": {
+  "relation": "none",
+  "rationale": "Transparency of AI output is not meaningfully connected to QMS coverage of GSPR identification.",
+  "confidence": 0.55
+ },
+ "req_9acef5cfd35c4469d37c|req_f92dbb913c43f1d606a3": {
+  "relation": "none",
+  "rationale": "Designing for interpretable output and identifying foreseeable hazards are different obligations.",
+  "confidence": 0.65
+ },
+ "req_740f02198eed6beb3c9f|req_76ccd095ce7bf27511a8": {
+  "relation": "none",
+  "rationale": "Ensuring appropriate transparency is unrelated to establishing a risk management system; the shared 'Section 3' references point to different texts.",
+  "confidence": 0.65
+ },
+ "req_740f02198eed6beb3c9f|req_6caf3c968c615122a8af": {
+  "relation": "none",
+  "rationale": "Transparency to support provider and deployer obligations is unrelated to documenting risk management results.",
+  "confidence": 0.7
+ },
+ "req_740f02198eed6beb3c9f|req_128fa0cdd5ec71a1896a": {
+  "relation": "related",
+  "rationale": "Both concern informing those who use the product, but appropriate transparency for compliance differs from providing safety information and training to users as a risk control.",
+  "confidence": 0.55
+ },
+ "req_740f02198eed6beb3c9f|req_684311ea6a3cb80b904b": {
+  "relation": "none",
+  "rationale": "Transparency is unrelated to QMS coverage of risk management; the 'Section 3' references are coincidental.",
+  "confidence": 0.7
+ },
+ "req_2fd78cba2e97ffd6cb17|req_9662db731eeb5d4c85a6": {
+  "relation": "related",
+  "rationale": "Both are design obligations for use, but designing for effective human oversight differs from designing the device to be suitable for its intended purpose.",
+  "confidence": 0.4
+ },
+ "req_2fd78cba2e97ffd6cb17|req_187b41dfff2038354e8d": {
+  "relation": "none",
+  "rationale": "Designing for human oversight and estimating risks of intended use and foreseeable misuse are different obligations as stated.",
+  "confidence": 0.5
+ },
+ "req_2fd78cba2e97ffd6cb17|req_3b00443d6f388cb125d5": {
+  "relation": "related",
+  "rationale": "Both are software design requirements, but human oversight and interface tools differ from repeatability, reliability and performance.",
+  "confidence": 0.4
+ },
+ "req_2fd78cba2e97ffd6cb17|req_b0c5521117d98ec36112": {
+  "relation": "related",
+  "rationale": "Both govern software design and development, but human oversight capability differs from state-of-the-art lifecycle, risk management and V&V principles.",
+  "confidence": 0.45
+ },
+ "req_f80f704f002b3883301a|req_187b41dfff2038354e8d": {
+  "relation": "none",
+  "rationale": "The AI Act duty concerns enabling human overseers to understand and monitor the system; the MDR duty concerns estimating and evaluating risks of intended use and foreseeable misuse. No meaningful shared obligation.",
+  "confidence": 0.55
+ },
+ "req_f80f704f002b3883301a|req_28d79b110e5cd9766eca": {
+  "relation": "none",
+  "rationale": "Enabling oversight persons to understand capacities and monitor operation is unrelated to the MDR requirement that risks be minimised and acceptable against benefits.",
+  "confidence": 0.7
+ },
+ "req_f80f704f002b3883301a|req_5a973383b39e3ad25d62": {
+  "relation": "related",
+  "rationale": "Both address the human user of the system: the AI Act requires enabling overseers to understand and monitor it, while the MDR requires considering users' knowledge, training and environment when reducing use-error risks. Different obligations.",
+  "confidence": 0.6
+ },
+ "req_f80f704f002b3883301a|req_aae443ad8902b472a52e": {
+  "relation": "none",
+  "rationale": "Design for human oversight and monitoring by deployer staff differs from the manufacturer's evaluation of production and post-market surveillance information within risk management.",
+  "confidence": 0.55
+ },
+ "req_52f906fbed94151e9bdf|req_aae443ad8902b472a52e": {
+  "relation": "none",
+  "rationale": "Enabling awareness of automation bias has no meaningful connection to evaluating post-market surveillance information on hazards and risk acceptability.",
+  "confidence": 0.7
+ },
+ "req_52f906fbed94151e9bdf|req_187b41dfff2038354e8d": {
+  "relation": "related",
+  "rationale": "Over-reliance on output touches the risk of use and foreseeable misuse, but the AI Act requires a design that keeps overseers aware of automation bias whereas the MDR requires risk estimation and evaluation.",
+  "confidence": 0.5
+ },
+ "req_52f906fbed94151e9bdf|req_28d79b110e5cd9766eca": {
+  "relation": "none",
+  "rationale": "Automation-bias awareness for overseers is a different obligation from minimising risks and ensuring an acceptable benefit-risk balance.",
+  "confidence": 0.7
+ },
+ "req_52f906fbed94151e9bdf|req_128fa0cdd5ec71a1896a": {
+  "relation": "related",
+  "rationale": "Both concern informing users about safe use of the output, but the AI Act targets awareness of automation bias through system design while the MDR requires safety information and training as a risk-control step.",
+  "confidence": 0.6
+ },
+ "req_5d9fc1a257fa87be680b|req_187b41dfff2038354e8d": {
+  "relation": "none",
+  "rationale": "Enabling correct interpretation of outputs is unrelated to estimating and evaluating risks of intended use and misuse.",
+  "confidence": 0.6
+ },
+ "req_5d9fc1a257fa87be680b|req_aae443ad8902b472a52e": {
+  "relation": "none",
+  "rationale": "Output interpretability for overseers has no meaningful connection to evaluating production and post-market information in risk management.",
+  "confidence": 0.7
+ },
+ "req_5d9fc1a257fa87be680b|req_405ee278b8a939a3f9a8": {
+  "relation": "none",
+  "rationale": "Output interpretation for AI overseers and ADME study documentation for absorbed substances share no connection.",
+  "confidence": 0.97
+ },
+ "req_5d9fc1a257fa87be680b|req_edfdef13239c7592c77b": {
+  "relation": "none",
+  "rationale": "Enabling correct interpretation of AI output is unrelated to a QMS process for identifying applicable safety and performance requirements.",
+  "confidence": 0.8
+ },
+ "req_d64dc2694d0ba1ee0107|req_28d79b110e5cd9766eca": {
+  "relation": "none",
+  "rationale": "The ability of overseers to disregard or override outputs is a different matter from minimising risks against benefits.",
+  "confidence": 0.75
+ },
+ "req_d64dc2694d0ba1ee0107|req_f1f116e7defed2ea3d61": {
+  "relation": "none",
+  "rationale": "Override capability for AI outputs has no connection to the acceptable-risk standard for Annex XVI products.",
+  "confidence": 0.85
+ },
+ "req_d64dc2694d0ba1ee0107|req_9b67679f5a02dba9110b": {
+  "relation": "none",
+  "rationale": "Enabling overseers to override outputs is unrelated to cooperating with authorities on corrective actions.",
+  "confidence": 0.75
+ },
+ "req_d64dc2694d0ba1ee0107|req_3c7461e05b2ea52b53e9": {
+  "relation": "none",
+  "rationale": "Override capability for human overseers differs from maintaining device characteristics and performance over its lifetime.",
+  "confidence": 0.7
+ },
+ "req_a4058ddb93caedc309be|req_9b67679f5a02dba9110b": {
+  "relation": "none",
+  "rationale": "A stop or intervention function in the system is unrelated to cooperating with a competent authority on corrective actions.",
+  "confidence": 0.75
+ },
+ "req_a4058ddb93caedc309be|req_68e9faa5db22f461bd0c": {
+  "relation": "related",
+  "rationale": "Both concern bringing software-based systems to a safe condition, but the AI Act requires human intervention or a stop procedure while the MDR requires means to reduce risks in a single fault condition.",
+  "confidence": 0.55
+ },
+ "req_a4058ddb93caedc309be|req_6c6a106e94b3a5395099": {
+  "relation": "related",
+  "rationale": "A stop button can be one kind of protection measure, but the AI Act specifically requires intervention and safe-state halting for overseers, while the MDR requires protection measures and alarms for residual risks generally.",
+  "confidence": 0.6
+ },
+ "req_a4058ddb93caedc309be|req_3c7461e05b2ea52b53e9": {
+  "relation": "none",
+  "rationale": "The stop and intervention capability is unrelated to ensuring device performance is not degraded over its lifetime.",
+  "confidence": 0.6
+ },
+ "req_6d4c48b5b2387707d2a7|req_18594ebf6755117f450f": {
+  "relation": "related",
+  "rationale": "Both have a lifecycle dimension, but the AI Act requires consistent accuracy, robustness and cybersecurity performance while the MDR requires continuous iterative risk management.",
+  "confidence": 0.55
+ },
+ "req_6d4c48b5b2387707d2a7|req_3b00443d6f388cb125d5": {
+  "relation": "overlapping",
+  "rationale": "Both require software to be designed for reliable, consistent performance. The AI Act adds accuracy, cybersecurity and lifecycle consistency; the MDR frames it as repeatability, reliability and performance in line with intended use.",
+  "confidence": 0.7
+ },
+ "req_6d4c48b5b2387707d2a7|req_b0c5521117d98ec36112": {
+  "relation": "overlapping",
+  "rationale": "Both cover robust, secure software across its lifecycle, with information security and cybersecurity. The AI Act states performance outcomes (accuracy, robustness), while the MDR prescribes state-of-the-art development, risk management and verification/validation.",
+  "confidence": 0.55
+ },
+ "req_6d4c48b5b2387707d2a7|req_f78941a7ac4aa48716c3": {
+  "relation": "none",
+  "rationale": "Achieving accuracy, robustness and cybersecurity is a product design obligation; maintaining a general quality management system is a different, generic organisational obligation.",
+  "confidence": 0.55
+ },
+ "req_ee510542fc26c313aa7f|req_28d79b110e5cd9766eca": {
+  "relation": "none",
+  "rationale": "Resilience against unauthorised manipulation is a specific security obligation with no meaningful connection to the general benefit-risk acceptability requirement as stated.",
+  "confidence": 0.6
+ },
+ "req_ee510542fc26c313aa7f|req_9b67679f5a02dba9110b": {
+  "relation": "none",
+  "rationale": "Resilience against attacks is unrelated to cooperating with authorities on corrective actions.",
+  "confidence": 0.75
+ },
+ "req_ee510542fc26c313aa7f|req_6c6a106e94b3a5395099": {
+  "relation": "related",
+  "rationale": "Both involve protective measures against risks, but the AI Act specifically targets resilience against third-party exploitation of vulnerabilities, whereas the MDR requires protection measures and alarms for residual risks.",
+  "confidence": 0.45
+ },
+ "req_ee510542fc26c313aa7f|req_128fa0cdd5ec71a1896a": {
+  "relation": "none",
+  "rationale": "Technical resilience against attacks has no meaningful connection to providing safety information and training to users.",
+  "confidence": 0.75
+ },
+ "req_f2f0e524291d9e02d468|req_6c6a106e94b3a5395099": {
+  "relation": "related",
+  "rationale": "Both require measures appropriate to the risks, but the AI Act concerns cybersecurity solutions specifically while the MDR concerns protection measures and alarms for risks that cannot be eliminated.",
+  "confidence": 0.5
+ },
+ "req_f2f0e524291d9e02d468|req_9b4ded6be54681198170": {
+  "relation": "related",
+  "rationale": "Both concern the adequacy of adopted technical solutions, but the AI Act requires cybersecurity solutions appropriate to risks while the MDR requires documenting justification and verification of solutions for the GSPRs.",
+  "confidence": 0.5
+ },
+ "req_f2f0e524291d9e02d468|req_f92dbb913c43f1d606a3": {
+  "relation": "related",
+  "rationale": "Risk-appropriate cybersecurity depends on knowing the risks, but the AI Act requires appropriate security solutions while the MDR requires hazard identification and analysis.",
+  "confidence": 0.45
+ },
+ "req_f2f0e524291d9e02d468|req_e861032fd50ea8ce97dd": {
+  "relation": "none",
+  "rationale": "Appropriateness of cybersecurity solutions is unrelated to the general requirement that technical documentation allow conformity assessment.",
+  "confidence": 0.6
+ },
+ "req_fc217cd1829fdc9e55f1|req_9b4ded6be54681198170": {
+  "relation": "related",
+  "rationale": "Documented verification of adopted solutions could cover AI-specific security measures, but the AI Act requires the measures themselves while the MDR requires their justification and V&V in technical documentation.",
+  "confidence": 0.45
+ },
+ "req_fc217cd1829fdc9e55f1|req_8902ddd7e435ab9af86c": {
+  "relation": "none",
+  "rationale": "Measures against data poisoning and adversarial attacks share nothing with documenting the intended patient population and indications.",
+  "confidence": 0.9
+ },
+ "req_fc217cd1829fdc9e55f1|req_68e9faa5db22f461bd0c": {
+  "relation": "related",
+  "rationale": "Both address software failures and their consequences, but the AI Act targets AI-specific attacks and model flaws while the MDR targets risks from single fault conditions.",
+  "confidence": 0.5
+ },
+ "req_fc217cd1829fdc9e55f1|req_5a973383b39e3ad25d62": {
+  "relation": "none",
+  "rationale": "AI-specific security measures are unrelated to considering user knowledge and conditions to reduce use error.",
+  "confidence": 0.8
+ },
+ "req_9ddcd8206d82e4e43126|req_4e60309bbbb0a5e9989f": {
+  "relation": "equivalent",
+  "rationale": "Both require establishing, implementing, documenting and maintaining a risk management system, in nearly identical wording.",
+  "confidence": 0.9
+ },
+ "req_9ddcd8206d82e4e43126|req_0762852796742dbba756": {
+  "relation": "overlapping",
+  "rationale": "Both concern establishing and documenting risk management. The AI Act requires a full risk management system to be implemented and maintained; the MDR item specifically requires a documented risk management plan for each device.",
+  "confidence": 0.55
+ },
+ "req_9ddcd8206d82e4e43126|req_76ccd095ce7bf27511a8": {
+  "relation": "equivalent",
+  "rationale": "Both oblige the provider or manufacturer to establish, document, implement and maintain a risk management system.",
+  "confidence": 0.85
+ },
+ "req_9ddcd8206d82e4e43126|req_f92dbb913c43f1d606a3": {
+  "relation": "related",
+  "rationale": "Hazard identification is an activity within risk management, but having a risk management system does not show that known and foreseeable hazards were identified and analysed.",
+  "confidence": 0.5
+ },
+ "req_9ef4932bc8489c588e88|req_18594ebf6755117f450f": {
+  "relation": "equivalent",
+  "rationale": "Both require risk management as a continuous iterative process throughout the entire lifecycle with regular systematic updating; the AI Act adds only explicit planning and review.",
+  "confidence": 0.85
+ },
+ "req_9ef4932bc8489c588e88|req_0762852796742dbba756": {
+  "relation": "related",
+  "rationale": "Both concern how risk management is organised, but the AI Act requires a continuous iterative lifecycle process while the MDR requires a documented risk management plan per device.",
+  "confidence": 0.55
+ },
+ "req_9ef4932bc8489c588e88|req_187b41dfff2038354e8d": {
+  "relation": "related",
+  "rationale": "Both are risk management obligations, but one defines the continuous lifecycle character of the process and the other requires risk estimation and evaluation for intended use and misuse.",
+  "confidence": 0.6
+ },
+ "req_9ef4932bc8489c588e88|req_aae443ad8902b472a52e": {
+  "relation": "related",
+  "rationale": "Both concern keeping risk management up to date, but the AI Act requires a continuous iterative process with review while the MDR specifically requires evaluating production and post-market information on risks.",
+  "confidence": 0.5
+ },
+ "req_8fb8d1d1d56d9b625d77|req_187b41dfff2038354e8d": {
+  "relation": "overlapping",
+  "rationale": "Both require analysing risks of use in accordance with the intended purpose. The AI Act covers identification and analysis including fundamental-rights risks; the MDR covers estimation and evaluation and extends to reasonably foreseeable misuse.",
+  "confidence": 0.55
+ },
+ "req_8fb8d1d1d56d9b625d77|req_aae443ad8902b472a52e": {
+  "relation": "related",
+  "rationale": "Both are risk analysis steps, but the AI Act requires identifying risks under intended use while the MDR requires evaluating the impact of production and post-market information.",
+  "confidence": 0.6
+ },
+ "req_8fb8d1d1d56d9b625d77|req_f92dbb913c43f1d606a3": {
+  "relation": "overlapping",
+  "rationale": "Both require identifying and analysing known and foreseeable risks or hazards. The AI Act extends to fundamental rights and is limited to intended-purpose use; the MDR addresses hazards per device.",
+  "confidence": 0.7
+ },
+ "req_8fb8d1d1d56d9b625d77|req_edfdef13239c7592c77b": {
+  "relation": "related",
+  "rationale": "Both involve identification activities in compliance processes, but the AI Act requires identifying risks while the MDR requires a QMS process identifying applicable safety and performance requirements.",
+  "confidence": 0.45
+ },
+ "req_4629fd30100cb059e2e7|req_187b41dfff2038354e8d": {
+  "relation": "equivalent",
+  "rationale": "Both require estimation and evaluation of risks under intended use and reasonably foreseeable misuse, in substantively the same terms.",
+  "confidence": 0.9
+ },
+ "req_4629fd30100cb059e2e7|req_aae443ad8902b472a52e": {
+  "relation": "related",
+  "rationale": "Both are risk evaluation steps, but one evaluates risks under intended use and misuse while the other evaluates the impact of production and post-market information.",
+  "confidence": 0.6
+ },
+ "req_4629fd30100cb059e2e7|req_f92dbb913c43f1d606a3": {
+  "relation": "related",
+  "rationale": "Both are risk management steps, but risk estimation and evaluation differs from hazard identification and analysis.",
+  "confidence": 0.6
+ },
+ "req_4629fd30100cb059e2e7|req_28d79b110e5cd9766eca": {
+  "relation": "related",
+  "rationale": "Both concern risks of use, but the AI Act requires estimating and evaluating them while the MDR requires that they be minimised and acceptable against benefits.",
+  "confidence": 0.55
+ },
+ "req_57c5732fe6623dfcbb25|req_aae443ad8902b472a52e": {
+  "relation": "overlapping",
+  "rationale": "Both require feeding post-market data into the evaluation of risks. The MDR is broader, also covering production-phase information and effects on benefit-risk ratio and acceptability.",
+  "confidence": 0.75
+ },
+ "req_57c5732fe6623dfcbb25|req_30ef5da2ae4fd8c53f7c": {
+  "relation": "related",
+  "rationale": "Both concern post-market monitoring, but the AI Act requires evaluating risks from its data while the MDR requires the QMS to set up and maintain a surveillance system.",
+  "confidence": 0.65
+ },
+ "req_57c5732fe6623dfcbb25|req_187b41dfff2038354e8d": {
+  "relation": "related",
+  "rationale": "Both are risk evaluation activities, but the AI Act targets other risks emerging from post-market data while the MDR targets risks of intended use and foreseeable misuse.",
+  "confidence": 0.6
+ },
+ "req_57c5732fe6623dfcbb25|req_6caf3c968c615122a8af": {
+  "relation": "related",
+  "rationale": "Both relate to risk management, but the AI Act requires evaluating risks from post-market data while the MDR requires documenting risk management results in technical documentation.",
+  "confidence": 0.55
+ },
+ "req_b37432aa511ca0d1534c|req_187b41dfff2038354e8d": {
+  "relation": "related",
+  "rationale": "Both are risk management steps, but adopting targeted risk control measures differs from estimating and evaluating risks.",
+  "confidence": 0.6
+ },
+ "req_b37432aa511ca0d1534c|req_edfdef13239c7592c77b": {
+  "relation": "related",
+  "rationale": "Both involve addressing identified needs, but the AI Act requires risk management measures for identified risks while the MDR requires a QMS process to identify GSPRs and explore options to meet them.",
+  "confidence": 0.5
+ },
+ "req_b37432aa511ca0d1534c|req_aae443ad8902b472a52e": {
+  "relation": "related",
+  "rationale": "Both are risk management activities, but adopting risk measures differs from evaluating production and post-market information on risks.",
+  "confidence": 0.55
+ },
+ "req_b37432aa511ca0d1534c|req_76ccd095ce7bf27511a8": {
+  "relation": "related",
+  "rationale": "Adopting risk measures is part of risk management, but the MDR item requires the overall system, and having one does not show targeted measures were adopted.",
+  "confidence": 0.5
+ },
+ "req_15a6f8ba24e2a142813d|req_2dcbe5c5f04b8935445d": {
+  "relation": "equivalent",
+  "rationale": "Both require that the residual risk associated with each hazard and the overall residual risk be judged acceptable, in near-identical wording.",
+  "confidence": 0.92
+ },
+ "req_15a6f8ba24e2a142813d|req_187b41dfff2038354e8d": {
+  "relation": "related",
+  "rationale": "Both belong to risk management, but residual risk acceptability is a different obligation from estimating and evaluating risks.",
+  "confidence": 0.6
+ },
+ "req_15a6f8ba24e2a142813d|req_f92dbb913c43f1d606a3": {
+  "relation": "related",
+  "rationale": "Both concern hazards within risk management, but residual risk acceptability per hazard differs from identifying and analysing the hazards.",
+  "confidence": 0.55
+ },
+ "req_15a6f8ba24e2a142813d|req_aae443ad8902b472a52e": {
+  "relation": "related",
+  "rationale": "Both touch risk acceptability, but the AI Act requires residual risks to be acceptable while the MDR requires evaluating the impact of production and post-market information on acceptability.",
+  "confidence": 0.55
+ },
+ "req_9ae7f0fbd8f3998d64c2|req_187b41dfff2038354e8d": {
+  "relation": "related",
+  "rationale": "Both are risk management steps, but eliminating or reducing risks by design differs from estimating and evaluating them.",
+  "confidence": 0.6
+ },
+ "req_9ae7f0fbd8f3998d64c2|req_5a973383b39e3ad25d62": {
+  "relation": "related",
+  "rationale": "Both concern eliminating or reducing risks, but the AI Act requires doing so by design generally while the MDR requires considering user characteristics for use-error risks.",
+  "confidence": 0.55
+ },
+ "req_9ae7f0fbd8f3998d64c2|req_6c6a106e94b3a5395099": {
+  "relation": "related",
+  "rationale": "Both are risk control priorities, but elimination or reduction by design differs from protection measures and alarms for risks that cannot be eliminated.",
+  "confidence": 0.65
+ },
+ "req_9ae7f0fbd8f3998d64c2|req_68e9faa5db22f461bd0c": {
+  "relation": "related",
+  "rationale": "Both require eliminating or reducing risks as far as possible, but the AI Act concerns identified risks through design while the MDR concerns single-fault conditions in software.",
+  "confidence": 0.55
+ },
+ "req_66d6b5bd0e84458b37d1|req_6c6a106e94b3a5395099": {
+  "relation": "equivalent",
+  "rationale": "Both require, where appropriate, adequate mitigation or protection measures for risks that cannot be eliminated; the MDR's mention of alarms is merely an example.",
+  "confidence": 0.7
+ },
+ "req_66d6b5bd0e84458b37d1|req_402bfad2a3661bb840a3": {
+  "relation": "related",
+  "rationale": "Both concern controlling risks, but the AI Act requires mitigation and control measures for residual risks while the MDR requires a QMS process for corrective and preventive actions.",
+  "confidence": 0.5
+ },
+ "req_66d6b5bd0e84458b37d1|req_9b67679f5a02dba9110b": {
+  "relation": "related",
+  "rationale": "Both concern mitigating risks, but the AI Act requires mitigation measures in design while the MDR requires cooperation with authorities on corrective actions for marketed devices.",
+  "confidence": 0.45
+ },
+ "req_66d6b5bd0e84458b37d1|req_187b41dfff2038354e8d": {
+  "relation": "related",
+  "rationale": "Both belong to risk management, but implementing mitigation measures differs from estimating and evaluating risks.",
+  "confidence": 0.55
+ },
+ "req_7305e191def4b6891a2e|req_128fa0cdd5ec71a1896a": {
+  "relation": "overlapping",
+  "rationale": "Both require providing information and, where appropriate, training as a risk control measure. The AI Act refers to Article 13 information to deployers; the MDR to safety information (warnings, precautions, contra-indications) to users.",
+  "confidence": 0.75
+ },
+ "req_7305e191def4b6891a2e|req_515da08731958535fe72": {
+  "relation": "none",
+  "rationale": "Providing information and training to deployers is unrelated to giving an authorised representative access to documentation.",
+  "confidence": 0.8
+ },
+ "req_7305e191def4b6891a2e|req_1911b78631c0bbe692ff": {
+  "relation": "none",
+  "rationale": "Information and training to deployers has no connection to documentation for custom-made devices.",
+  "confidence": 0.85
+ },
+ "req_7305e191def4b6891a2e|req_8b09cd7d09ccd90eaa0b": {
+  "relation": "none",
+  "rationale": "Providing information and training to deployers is distinct from the content requirements for technical documentation.",
+  "confidence": 0.6
+ },
+ "req_09cb7bbc00d0433be101|req_5a973383b39e3ad25d62": {
+  "relation": "overlapping",
+  "rationale": "Both require considering users' technical knowledge, experience, education, training and use context when reducing use-related risks. The MDR adds users' medical and physical conditions and design for lay or disabled users.",
+  "confidence": 0.75
+ },
+ "req_09cb7bbc00d0433be101|req_431559873f08c16e363f": {
+  "relation": "related",
+  "rationale": "Both address use-related risks and the use environment, but the AI Act focuses on deployer knowledge and context while the MDR requires reducing risks from ergonomic features and environment.",
+  "confidence": 0.55
+ },
+ "req_09cb7bbc00d0433be101|req_68e9faa5db22f461bd0c": {
+  "relation": "none",
+  "rationale": "Considering deployer knowledge and context has no meaningful connection to handling single fault conditions in software.",
+  "confidence": 0.55
+ },
+ "req_09cb7bbc00d0433be101|req_187b41dfff2038354e8d": {
+  "relation": "related",
+  "rationale": "Both concern risks of use, but the AI Act requires considering deployer knowledge and context in risk reduction while the MDR requires estimating and evaluating risks of intended use and misuse.",
+  "confidence": 0.55
+ }
+}

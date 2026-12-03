@@ -2,6 +2,7 @@
 
 Usage: uv run python scripts/example_queries.py 1 docs/phase1_example_queries.md
        uv run python scripts/example_queries.py 2 docs/phase2_example_queries.md
+       uv run python scripts/example_queries.py 3 docs/phase3_example_queries.md
 All queries are read-only and parameterised.
 """
 
@@ -163,6 +164,86 @@ ORDER BY provision, strength
 ]
 
 
+PHASE3_QUERIES: list[tuple[str, str, dict]] = [
+    (
+        "What changed in AI Act Art. 10 between text versions, and why",
+        """
+MATCH (old:Provision)-[n:NEXT_VERSION]->(new:Provision)
+WHERE old.canonical_id STARTS WITH 'art_10' AND n.own_text_changed
+RETURN old.path AS provision, old.celex AS from_text, new.celex AS to_text, n.reasons AS why
+UNION
+MATCH (p:Provision)-[r:REMOVED_IN]->(v:RegulationVersion)
+WHERE p.canonical_id STARTS WITH 'art_10'
+RETURN p.path + ' (removed)' AS provision, p.celex AS from_text, v.celex AS to_text,
+       r.reasons AS why
+""",
+        {},
+    ),
+    (
+        "AI Act Art. 10(5) as of a date (text in force then)",
+        """
+MATCH (v:RegulationVersion)-[:HAS_PROVISION]->(:Provision)-[:HAS_PART*0..]->(p:Provision)
+WHERE v.celex IN ['32024R1689', '02024R1689-20260727'] AND p.canonical_id = $cid
+  AND v.valid_from <= $day AND (v.valid_to IS NULL OR v.valid_to > $day)
+RETURN v.celex AS text_version, p.path AS provision, substring(p.text, 0, 140) AS text
+""",
+        {"cid": "art_10.par_5", "day": "2026-03-01"},
+    ),
+    (
+        "When the requirements for Art. 6(1) (Annex I) high-risk systems apply, per version",
+        """
+MATCH (rule:ApplicationRule {condition_key: 'art_6_1'})-[:STATED_IN]->(p:Provision)
+MATCH (v:RegulationVersion {celex: p.celex})
+RETURN v.celex AS text_version, v.valid_from AS text_valid_from, v.valid_to AS text_valid_to,
+       p.path AS stated_in, rule.applies_from AS applies_from, rule.quote AS quote
+ORDER BY text_valid_from
+""",
+        {},
+    ),
+    (
+        "AI Act requirements that substantially overlap MDR requirements",
+        """
+MATCH (a:Requirement)-[o:OVERLAPS_WITH]->(m:Requirement)
+WHERE o.relation IN ['equivalent', 'overlapping'] AND o.status <> 'rejected'
+MATCH (a)-[:QUOTES]->(qa:Provision), (m)-[:QUOTES]->(qm:Provision)
+RETURN qa.path AS ai_act, qm.path AS mdr, o.relation AS relation,
+       substring(o.rationale, 0, 120) AS rationale
+ORDER BY ai_act
+""",
+        {},
+    ),
+    (
+        "Evidence reuse: AI Act requirements without current full evidence whose overlapping MDR "
+        "requirement is evidenced",
+        """
+MATCH (:Assessment {id: $assessment})-[:IN_SCOPE]->(:Provision)-[:STATES]->(a:Requirement)
+WHERE NOT EXISTS {
+  (d:Document)-[:HAS_SECTION]->(:Section)-[e:EVIDENCES {strength: 'full'}]->(a)
+  WHERE d.valid_to IS NULL AND e.status <> 'rejected'
+}
+MATCH (a)-[o:OVERLAPS_WITH]->(m:Requirement)
+WHERE o.relation IN ['equivalent', 'overlapping']
+MATCH (d:Document)-[:HAS_SECTION]->(s:Section)-[e:EVIDENCES {strength: 'full'}]->(m)
+WHERE d.valid_to IS NULL AND e.status <> 'rejected'
+MATCH (a)-[:QUOTES]->(qa:Provision), (m)-[:QUOTES]->(qm:Provision)
+RETURN qa.path AS ai_act_requirement, o.relation AS relation, qm.path AS mdr_requirement,
+       collect(DISTINCT s.label) AS evidence_to_check
+""",
+        {"assessment": "ASM-DA-001"},
+    ),
+    (
+        "Two assessments of the same product: what each relies on",
+        """
+MATCH (a:Assessment)-[:ABOUT]->(:Product {name: 'Doku-Assistent'})
+OPTIONAL MATCH (a)-[:CITES]->(p:Provision)
+RETURN a.id AS assessment, collect(p.regulation + ' ' + p.path) AS cites_provisions
+ORDER BY assessment
+""",
+        {},
+    ),
+]
+
+
 def _cell(value: object) -> str:
     text = ", ".join(map(str, value)) if isinstance(value, list) else str(value)
     text = text.replace("|", "\\|").replace("\n", " ")
@@ -171,7 +252,7 @@ def _cell(value: object) -> str:
 
 def main(phase: str, out: Path) -> None:
     settings = get_settings()
-    queries = QUERIES if phase == "1" else PHASE2_QUERIES
+    queries = {"1": QUERIES, "2": PHASE2_QUERIES, "3": PHASE3_QUERIES}[phase]
     lines = [
         f"# Phase {phase} example queries",
         "",
