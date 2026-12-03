@@ -39,6 +39,9 @@ class Settings(BaseSettings):
 
     data_dir: Path = PROJECT_ROOT / "data"
     evals_dir: Path = PROJECT_ROOT / "evals"
+    # Phase 2: the (synthetic) technical file under assessment and its assessment id
+    product_dir: Path = PROJECT_ROOT / "data" / "product" / "doku-assistent"
+    assessment_id: str = "ASM-DA-001"
 
     @property
     def raw_dir(self) -> Path:
