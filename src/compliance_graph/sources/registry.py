@@ -69,10 +69,14 @@ REGULATIONS: dict[str, RegulationSpec] = {
         celex_base="32017R0745",
         short_name="MDR",
         scope=(
+            # definitions ('medical device', 'intended purpose', ...), for citation only
+            ScopeItem("art_2", extract=False),
             ScopeItem("art_10"),  # general obligations of manufacturers
             # Annex I Chapter I (GSPR 1-9) and the software-related Section 17 of Chapter II.
             ScopeItem("anx_I", include=("anx_I.ch_I", "anx_I.sec_17")),
             ScopeItem("anx_II"),  # technical documentation
+            # classification rule for software (Rule 11, Section 6.3), for citation only
+            ScopeItem("anx_VIII", include=("anx_VIII.sec_6.3",), extract=False),
         ),
         implicit_actor=ImplicitActor(actor="manufacturer", basis="art_10.par_1"),
     ),

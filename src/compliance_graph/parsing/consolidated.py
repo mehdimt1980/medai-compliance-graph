@@ -305,6 +305,20 @@ def _attach_point(parent: _Node, label: str, root: _Node, ctx: _Ctx) -> _Node:
         prefix = m.group(1).rsplit(".", 1)[0]
         if prefix in ctx.sections and parent.contains(ctx.sections[prefix]):
             return ctx.sections[prefix]
+        if parent.kind in _GROUP_KINDS and "." not in prefix:
+            # Some annexes number a chapter's items 3.1, 3.2, ... without a "3." heading
+            # (MDR Annex VIII Chapter II). Citations still say "Section 3.2", so group them
+            # under an explicitly marked implicit section instead of failing.
+            implicit = _Node(
+                canonical_id=f"{root.canonical_id}.sec_{prefix}",
+                path=f"{root.path} §{prefix}",
+                kind="section",
+                label=f"{prefix}.",
+                heading=f"(implicit: the text numbers {prefix}.x without a section {prefix})",
+            )
+            _register(implicit, parent, ctx)
+            ctx.sections[prefix] = implicit
+            return implicit
         ctx.issues.append(f"{parent.path}: sub-section {label!r} without section {prefix}")
         return parent
     if _NUM_LABEL.match(label):
