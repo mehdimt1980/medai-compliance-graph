@@ -19,8 +19,9 @@ QUERIES: list[tuple[str, str, dict]] = [
 MATCH (v:RegulationVersion)-[:HAS_PROVISION]->(a:Provision {kind: 'article'})
 WHERE v.celex STARTS WITH '02024R1689' AND a.canonical_id IN $articles
 MATCH (a)-[:HAS_PART*0..]->(:Provision)-[:STATES]->(r:Requirement {actor: 'provider'})
-RETURN a.path AS article, a.heading AS heading, count(r) AS requirements,
-       sum(CASE WHEN r.actor_explicit THEN 0 ELSE 1 END) AS implicit_actor
+WITH a, count(r) AS requirements,
+     sum(CASE WHEN r.actor_explicit THEN 0 ELSE 1 END) AS implicit_actor
+RETURN a.path AS article, a.heading AS heading, requirements, implicit_actor
 ORDER BY toInteger(substring(a.canonical_id, 4))
 """,
         {"articles": [f"art_{n}" for n in range(9, 16)]},

@@ -81,6 +81,13 @@ It must read as professional engineering: clean code, tests, small commits, hone
 
 Work one phase at a time; stop and report at the end of each phase.
 
+Status (2026-12-03): Phase 1 done. 282 requirements extracted by Claude Code agents
+(claude-opus-5-5, replay provider) because the Anthropic API key had no credit; all still
+`proposed` (not human-reviewed). The extraction gold set was drafted by Claude, so the eval
+carries an independence caveat; an API run with another model is the pending independent check.
+Known parser weakness: a DELETED marker in the flat layout attaches to the preceding open
+paragraph (e.g. Art. 10(4) shows the deletion of 10(5)).
+
 ## Layout
 ```
 src/compliance_graph/
@@ -120,6 +127,10 @@ uv run cgraph schema                      # constraints + indexes, idempotent
 uv run cgraph fetch --regulation ai_act   # download from Cellar into data/raw/
 uv run cgraph ingest --regulation ai_act  # parse -> data/processed/*.json -> Neo4j
 uv run cgraph extract --regulation ai_act --provider anthropic
+# Agent-session extraction (no API): export prompts, answer them, check, replay
+uv run cgraph export-prompts -r ai_act --out data/agent/prompts_ai_act.jsonl
+uv run cgraph check-answers -r ai_act --answers data/agent/answers_ai_act.json --out fb.json
+uv run cgraph extract -r ai_act --answers data/agent/answers_ai_act.json --answers-model claude-opus-5-5
 uv run cgraph review
 uv run cgraph eval-extraction
 uv run pytest -m "not integration"        # fast, offline
