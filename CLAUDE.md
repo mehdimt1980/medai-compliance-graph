@@ -100,7 +100,12 @@ Status (2026-12-03): Phases 1-4 done.
   one retry, then AgentError); mcp_server.py (MCP SDK 2.x low-level Server; `cgraph mcp`);
   agent eval 17/17 by Claude Code agents via `cgraph agent tool --session` (tool_log.jsonl
   for grounding). Never show evals/gold/agent_questions.json to an answering agent.
-- Known weaknesses: retrieval misses (Art. 14(4)(d) evidence, P07 overlap pair); changed
+- Independent checks with OpenAI gpt-6-luna (provider "openai"; JSON via Chat Completions,
+  tools via the Responses API): extraction F1 0.89/0.86 (semantic/quote); agent eval 15, 16,
+  14 of 17 (S05 answered from memory in 2 of 4 runs); planted gaps judged offline with
+  --no-store: 4/5, 2/3, 15/20, 1/1. Run judges you only want to evaluate with --no-store.
+- Known weaknesses: an outdated requirement with a weak current "partial" link shows as
+  partial, not outdated; retrieval misses (Art. 14(4)(d) evidence, P07 overlap pair); changed
   sections of superseded documents are only judged if retrieval surfaced them; conditional
   obligations ("SMEs that opt ... shall") are not modelled; MDR application dates (Art. 123)
   are not ingested; MDR texts before 2024-07 use an older layout and are not parsed.

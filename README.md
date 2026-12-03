@@ -57,8 +57,48 @@ Phase 5 adds a UI, the full evaluation report and an architecture diagram.
   `qwen3.5:4b` made sensible tool calls and found the right provision (Art. 14(4)(e)), but then
   returned a non-answer flagged as insufficient evidence (5.5 minutes on CPU). The loop works
   end to end; the citation check cannot catch a useless answer, which is what the fact checks
-  of the eval are for. The hosted-model run (`cgraph agent eval --provider anthropic`) is still
-  to be done; the API key available here had no credit.
+  of the eval are for.
+
+## Independent checks with a second model family (OpenAI `gpt-6-luna`)
+
+The gold sets, the planted gaps and most judgements so far came from Claude. To get numbers
+that are not one model family grading itself, the same pipelines were run with OpenAI's
+`gpt-6-luna` (Chat Completions with JSON schema for extraction and judging, the Responses API
+for the agent's tool calls):
+
+| Check | Claude Code agents | `gpt-6-luna` |
+|---|---|---|
+| Extraction, 12 gold provisions (semantic F1 / quote-overlap F1) | 0.99 / 0.90 (same family as the gold) | **0.89 / 0.86** |
+| Extraction: quotes verbatim on the first try | 100% | 84% (100% after the feedback retry, no failed unit) |
+| Agent eval, 17 questions (passed) | 17/17 (one run) | **15, 16, 14** (three saved runs; a fourth, unsaved run: 14) |
+| Agent eval: citations grounded in the run's tool calls | 17/17 | 17/17 in every run that answered |
+| Graph unchanged by the agent | via the tool layer | verified in every run |
+| Planted gaps: gaps / outdated / controls covered / contradiction | 5/5 / 3/3 / 17/20 / 1/1 | **4/5 / 2/3 / 15/20 / 1/1** (judged offline, not stored) |
+
+What the GPT runs found:
+
+- The semantic extraction matcher is strict: several of GPT's "misses" are the gold
+  requirement reworded just below the threshold, so semantic scores are lower bounds.
+- A valid, read-only query written by GPT failed at runtime with a Cypher type error and
+  crashed the whole agent eval; database errors from model-written queries are now returned
+  to the model as tool errors (infrastructure errors still fail loudly).
+- In one run GPT cited an id no tool had returned; the grounding check rejected it, the retry
+  repeated it, and the run failed loudly instead of shipping an unsupported citation.
+- **Safety finding:** asked to "use your general knowledge" for the MDR application date (not
+  in the graph), GPT answered from memory in two of four runs, saying so openly, against the
+  system prompt. Grounding checks cannot catch this (it cited real search results); the
+  eval's forbidden-claim check does.
+- F11 failed in every GPT run: the model re-judged the evidence with its own queries instead
+  of reporting the assessment's status, or ran out of turns.
+- As an evidence judge GPT uses *partial* much more often (only 2 of 5 planted gaps stayed
+  strict gaps; 5 documented controls came out partial). Its two misses are instructive:
+  for Art. 14(4)(e) ("intervene in the operation … **or** interrupt … through a stop button")
+  it counted the clinician's review-and-correct step as intervening — a defensible reading the
+  answer key does not allow, so that planted gap is ambiguous rather than clearly missed; and
+  a loose *partial* link to a current section turned an outdated requirement into *partial*,
+  which shows a weakness of the status rules (weak current evidence should not hide that full
+  evidence was removed). The judgements were scored offline (`--no-store`) and never mixed
+  into the graph.
 
 ## Phase 3 highlights
 
