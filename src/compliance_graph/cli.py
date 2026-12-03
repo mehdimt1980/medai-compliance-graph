@@ -220,6 +220,66 @@ def export_prompts(
     typer.echo(f"Wrote {len(units)} prompts to {out}")
 
 
+@app.command("check-answers")
+def check_answers(
+    regulation: RegulationOpt,
+    answers: Annotated[list[Path], typer.Option(help="Answers JSON file(s) to check")],
+    out: Annotated[Path, typer.Option(help="Write retry feedback per failing unit here")],
+) -> None:
+    """Run the pipeline's validation on replay answers; write the retry feedback it would send.
+
+    Only the latest attempt of each unit is checked (a list of attempts ends with the newest).
+    """
+    import json
+
+    from pydantic import ValidationError
+
+    from compliance_graph import ingest, prompts
+    from compliance_graph.config import get_settings
+    from compliance_graph.extraction.quotes import quote_problems
+    from compliance_graph.extraction.schema import ExtractionResult
+    from compliance_graph.extraction.units import extraction_units
+    from compliance_graph.llm import format_validation_error
+    from compliance_graph.sources.registry import get_spec
+
+    settings = get_settings()
+    spec = get_spec(regulation)
+    celex = ingest.latest_processed(spec, settings.processed_dir)
+    units = {
+        u.path: u
+        for u in extraction_units(ingest.load_processed(settings.processed_dir, celex), spec)
+    }
+    merged: dict = {}
+    for path in answers:
+        merged.update(json.loads(path.read_text(encoding="utf-8")))
+    missing = sorted(set(units) - set(merged))
+    unknown = sorted(set(merged) - set(units))
+    feedback: dict[str, str] = {}
+    for unit_path, value in merged.items():
+        if unit_path not in units:
+            continue
+        latest = value[-1] if isinstance(value, list) else value
+        raw = latest if isinstance(latest, str) else json.dumps(latest, ensure_ascii=False)
+        try:
+            result = ExtractionResult.model_validate_json(raw)
+        except ValidationError as exc:
+            errors = format_validation_error(exc)
+        else:
+            unit = units[unit_path]
+            problems = quote_problems(result, unit.text, unit.uid)
+            errors = "\n".join(f"- {p}" for p in problems)
+        if errors:
+            feedback[unit_path] = prompts.render("retry_feedback", errors=errors)
+    out.write_text(json.dumps(feedback, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    typer.echo(
+        f"{len(merged)} answers, {len(feedback)} failing, {len(missing)} missing, "
+        f"{len(unknown)} unknown paths -> {out}"
+    )
+    for name, items in (("missing", missing), ("unknown", unknown)):
+        for item in items:
+            typer.echo(f"  {name}: {item}")
+
+
 def _embedder(settings):
     from compliance_graph.evaluation.embeddings import E5Embedder
 
