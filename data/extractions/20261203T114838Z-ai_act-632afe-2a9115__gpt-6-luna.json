@@ -1,0 +1,605 @@
+{
+  "run_id": "20261203T114838Z-ai_act-632afe-2a9115",
+  "regulation_key": "ai_act",
+  "celex": "02024R1689-20260727",
+  "provider": "openai",
+  "model": "gpt-6-luna",
+  "prompt_version": "extract-v1",
+  "prompt_sha": "632afed0d76655e6",
+  "git_rev": "91e8ff2",
+  "started_at": "2026-12-03T11:48:38.405415Z",
+  "finished_at": "2026-12-03T11:49:52.097794Z",
+  "units": [
+    {
+      "unit_uid": "02024R1689-20260727/art_9.par_2",
+      "provision_uid": "02024R1689-20260727/art_9.par_2",
+      "path": "Art. 9(2)",
+      "text_sha256": "610953d90e8dfd4451b04de8115c605db0057df5190b6c43fbfe3454f3f56dba",
+      "cached": false,
+      "attempts": 1,
+      "first_attempt_quotes": 5,
+      "first_attempt_verbatim": 5,
+      "error": null,
+      "requirements": [
+        {
+          "uid": "req_8f8d41f4fe6973c2e4a2",
+          "unit_uid": "02024R1689-20260727/art_9.par_2",
+          "provision_uid": "02024R1689-20260727/art_9.par_2",
+          "quoted_provision_uid": "02024R1689-20260727/art_9.par_2",
+          "path": "Art. 9(2)",
+          "quoted_path": "Art. 9(2)",
+          "statement": "The provider shall ensure that the risk management system is regularly and systematically reviewed and updated.",
+          "actor": "provider",
+          "actor_explicit": false,
+          "actor_basis_uid": "02024R1689-20260727/art_16.pt_a",
+          "modality": "shall",
+          "source_quote": "requiring regular systematic review and updating",
+          "quote_start": 155,
+          "quote_end": 203,
+          "references": []
+        },
+        {
+          "uid": "req_3d824533a864fe88fd07",
+          "unit_uid": "02024R1689-20260727/art_9.par_2",
+          "provision_uid": "02024R1689-20260727/art_9.par_2",
+          "quoted_provision_uid": "02024R1689-20260727/art_9.par_2",
+          "path": "Art. 9(2)",
+          "quoted_path": "Art. 9(2)",
+          "statement": "The provider shall identify and analyse the known and reasonably foreseeable risks that the high-risk AI system can pose to health, safety or fundamental rights when used in accordance with its intended purpose.",
+          "actor": "provider",
+          "actor_explicit": false,
+          "actor_basis_uid": "02024R1689-20260727/art_16.pt_a",
+          "modality": "shall",
+          "source_quote": "(a) the identification and analysis of the known and the reasonably foreseeable risks that the high-risk AI system can pose to health, safety or fundamental rights when the high-risk AI system is used in accordance with its intended purpose;",
+          "quote_start": 244,
+          "quote_end": 485,
+          "references": []
+        },
+        {
+          "uid": "req_1e7bc5dd2ea52fa5710d",
+          "unit_uid": "02024R1689-20260727/art_9.par_2",
+          "provision_uid": "02024R1689-20260727/art_9.par_2",
+          "quoted_provision_uid": "02024R1689-20260727/art_9.par_2",
+          "path": "Art. 9(2)",
+          "quoted_path": "Art. 9(2)",
+          "statement": "The provider shall estimate and evaluate the risks that may emerge when the high-risk AI system is used in accordance with its intended purpose and under conditions of reasonably foreseeable misuse.",
+          "actor": "provider",
+          "actor_explicit": false,
+          "actor_basis_uid": "02024R1689-20260727/art_16.pt_a",
+          "modality": "shall",
+          "source_quote": "(b) the estimation and evaluation of the risks that may emerge when the high-risk AI system is used in accordance with its intended purpose, and under conditions of reasonably foreseeable misuse;",
+          "quote_start": 486,
+          "quote_end": 681,
+          "references": []
+        },
+        {
+          "uid": "req_d1e0fe26ddc152ac4e32",
+          "unit_uid": "02024R1689-20260727/art_9.par_2",
+          "provision_uid": "02024R1689-20260727/art_9.par_2",
+          "quoted_provision_uid": "02024R1689-20260727/art_9.par_2",
+          "path": "Art. 9(2)",
+          "quoted_path": "Art. 9(2)",
+          "statement": "The provider shall evaluate other risks possibly arising, based on the analysis of data gathered from the post-market monitoring system referred to in Article 72.",
+          "actor": "provider",
+          "actor_explicit": false,
+          "actor_basis_uid": "02024R1689-20260727/art_16.pt_a",
+          "modality": "shall",
+          "source_quote": "(c) the evaluation of other risks possibly arising, based on the analysis of data gathered from the post-market monitoring system referred to in Article 72;",
+          "quote_start": 682,
+          "quote_end": 838,
+          "references": [
+            "Article 72"
+          ]
+        },
+        {
+          "uid": "req_e1e1a7fe087714cb3621",
+          "unit_uid": "02024R1689-20260727/art_9.par_2",
+          "provision_uid": "02024R1689-20260727/art_9.par_2",
+          "quoted_provision_uid": "02024R1689-20260727/art_9.par_2",
+          "path": "Art. 9(2)",
+          "quoted_path": "Art. 9(2)",
+          "statement": "The provider shall adopt appropriate and targeted risk management measures designed to address the risks identified pursuant to point (a).",
+          "actor": "provider",
+          "actor_explicit": false,
+          "actor_basis_uid": "02024R1689-20260727/art_16.pt_a",
+          "modality": "shall",
+          "source_quote": "(d) the adoption of appropriate and targeted risk management measures designed to address the risks identified pursuant to point (a).",
+          "quote_start": 839,
+          "quote_end": 972,
+          "references": [
+            "point (a)"
+          ]
+        }
+      ]
+    },
+    {
+      "unit_uid": "02024R1689-20260727/art_9.par_5",
+      "provision_uid": "02024R1689-20260727/art_9.par_5",
+      "path": "Art. 9(5)",
+      "text_sha256": "bb901aab4bfc1a1728d67708bc6df4971bfdf9f2fbf4b3b31273c3231bab4980",
+      "cached": false,
+      "attempts": 2,
+      "first_attempt_quotes": 5,
+      "first_attempt_verbatim": 3,
+      "error": null,
+      "requirements": [
+        {
+          "uid": "req_c274ff1643d54c16b82c",
+          "unit_uid": "02024R1689-20260727/art_9.par_5",
+          "provision_uid": "02024R1689-20260727/art_9.par_5",
+          "quoted_provision_uid": "02024R1689-20260727/art_9.par_5",
+          "path": "Art. 9(5)",
+          "quoted_path": "Art. 9(5)",
+          "statement": "The provider shall ensure that the risk management measures referred to in paragraph 2, point (d), are such that the relevant residual risk associated with each hazard, as well as the overall residual risk of the high-risk AI systems, is judged to be acceptable.",
+          "actor": "provider",
+          "actor_explicit": false,
+          "actor_basis_uid": "02024R1689-20260727/art_16.pt_a",
+          "modality": "shall",
+          "source_quote": "The risk management measures referred to in paragraph 2, point (d), shall be such that the relevant residual risk associated with each hazard, as well as the overall residual risk of the high-risk AI systems is judged to be acceptable.",
+          "quote_start": 0,
+          "quote_end": 235,
+          "references": [
+            "paragraph 2, point (d)"
+          ]
+        },
+        {
+          "uid": "req_8f225fe148f07e1a2e42",
+          "unit_uid": "02024R1689-20260727/art_9.par_5",
+          "provision_uid": "02024R1689-20260727/art_9.par_5",
+          "quoted_provision_uid": "02024R1689-20260727/art_9.par_5.pt_a",
+          "path": "Art. 9(5)",
+          "quoted_path": "Art. 9(5)(a)",
+          "statement": "When identifying the most appropriate risk management measures, the provider shall ensure the elimination or reduction, in so far as technically feasible through adequate design and development of the high-risk AI system, of risks identified and evaluated pursuant to paragraph 2.",
+          "actor": "provider",
+          "actor_explicit": false,
+          "actor_basis_uid": "02024R1689-20260727/art_16.pt_a",
+          "modality": "shall",
+          "source_quote": "elimination or reduction of risks identified and evaluated pursuant to paragraph 2 in as far as technically feasible through adequate design and development of the high-risk AI system;",
+          "quote_start": 334,
+          "quote_end": 518,
+          "references": [
+            "paragraph 2"
+          ]
+        },
+        {
+          "uid": "req_777023e882f2c96b6841",
+          "unit_uid": "02024R1689-20260727/art_9.par_5",
+          "provision_uid": "02024R1689-20260727/art_9.par_5",
+          "quoted_provision_uid": "02024R1689-20260727/art_9.par_5.pt_b",
+          "path": "Art. 9(5)",
+          "quoted_path": "Art. 9(5)(b)",
+          "statement": "When identifying the most appropriate risk management measures, the provider shall ensure, where appropriate, the implementation of adequate mitigation and control measures addressing risks that cannot be eliminated.",
+          "actor": "provider",
+          "actor_explicit": false,
+          "actor_basis_uid": "02024R1689-20260727/art_16.pt_a",
+          "modality": "shall",
+          "source_quote": "where appropriate, implementation of adequate mitigation and control measures addressing risks that cannot be eliminated;",
+          "quote_start": 523,
+          "quote_end": 644,
+          "references": []
+        },
+        {
+          "uid": "req_23de33ea326c8ccd1f2f",
+          "unit_uid": "02024R1689-20260727/art_9.par_5",
+          "provision_uid": "02024R1689-20260727/art_9.par_5",
+          "quoted_provision_uid": "02024R1689-20260727/art_9.par_5.pt_c",
+          "path": "Art. 9(5)",
+          "quoted_path": "Art. 9(5)(c)",
+          "statement": "When identifying the most appropriate risk management measures, the provider shall ensure the provision to deployers of information required pursuant to Article 13 and, where appropriate, training.",
+          "actor": "provider",
+          "actor_explicit": false,
+          "actor_basis_uid": "02024R1689-20260727/art_16.pt_a",
+          "modality": "shall",
+          "source_quote": "provision of information required pursuant to Article 13 and, where appropriate, training to deployers.",
+          "quote_start": 649,
+          "quote_end": 752,
+          "references": [
+            "Article 13"
+          ]
+        },
+        {
+          "uid": "req_3d2ff623ca0c273b4b44",
+          "unit_uid": "02024R1689-20260727/art_9.par_5",
+          "provision_uid": "02024R1689-20260727/art_9.par_5",
+          "quoted_provision_uid": "02024R1689-20260727/art_9.par_5",
+          "path": "Art. 9(5)",
+          "quoted_path": "Art. 9(5)",
+          "statement": "The provider shall give due consideration to the technical knowledge, experience, education, the training to be expected by the deployer, and the presumable context in which the system is intended to be used, with a view to eliminating or reducing risks related to the use of the high-risk AI system.",
+          "actor": "provider",
+          "actor_explicit": false,
+          "actor_basis_uid": "02024R1689-20260727/art_16.pt_a",
+          "modality": "shall",
+          "source_quote": "With a view to eliminating or reducing risks related to the use of the high-risk AI system, due consideration shall be given to the technical knowledge, experience, education, the training to be expected by the deployer, and the presumable context in which the system is intended to be used.",
+          "quote_start": 753,
+          "quote_end": 1044,
+          "references": []
+        }
+      ]
+    },
+    {
+      "unit_uid": "02024R1689-20260727/art_11.par_1",
+      "provision_uid": "02024R1689-20260727/art_11.par_1",
+      "path": "Art. 11(1)",
+      "text_sha256": "fa6ba094b05959403d437854e372367595148120374808a7dd2a35b2bbed6ca0",
+      "cached": false,
+      "attempts": 1,
+      "first_attempt_quotes": 8,
+      "first_attempt_verbatim": 8,
+      "error": null,
+      "requirements": [
+        {
+          "uid": "req_4e4778aa4ad4f0c9c455",
+          "unit_uid": "02024R1689-20260727/art_11.par_1",
+          "provision_uid": "02024R1689-20260727/art_11.par_1",
+          "quoted_provision_uid": "02024R1689-20260727/art_11.par_1",
+          "path": "Art. 11(1)",
+          "quoted_path": "Art. 11(1)",
+          "statement": "The provider shall draw up the technical documentation of a high-risk AI system before that system is placed on the market or put into service.",
+          "actor": "provider",
+          "actor_explicit": false,
+          "actor_basis_uid": "02024R1689-20260727/art_16.pt_a",
+          "modality": "shall",
+          "source_quote": "The technical documentation of a high-risk AI system shall be drawn up before that system is placed on the market or put into service",
+          "quote_start": 0,
+          "quote_end": 133,
+          "references": []
+        },
+        {
+          "uid": "req_571d4817b952b82ffa4a",
+          "unit_uid": "02024R1689-20260727/art_11.par_1",
+          "provision_uid": "02024R1689-20260727/art_11.par_1",
+          "quoted_provision_uid": "02024R1689-20260727/art_11.par_1",
+          "path": "Art. 11(1)",
+          "quoted_path": "Art. 11(1)",
+          "statement": "The provider shall keep the technical documentation of a high-risk AI system up to date.",
+          "actor": "provider",
+          "actor_explicit": false,
+          "actor_basis_uid": "02024R1689-20260727/art_16.pt_a",
+          "modality": "shall",
+          "source_quote": "shall be kept up-to date.",
+          "quote_start": 138,
+          "quote_end": 163,
+          "references": []
+        },
+        {
+          "uid": "req_d600c79a8e4e63a8c351",
+          "unit_uid": "02024R1689-20260727/art_11.par_1",
+          "provision_uid": "02024R1689-20260727/art_11.par_1",
+          "quoted_provision_uid": "02024R1689-20260727/art_11.par_1",
+          "path": "Art. 11(1)",
+          "quoted_path": "Art. 11(1)",
+          "statement": "The provider shall draw up the technical documentation in such a way as to demonstrate that the high-risk AI system complies with the requirements set out in this Section and to provide national competent authorities and notified bodies with the necessary information in a clear and comprehensive form to assess the compliance of the AI system with those requirements.",
+          "actor": "provider",
+          "actor_explicit": false,
+          "actor_basis_uid": "02024R1689-20260727/art_16.pt_a",
+          "modality": "shall",
+          "source_quote": "That technical documentation shall be drawn up in such a way as to demonstrate that the high-risk AI system complies with the requirements set out in this Section and to provide national competent authorities and notified bodies with the necessary information in a clear and comprehensive form to assess the compliance of the AI system with those requirements.",
+          "quote_start": 164,
+          "quote_end": 524,
+          "references": [
+            "this Section"
+          ]
+        },
+        {
+          "uid": "req_43f3ad7b7f2a45ed4031",
+          "unit_uid": "02024R1689-20260727/art_11.par_1",
+          "provision_uid": "02024R1689-20260727/art_11.par_1",
+          "quoted_provision_uid": "02024R1689-20260727/art_11.par_1",
+          "path": "Art. 11(1)",
+          "quoted_path": "Art. 11(1)",
+          "statement": "The provider shall ensure that the technical documentation contains, at a minimum, the elements set out in Annex IV.",
+          "actor": "provider",
+          "actor_explicit": false,
+          "actor_basis_uid": "02024R1689-20260727/art_16.pt_a",
+          "modality": "shall",
+          "source_quote": "It shall contain, at a minimum, the elements set out in Annex IV.",
+          "quote_start": 525,
+          "quote_end": 590,
+          "references": [
+            "Annex IV"
+          ]
+        },
+        {
+          "uid": "req_7c9515e000892c8e4e47",
+          "unit_uid": "02024R1689-20260727/art_11.par_1",
+          "provision_uid": "02024R1689-20260727/art_11.par_1",
+          "quoted_provision_uid": "02024R1689-20260727/art_11.par_1",
+          "path": "Art. 11(1)",
+          "quoted_path": "Art. 11(1)",
+          "statement": "An SME, including a start-up, or an SMC may provide the elements of the technical documentation specified in Annex IV in a simplified manner.",
+          "actor": "other",
+          "actor_explicit": true,
+          "actor_basis_uid": null,
+          "modality": "may",
+          "source_quote": "SMEs, including start-ups, and SMCs, may provide the elements of the technical documentation specified in Annex IV in a simplified manner.",
+          "quote_start": 591,
+          "quote_end": 729,
+          "references": [
+            "Annex IV"
+          ]
+        },
+        {
+          "uid": "req_34a088db499487919552",
+          "unit_uid": "02024R1689-20260727/art_11.par_1",
+          "provision_uid": "02024R1689-20260727/art_11.par_1",
+          "quoted_provision_uid": "02024R1689-20260727/art_11.par_1",
+          "path": "Art. 11(1)",
+          "quoted_path": "Art. 11(1)",
+          "statement": "The Commission shall establish a simplified technical documentation form targeted at the needs of SMEs, including start-ups, and SMCs.",
+          "actor": "commission",
+          "actor_explicit": true,
+          "actor_basis_uid": null,
+          "modality": "shall",
+          "source_quote": "the Commission shall establish a simplified technical documentation form targeted at the needs of SMEs, including start-ups, and SMCs.",
+          "quote_start": 743,
+          "quote_end": 877,
+          "references": []
+        },
+        {
+          "uid": "req_7b607ce7d946a65a6160",
+          "unit_uid": "02024R1689-20260727/art_11.par_1",
+          "provision_uid": "02024R1689-20260727/art_11.par_1",
+          "quoted_provision_uid": "02024R1689-20260727/art_11.par_1",
+          "path": "Art. 11(1)",
+          "quoted_path": "Art. 11(1)",
+          "statement": "An SME, including a start-up, or an SMC that opts to provide the information required in Annex IV in a simplified manner shall use the form referred to in this paragraph.",
+          "actor": "other",
+          "actor_explicit": true,
+          "actor_basis_uid": null,
+          "modality": "shall",
+          "source_quote": "Where an SME, including a start-up, or an SMC, opts to provide the information required in Annex IV in a simplified manner, it shall use the form referred to in this paragraph.",
+          "quote_start": 878,
+          "quote_end": 1054,
+          "references": [
+            "Annex IV",
+            "this paragraph"
+          ]
+        },
+        {
+          "uid": "req_2a120537dc8cb7be7db3",
+          "unit_uid": "02024R1689-20260727/art_11.par_1",
+          "provision_uid": "02024R1689-20260727/art_11.par_1",
+          "quoted_provision_uid": "02024R1689-20260727/art_11.par_1",
+          "path": "Art. 11(1)",
+          "quoted_path": "Art. 11(1)",
+          "statement": "A notified body shall accept the form for the purposes of the conformity assessment.",
+          "actor": "notified_body",
+          "actor_explicit": true,
+          "actor_basis_uid": null,
+          "modality": "shall",
+          "source_quote": "Notified bodies shall accept the form for the purposes of the conformity assessment.",
+          "quote_start": 1055,
+          "quote_end": 1139,
+          "references": []
+        }
+      ]
+    },
+    {
+      "unit_uid": "02024R1689-20260727/art_12.par_2",
+      "provision_uid": "02024R1689-20260727/art_12.par_2",
+      "path": "Art. 12(2)",
+      "text_sha256": "d551d95a2270b8197c902fa70fcda6c11bc3fb29fcc7e4e66e481ea594836f3a",
+      "cached": false,
+      "attempts": 1,
+      "first_attempt_quotes": 3,
+      "first_attempt_verbatim": 3,
+      "error": null,
+      "requirements": [
+        {
+          "uid": "req_6e2ee6ad0fab9b5b258f",
+          "unit_uid": "02024R1689-20260727/art_12.par_2",
+          "provision_uid": "02024R1689-20260727/art_12.par_2",
+          "quoted_provision_uid": "02024R1689-20260727/art_12.par_2",
+          "path": "Art. 12(2)",
+          "quoted_path": "Art. 12(2)",
+          "statement": "The provider shall ensure that the logging capabilities enable the recording of events relevant for identifying situations that may result in the high-risk AI system presenting a risk within the meaning of Article 79(1) or in a substantial modification.",
+          "actor": "provider",
+          "actor_explicit": false,
+          "actor_basis_uid": "02024R1689-20260727/art_16.pt_a",
+          "modality": "shall",
+          "source_quote": "logging capabilities shall enable the recording of events relevant for:\n(a) identifying situations that may result in the high-risk AI system presenting a risk within the meaning of Article 79(1) or in a substantial modification;",
+          "quote_start": 146,
+          "quote_end": 375,
+          "references": [
+            "Article 79(1)"
+          ]
+        },
+        {
+          "uid": "req_de11d1e421dc1d7fd701",
+          "unit_uid": "02024R1689-20260727/art_12.par_2",
+          "provision_uid": "02024R1689-20260727/art_12.par_2",
+          "quoted_provision_uid": "02024R1689-20260727/art_12.par_2",
+          "path": "Art. 12(2)",
+          "quoted_path": "Art. 12(2)",
+          "statement": "The provider shall ensure that the logging capabilities enable the recording of events relevant for facilitating the post-market monitoring referred to in Article 72.",
+          "actor": "provider",
+          "actor_explicit": false,
+          "actor_basis_uid": "02024R1689-20260727/art_16.pt_a",
+          "modality": "shall",
+          "source_quote": "logging capabilities shall enable the recording of events relevant for:\n(a) identifying situations that may result in the high-risk AI system presenting a risk within the meaning of Article 79(1) or in a substantial modification;\n(b) facilitating the post-market monitoring referred to in Article 72;",
+          "quote_start": 146,
+          "quote_end": 446,
+          "references": [
+            "Article 72"
+          ]
+        },
+        {
+          "uid": "req_cddd19fab634e2c6302f",
+          "unit_uid": "02024R1689-20260727/art_12.par_2",
+          "provision_uid": "02024R1689-20260727/art_12.par_2",
+          "quoted_provision_uid": "02024R1689-20260727/art_12.par_2",
+          "path": "Art. 12(2)",
+          "quoted_path": "Art. 12(2)",
+          "statement": "The provider shall ensure that the logging capabilities enable the recording of events relevant for monitoring the operation of high-risk AI systems referred to in Article 26(5).",
+          "actor": "provider",
+          "actor_explicit": false,
+          "actor_basis_uid": "02024R1689-20260727/art_16.pt_a",
+          "modality": "shall",
+          "source_quote": "logging capabilities shall enable the recording of events relevant for:\n(a) identifying situations that may result in the high-risk AI system presenting a risk within the meaning of Article 79(1) or in a substantial modification;\n(b) facilitating the post-market monitoring referred to in Article 72; and\n(c) monitoring the operation of high-risk AI systems referred to in Article 26(5).",
+          "quote_start": 146,
+          "quote_end": 533,
+          "references": [
+            "Article 26(5)"
+          ]
+        }
+      ]
+    },
+    {
+      "unit_uid": "02024R1689-20260727/art_13.par_1",
+      "provision_uid": "02024R1689-20260727/art_13.par_1",
+      "path": "Art. 13(1)",
+      "text_sha256": "2c88211d991590fcccd33681f8736d70b121cd4dafe13123b444dca815d54ee8",
+      "cached": false,
+      "attempts": 1,
+      "first_attempt_quotes": 2,
+      "first_attempt_verbatim": 2,
+      "error": null,
+      "requirements": [
+        {
+          "uid": "req_c0621c469ee4b9ee80ee",
+          "unit_uid": "02024R1689-20260727/art_13.par_1",
+          "provision_uid": "02024R1689-20260727/art_13.par_1",
+          "quoted_provision_uid": "02024R1689-20260727/art_13.par_1",
+          "path": "Art. 13(1)",
+          "quoted_path": "Art. 13(1)",
+          "statement": "The provider shall design and develop high-risk AI systems in such a way as to ensure that their operation is sufficiently transparent to enable deployers to interpret a system’s output and use it appropriately.",
+          "actor": "provider",
+          "actor_explicit": false,
+          "actor_basis_uid": "02024R1689-20260727/art_16.pt_a",
+          "modality": "shall",
+          "source_quote": "High-risk AI systems shall be designed and developed in such a way as to ensure that their operation is sufficiently transparent to enable deployers to interpret a system’s output and use it appropriately.",
+          "quote_start": 0,
+          "quote_end": 205,
+          "references": []
+        },
+        {
+          "uid": "req_2bcef83b4270859e322a",
+          "unit_uid": "02024R1689-20260727/art_13.par_1",
+          "provision_uid": "02024R1689-20260727/art_13.par_1",
+          "quoted_provision_uid": "02024R1689-20260727/art_13.par_1",
+          "path": "Art. 13(1)",
+          "quoted_path": "Art. 13(1)",
+          "statement": "The provider shall ensure an appropriate type and degree of transparency with a view to achieving compliance with the relevant obligations of the provider and deployer set out in Section 3.",
+          "actor": "provider",
+          "actor_explicit": false,
+          "actor_basis_uid": "02024R1689-20260727/art_16.pt_a",
+          "modality": "shall",
+          "source_quote": "An appropriate type and degree of transparency shall be ensured with a view to achieving compliance with the relevant obligations of the provider and deployer set out in Section 3.",
+          "quote_start": 206,
+          "quote_end": 386,
+          "references": [
+            "Section 3"
+          ]
+        }
+      ]
+    },
+    {
+      "unit_uid": "02024R1689-20260727/art_14.par_4",
+      "provision_uid": "02024R1689-20260727/art_14.par_4",
+      "path": "Art. 14(4)",
+      "text_sha256": "c4320f405bee04e97aa4b533fab9210c8ab1f8233c5963dec1b5721f9782c3de",
+      "cached": false,
+      "attempts": 2,
+      "first_attempt_quotes": 5,
+      "first_attempt_verbatim": 1,
+      "error": null,
+      "requirements": [
+        {
+          "uid": "req_ab87e702042073403f56",
+          "unit_uid": "02024R1689-20260727/art_14.par_4",
+          "provision_uid": "02024R1689-20260727/art_14.par_4",
+          "quoted_provision_uid": "02024R1689-20260727/art_14.par_4",
+          "path": "Art. 14(4)",
+          "quoted_path": "Art. 14(4)",
+          "statement": "The provider shall provide the high-risk AI system to the deployer in such a way that natural persons to whom human oversight is assigned are enabled, as appropriate and proportionate, to properly understand the relevant capacities and limitations of the high-risk AI system and be able to duly monitor its operation, including in view of detecting and addressing anomalies, dysfunctions and unexpected performance.",
+          "actor": "provider",
+          "actor_explicit": false,
+          "actor_basis_uid": "02024R1689-20260727/art_16.pt_a",
+          "modality": "shall",
+          "source_quote": "(a) to properly understand the relevant capacities and limitations of the high-risk AI system and be able to duly monitor its operation, including in view of detecting and addressing anomalies, dysfunctions and unexpected performance;",
+          "quote_start": 231,
+          "quote_end": 465,
+          "references": [
+            "paragraphs 1, 2 and 3"
+          ]
+        },
+        {
+          "uid": "req_36339be377d35a515ec6",
+          "unit_uid": "02024R1689-20260727/art_14.par_4",
+          "provision_uid": "02024R1689-20260727/art_14.par_4",
+          "quoted_provision_uid": "02024R1689-20260727/art_14.par_4",
+          "path": "Art. 14(4)",
+          "quoted_path": "Art. 14(4)",
+          "statement": "The provider shall provide the high-risk AI system to the deployer in such a way that natural persons to whom human oversight is assigned are enabled, as appropriate and proportionate, to remain aware of the possible tendency of automatically relying or over-relying on the output produced by a high-risk AI system (automation bias), in particular for high-risk AI systems used to provide information or recommendations for decisions to be taken by natural persons.",
+          "actor": "provider",
+          "actor_explicit": false,
+          "actor_basis_uid": "02024R1689-20260727/art_16.pt_a",
+          "modality": "shall",
+          "source_quote": "(b) to remain aware of the possible tendency of automatically relying or over-relying on the output produced by a high-risk AI system (automation bias), in particular for high-risk AI systems used to provide information or recommendations for decisions to be taken by natural persons;",
+          "quote_start": 466,
+          "quote_end": 750,
+          "references": [
+            "paragraphs 1, 2 and 3"
+          ]
+        },
+        {
+          "uid": "req_c8c5191d1a5a2af69d33",
+          "unit_uid": "02024R1689-20260727/art_14.par_4",
+          "provision_uid": "02024R1689-20260727/art_14.par_4",
+          "quoted_provision_uid": "02024R1689-20260727/art_14.par_4",
+          "path": "Art. 14(4)",
+          "quoted_path": "Art. 14(4)",
+          "statement": "The provider shall provide the high-risk AI system to the deployer in such a way that natural persons to whom human oversight is assigned are enabled, as appropriate and proportionate, to correctly interpret the high-risk AI system’s output, taking into account, for example, the interpretation tools and methods available.",
+          "actor": "provider",
+          "actor_explicit": false,
+          "actor_basis_uid": "02024R1689-20260727/art_16.pt_a",
+          "modality": "shall",
+          "source_quote": "(c) to correctly interpret the high-risk AI system’s output, taking into account, for example, the interpretation tools and methods available;",
+          "quote_start": 751,
+          "quote_end": 893,
+          "references": [
+            "paragraphs 1, 2 and 3"
+          ]
+        },
+        {
+          "uid": "req_a302e75bdf857fd57c86",
+          "unit_uid": "02024R1689-20260727/art_14.par_4",
+          "provision_uid": "02024R1689-20260727/art_14.par_4",
+          "quoted_provision_uid": "02024R1689-20260727/art_14.par_4",
+          "path": "Art. 14(4)",
+          "quoted_path": "Art. 14(4)",
+          "statement": "The provider shall provide the high-risk AI system to the deployer in such a way that natural persons to whom human oversight is assigned are enabled, as appropriate and proportionate, to decide, in any particular situation, not to use the high-risk AI system or to otherwise disregard, override or reverse the output of the high-risk AI system.",
+          "actor": "provider",
+          "actor_explicit": false,
+          "actor_basis_uid": "02024R1689-20260727/art_16.pt_a",
+          "modality": "shall",
+          "source_quote": "(d) to decide, in any particular situation, not to use the high-risk AI system or to otherwise disregard, override or reverse the output of the high-risk AI system;",
+          "quote_start": 894,
+          "quote_end": 1058,
+          "references": [
+            "paragraphs 1, 2 and 3"
+          ]
+        },
+        {
+          "uid": "req_f99de3b2602505d790a2",
+          "unit_uid": "02024R1689-20260727/art_14.par_4",
+          "provision_uid": "02024R1689-20260727/art_14.par_4",
+          "quoted_provision_uid": "02024R1689-20260727/art_14.par_4",
+          "path": "Art. 14(4)",
+          "quoted_path": "Art. 14(4)",
+          "statement": "The provider shall provide the high-risk AI system to the deployer in such a way that natural persons to whom human oversight is assigned are enabled, as appropriate and proportionate, to intervene in the operation of the high-risk AI system or interrupt the system through a ‘stop’ button or a similar procedure that allows the system to come to a halt in a safe state.",
+          "actor": "provider",
+          "actor_explicit": false,
+          "actor_basis_uid": "02024R1689-20260727/art_16.pt_a",
+          "modality": "shall",
+          "source_quote": "(e) to intervene in the operation of the high-risk AI system or interrupt the system through a ‘stop’ button or a similar procedure that allows the system to come to a halt in a safe state.",
+          "quote_start": 1059,
+          "quote_end": 1248,
+          "references": [
+            "paragraphs 1, 2 and 3"
+          ]
+        }
+      ]
+    }
+  ]
+}

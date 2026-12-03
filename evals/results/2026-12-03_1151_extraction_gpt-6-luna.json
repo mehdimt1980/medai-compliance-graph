@@ -1,0 +1,1350 @@
+[
+ {
+  "regulation": "ai_act",
+  "canonical_id": "art_9.par_2",
+  "path": "Art. 9(2)",
+  "gold_statements": [
+   "The provider shall plan and run the risk management system as a continuous iterative process throughout the entire lifecycle of the high-risk AI system, with regular systematic review and updating.",
+   "The risk management system shall include the identification and analysis of the known and reasonably foreseeable risks the high-risk AI system can pose to health, safety or fundamental rights when used in accordance with its intended purpose.",
+   "The risk management system shall include the estimation and evaluation of the risks that may emerge when the high-risk AI system is used in accordance with its intended purpose and under conditions of reasonably foreseeable misuse.",
+   "The risk management system shall include the evaluation of other risks possibly arising, based on the analysis of data from the post-market monitoring system.",
+   "The risk management system shall include the adoption of appropriate and targeted risk management measures designed to address the identified risks."
+  ],
+  "pred_statements": [
+   "The provider shall ensure that the risk management system is regularly and systematically reviewed and updated.",
+   "The provider shall identify and analyse the known and reasonably foreseeable risks that the high-risk AI system can pose to health, safety or fundamental rights when used in accordance with its intended purpose.",
+   "The provider shall estimate and evaluate the risks that may emerge when the high-risk AI system is used in accordance with its intended purpose and under conditions of reasonably foreseeable misuse.",
+   "The provider shall evaluate other risks possibly arising, based on the analysis of data gathered from the post-market monitoring system referred to in Article 72.",
+   "The provider shall adopt appropriate and targeted risk management measures designed to address the risks identified pursuant to point (a)."
+  ],
+  "best_scores_gold": [
+   0.8988294138715708,
+   0.9752846147019935,
+   0.9761610890306738,
+   0.9539477775449284,
+   0.9518325362616863
+  ],
+  "best_scores_pred": [
+   0.8988294138715708,
+   0.9752846147019935,
+   0.9761610890306738,
+   0.9539477775449284,
+   0.9518325362616863
+  ],
+  "matches": [
+   {
+    "gold": 1,
+    "pred": 1,
+    "score": 0.9752846147019935,
+    "actor_ok": true,
+    "actor_explicit_ok": true,
+    "modality_ok": true,
+    "quote_iou": 0.6597510373443983
+   },
+   {
+    "gold": 2,
+    "pred": 2,
+    "score": 0.9761610890306738,
+    "actor_ok": true,
+    "actor_explicit_ok": true,
+    "modality_ok": true,
+    "quote_iou": 0.9743589743589743
+   },
+   {
+    "gold": 3,
+    "pred": 3,
+    "score": 0.9539477775449284,
+    "actor_ok": true,
+    "actor_explicit_ok": true,
+    "modality_ok": true,
+    "quote_iou": 0.967948717948718
+   },
+   {
+    "gold": 4,
+    "pred": 4,
+    "score": 0.9518325362616863,
+    "actor_ok": true,
+    "actor_explicit_ok": true,
+    "modality_ok": true,
+    "quote_iou": 0.9624060150375939
+   }
+  ],
+  "quote_matches": [
+   {
+    "gold": 1,
+    "pred": 1,
+    "score": 0.6597510373443983,
+    "actor_ok": true,
+    "actor_explicit_ok": true,
+    "modality_ok": true,
+    "quote_iou": 0.6597510373443983
+   },
+   {
+    "gold": 2,
+    "pred": 2,
+    "score": 0.9743589743589743,
+    "actor_ok": true,
+    "actor_explicit_ok": true,
+    "modality_ok": true,
+    "quote_iou": 0.9743589743589743
+   },
+   {
+    "gold": 3,
+    "pred": 3,
+    "score": 0.967948717948718,
+    "actor_ok": true,
+    "actor_explicit_ok": true,
+    "modality_ok": true,
+    "quote_iou": 0.967948717948718
+   },
+   {
+    "gold": 4,
+    "pred": 4,
+    "score": 0.9624060150375939,
+    "actor_ok": true,
+    "actor_explicit_ok": true,
+    "modality_ok": true,
+    "quote_iou": 0.9624060150375939
+   }
+  ],
+  "n_pred_quotes_verbatim": 5,
+  "first_attempt_quotes": 5,
+  "first_attempt_verbatim": 5,
+  "attempts": 1,
+  "failed": false
+ },
+ {
+  "regulation": "ai_act",
+  "canonical_id": "art_9.par_5",
+  "path": "Art. 9(5)",
+  "gold_statements": [
+   "The provider shall ensure that risk management measures keep the residual risk of each hazard and the overall residual risk of the high-risk AI system at a level judged acceptable.",
+   "The provider shall eliminate or reduce identified and evaluated risks as far as technically feasible through adequate design and development of the high-risk AI system.",
+   "Where appropriate, the provider shall implement adequate mitigation and control measures for risks that cannot be eliminated.",
+   "The provider shall provide the information required pursuant to Article 13 and, where appropriate, training to deployers.",
+   "When eliminating or reducing risks related to use, the provider shall give due consideration to the deployer's technical knowledge, experience, education and expected training and to the presumable context of use."
+  ],
+  "pred_statements": [
+   "The provider shall ensure that the risk management measures referred to in paragraph 2, point (d), are such that the relevant residual risk associated with each hazard, as well as the overall residual risk of the high-risk AI systems, is judged to be acceptable.",
+   "When identifying the most appropriate risk management measures, the provider shall ensure the elimination or reduction, in so far as technically feasible through adequate design and development of the high-risk AI system, of risks identified and evaluated pursuant to paragraph 2.",
+   "When identifying the most appropriate risk management measures, the provider shall ensure, where appropriate, the implementation of adequate mitigation and control measures addressing risks that cannot be eliminated.",
+   "When identifying the most appropriate risk management measures, the provider shall ensure the provision to deployers of information required pursuant to Article 13 and, where appropriate, training.",
+   "The provider shall give due consideration to the technical knowledge, experience, education, the training to be expected by the deployer, and the presumable context in which the system is intended to be used, with a view to eliminating or reducing risks related to the use of the high-risk AI system."
+  ],
+  "best_scores_gold": [
+   0.9576680531231835,
+   0.9597200662999223,
+   0.9649566742777476,
+   0.950082034656116,
+   0.9653886085875495
+  ],
+  "best_scores_pred": [
+   0.9576680531231835,
+   0.9597200662999223,
+   0.9649566742777476,
+   0.950082034656116,
+   0.9653886085875495
+  ],
+  "matches": [
+   {
+    "gold": 0,
+    "pred": 0,
+    "score": 0.9576680531231835,
+    "actor_ok": true,
+    "actor_explicit_ok": true,
+    "modality_ok": true,
+    "quote_iou": 0.7063829787234043
+   },
+   {
+    "gold": 1,
+    "pred": 1,
+    "score": 0.9597200662999223,
+    "actor_ok": true,
+    "actor_explicit_ok": true,
+    "modality_ok": true,
+    "quote_iou": 0.9945652173913043
+   },
+   {
+    "gold": 2,
+    "pred": 2,
+    "score": 0.9649566742777476,
+    "actor_ok": true,
+    "actor_explicit_ok": true,
+    "modality_ok": true,
+    "quote_iou": 0.9917355371900827
+   },
+   {
+    "gold": 3,
+    "pred": 3,
+    "score": 0.950082034656116,
+    "actor_ok": true,
+    "actor_explicit_ok": true,
+    "modality_ok": true,
+    "quote_iou": 0.9902912621359223
+   },
+   {
+    "gold": 4,
+    "pred": 4,
+    "score": 0.9653886085875495,
+    "actor_ok": true,
+    "actor_explicit_ok": true,
+    "modality_ok": true,
+    "quote_iou": 0.6804123711340206
+   }
+  ],
+  "quote_matches": [
+   {
+    "gold": 0,
+    "pred": 0,
+    "score": 0.7063829787234043,
+    "actor_ok": true,
+    "actor_explicit_ok": true,
+    "modality_ok": true,
+    "quote_iou": 0.7063829787234043
+   },
+   {
+    "gold": 1,
+    "pred": 1,
+    "score": 0.9945652173913043,
+    "actor_ok": true,
+    "actor_explicit_ok": true,
+    "modality_ok": true,
+    "quote_iou": 0.9945652173913043
+   },
+   {
+    "gold": 2,
+    "pred": 2,
+    "score": 0.9917355371900827,
+    "actor_ok": true,
+    "actor_explicit_ok": true,
+    "modality_ok": true,
+    "quote_iou": 0.9917355371900827
+   },
+   {
+    "gold": 3,
+    "pred": 3,
+    "score": 0.9902912621359223,
+    "actor_ok": true,
+    "actor_explicit_ok": true,
+    "modality_ok": true,
+    "quote_iou": 0.9902912621359223
+   },
+   {
+    "gold": 4,
+    "pred": 4,
+    "score": 0.6804123711340206,
+    "actor_ok": true,
+    "actor_explicit_ok": true,
+    "modality_ok": true,
+    "quote_iou": 0.6804123711340206
+   }
+  ],
+  "n_pred_quotes_verbatim": 5,
+  "first_attempt_quotes": 5,
+  "first_attempt_verbatim": 3,
+  "attempts": 2,
+  "failed": false
+ },
+ {
+  "regulation": "ai_act",
+  "canonical_id": "art_11.par_1",
+  "path": "Art. 11(1)",
+  "gold_statements": [
+   "The provider shall draw up the technical documentation of the high-risk AI system before the system is placed on the market or put into service.",
+   "The provider shall keep the technical documentation up to date.",
+   "The provider shall draw up the technical documentation so that it demonstrates compliance with the requirements of Section 2 and gives national competent authorities and notified bodies the information needed to assess compliance in a clear and comprehensive form.",
+   "The technical documentation shall contain, at a minimum, the elements set out in Annex IV.",
+   "A provider that is an SME, including a start-up, or an SMC may provide the elements of the technical documentation specified in Annex IV in a simplified manner.",
+   "The Commission shall establish a simplified technical documentation form targeted at the needs of SMEs, including start-ups, and SMCs.",
+   "A provider that is an SME, start-up or SMC and opts to provide the Annex IV information in a simplified manner shall use the Commission's simplified form.",
+   "Notified bodies shall accept the simplified technical documentation form for the purposes of the conformity assessment."
+  ],
+  "pred_statements": [
+   "The provider shall draw up the technical documentation of a high-risk AI system before that system is placed on the market or put into service.",
+   "The provider shall keep the technical documentation of a high-risk AI system up to date.",
+   "The provider shall draw up the technical documentation in such a way as to demonstrate that the high-risk AI system complies with the requirements set out in this Section and to provide national competent authorities and notified bodies with the necessary information in a clear and comprehensive form to assess the compliance of the AI system with those requirements.",
+   "The provider shall ensure that the technical documentation contains, at a minimum, the elements set out in Annex IV.",
+   "An SME, including a start-up, or an SMC may provide the elements of the technical documentation specified in Annex IV in a simplified manner.",
+   "The Commission shall establish a simplified technical documentation form targeted at the needs of SMEs, including start-ups, and SMCs.",
+   "An SME, including a start-up, or an SMC that opts to provide the information required in Annex IV in a simplified manner shall use the form referred to in this paragraph.",
+   "A notified body shall accept the form for the purposes of the conformity assessment."
+  ],
+  "best_scores_gold": [
+   0.9980603287043283,
+   0.9288479051557145,
+   0.9552469055919434,
+   0.9825478107997364,
+   0.9905017776799819,
+   1.0,
+   0.9700384276643678,
+   0.9203377915265534
+  ],
+  "best_scores_pred": [
+   0.9980603287043283,
+   0.9288479051557145,
+   0.9552469055919434,
+   0.9825478107997364,
+   0.9905017776799819,
+   1.0,
+   0.9700384276643678,
+   0.9203377915265534
+  ],
+  "matches": [
+   {
+    "gold": 0,
+    "pred": 0,
+    "score": 0.9980603287043283,
+    "actor_ok": true,
+    "actor_explicit_ok": true,
+    "modality_ok": true,
+    "quote_iou": 1.0
+   },
+   {
+    "gold": 2,
+    "pred": 2,
+    "score": 0.9552469055919434,
+    "actor_ok": true,
+    "actor_explicit_ok": true,
+    "modality_ok": true,
+    "quote_iou": 0.8138888888888889
+   },
+   {
+    "gold": 3,
+    "pred": 3,
+    "score": 0.9825478107997364,
+    "actor_ok": true,
+    "actor_explicit_ok": true,
+    "modality_ok": true,
+    "quote_iou": 0.9846153846153847
+   },
+   {
+    "gold": 4,
+    "pred": 4,
+    "score": 0.9905017776799819,
+    "actor_ok": false,
+    "actor_explicit_ok": true,
+    "modality_ok": true,
+    "quote_iou": 0.9927536231884058
+   },
+   {
+    "gold": 5,
+    "pred": 5,
+    "score": 1.0,
+    "actor_ok": true,
+    "actor_explicit_ok": true,
+    "modality_ok": true,
+    "quote_iou": 0.9925373134328358
+   },
+   {
+    "gold": 6,
+    "pred": 6,
+    "score": 0.9700384276643678,
+    "actor_ok": false,
+    "actor_explicit_ok": true,
+    "modality_ok": true,
+    "quote_iou": 0.2897727272727273
+   }
+  ],
+  "quote_matches": [
+   {
+    "gold": 0,
+    "pred": 0,
+    "score": 1.0,
+    "actor_ok": true,
+    "actor_explicit_ok": true,
+    "modality_ok": true,
+    "quote_iou": 1.0
+   },
+   {
+    "gold": 1,
+    "pred": 1,
+    "score": 0.96,
+    "actor_ok": true,
+    "actor_explicit_ok": true,
+    "modality_ok": true,
+    "quote_iou": 0.96
+   },
+   {
+    "gold": 2,
+    "pred": 2,
+    "score": 0.8138888888888889,
+    "actor_ok": true,
+    "actor_explicit_ok": true,
+    "modality_ok": true,
+    "quote_iou": 0.8138888888888889
+   },
+   {
+    "gold": 3,
+    "pred": 3,
+    "score": 0.9846153846153847,
+    "actor_ok": true,
+    "actor_explicit_ok": true,
+    "modality_ok": true,
+    "quote_iou": 0.9846153846153847
+   },
+   {
+    "gold": 4,
+    "pred": 4,
+    "score": 0.9927536231884058,
+    "actor_ok": false,
+    "actor_explicit_ok": true,
+    "modality_ok": true,
+    "quote_iou": 0.9927536231884058
+   },
+   {
+    "gold": 5,
+    "pred": 5,
+    "score": 0.9925373134328358,
+    "actor_ok": true,
+    "actor_explicit_ok": true,
+    "modality_ok": true,
+    "quote_iou": 0.9925373134328358
+   },
+   {
+    "gold": 7,
+    "pred": 7,
+    "score": 0.9880952380952381,
+    "actor_ok": true,
+    "actor_explicit_ok": true,
+    "modality_ok": true,
+    "quote_iou": 0.9880952380952381
+   }
+  ],
+  "n_pred_quotes_verbatim": 8,
+  "first_attempt_quotes": 8,
+  "first_attempt_verbatim": 8,
+  "attempts": 1,
+  "failed": false
+ },
+ {
+  "regulation": "ai_act",
+  "canonical_id": "art_12.par_2",
+  "path": "Art. 12(2)",
+  "gold_statements": [
+   "The logging capabilities of the high-risk AI system shall enable the recording of events relevant for identifying situations that may result in the system presenting a risk within the meaning of Article 79(1) or in a substantial modification.",
+   "The logging capabilities of the high-risk AI system shall enable the recording of events relevant for facilitating the post-market monitoring referred to in Article 72.",
+   "The logging capabilities of the high-risk AI system shall enable the recording of events relevant for monitoring its operation as referred to in Article 26(5)."
+  ],
+  "pred_statements": [
+   "The provider shall ensure that the logging capabilities enable the recording of events relevant for identifying situations that may result in the high-risk AI system presenting a risk within the meaning of Article 79(1) or in a substantial modification.",
+   "The provider shall ensure that the logging capabilities enable the recording of events relevant for facilitating the post-market monitoring referred to in Article 72.",
+   "The provider shall ensure that the logging capabilities enable the recording of events relevant for monitoring the operation of high-risk AI systems referred to in Article 26(5)."
+  ],
+  "best_scores_gold": [
+   0.987852561732046,
+   0.9615933111702958,
+   0.9875318912444955
+  ],
+  "best_scores_pred": [
+   0.987852561732046,
+   0.9615933111702958,
+   0.9875318912444955
+  ],
+  "matches": [
+   {
+    "gold": 0,
+    "pred": 0,
+    "score": 0.987852561732046,
+    "actor_ok": true,
+    "actor_explicit_ok": true,
+    "modality_ok": true,
+    "quote_iou": 0.6637554585152838
+   },
+   {
+    "gold": 1,
+    "pred": 1,
+    "score": 0.9615933111702958,
+    "actor_ok": true,
+    "actor_explicit_ok": true,
+    "modality_ok": true,
+    "quote_iou": 0.21666666666666667
+   },
+   {
+    "gold": 2,
+    "pred": 2,
+    "score": 0.9875318912444955,
+    "actor_ok": true,
+    "actor_explicit_ok": true,
+    "modality_ok": true,
+    "quote_iou": 0.19896640826873385
+   }
+  ],
+  "quote_matches": [
+   {
+    "gold": 0,
+    "pred": 0,
+    "score": 0.6637554585152838,
+    "actor_ok": true,
+    "actor_explicit_ok": true,
+    "modality_ok": true,
+    "quote_iou": 0.6637554585152838
+   }
+  ],
+  "n_pred_quotes_verbatim": 3,
+  "first_attempt_quotes": 3,
+  "first_attempt_verbatim": 3,
+  "attempts": 1,
+  "failed": false
+ },
+ {
+  "regulation": "ai_act",
+  "canonical_id": "art_13.par_1",
+  "path": "Art. 13(1)",
+  "gold_statements": [
+   "The provider shall design and develop the high-risk AI system so that its operation is sufficiently transparent for deployers to interpret its output and use it appropriately.",
+   "The provider shall ensure an appropriate type and degree of transparency with a view to compliance with the relevant obligations of the provider and deployer set out in Section 3."
+  ],
+  "pred_statements": [
+   "The provider shall design and develop high-risk AI systems in such a way as to ensure that their operation is sufficiently transparent to enable deployers to interpret a system’s output and use it appropriately.",
+   "The provider shall ensure an appropriate type and degree of transparency with a view to achieving compliance with the relevant obligations of the provider and deployer set out in Section 3."
+  ],
+  "best_scores_gold": [
+   0.9848883746833224,
+   0.9991829049044626
+  ],
+  "best_scores_pred": [
+   0.9848883746833224,
+   0.9991829049044626
+  ],
+  "matches": [
+   {
+    "gold": 0,
+    "pred": 0,
+    "score": 0.9848883746833224,
+    "actor_ok": true,
+    "actor_explicit_ok": true,
+    "modality_ok": true,
+    "quote_iou": 0.9951219512195122
+   },
+   {
+    "gold": 1,
+    "pred": 1,
+    "score": 0.9991829049044626,
+    "actor_ok": true,
+    "actor_explicit_ok": true,
+    "modality_ok": true,
+    "quote_iou": 0.9944444444444445
+   }
+  ],
+  "quote_matches": [
+   {
+    "gold": 0,
+    "pred": 0,
+    "score": 0.9951219512195122,
+    "actor_ok": true,
+    "actor_explicit_ok": true,
+    "modality_ok": true,
+    "quote_iou": 0.9951219512195122
+   },
+   {
+    "gold": 1,
+    "pred": 1,
+    "score": 0.9944444444444445,
+    "actor_ok": true,
+    "actor_explicit_ok": true,
+    "modality_ok": true,
+    "quote_iou": 0.9944444444444445
+   }
+  ],
+  "n_pred_quotes_verbatim": 2,
+  "first_attempt_quotes": 2,
+  "first_attempt_verbatim": 2,
+  "attempts": 1,
+  "failed": false
+ },
+ {
+  "regulation": "ai_act",
+  "canonical_id": "art_14.par_4",
+  "path": "Art. 14(4)",
+  "gold_statements": [
+   "The provider shall provide the high-risk AI system to the deployer in such a way that the persons assigned human oversight can properly understand its relevant capacities and limitations and duly monitor its operation.",
+   "The provider shall provide the high-risk AI system in such a way that the persons assigned human oversight can remain aware of the tendency of automatically relying or over-relying on its output (automation bias).",
+   "The provider shall provide the high-risk AI system in such a way that the persons assigned human oversight can correctly interpret its output.",
+   "The provider shall provide the high-risk AI system in such a way that the persons assigned human oversight can decide not to use it or can disregard, override or reverse its output.",
+   "The provider shall provide the high-risk AI system in such a way that the persons assigned human oversight can intervene in its operation or interrupt it through a 'stop' button or similar procedure that brings it to a halt in a safe state."
+  ],
+  "pred_statements": [
+   "The provider shall provide the high-risk AI system to the deployer in such a way that natural persons to whom human oversight is assigned are enabled, as appropriate and proportionate, to properly understand the relevant capacities and limitations of the high-risk AI system and be able to duly monitor its operation, including in view of detecting and addressing anomalies, dysfunctions and unexpected performance.",
+   "The provider shall provide the high-risk AI system to the deployer in such a way that natural persons to whom human oversight is assigned are enabled, as appropriate and proportionate, to remain aware of the possible tendency of automatically relying or over-relying on the output produced by a high-risk AI system (automation bias), in particular for high-risk AI systems used to provide information or recommendations for decisions to be taken by natural persons.",
+   "The provider shall provide the high-risk AI system to the deployer in such a way that natural persons to whom human oversight is assigned are enabled, as appropriate and proportionate, to correctly interpret the high-risk AI system’s output, taking into account, for example, the interpretation tools and methods available.",
+   "The provider shall provide the high-risk AI system to the deployer in such a way that natural persons to whom human oversight is assigned are enabled, as appropriate and proportionate, to decide, in any particular situation, not to use the high-risk AI system or to otherwise disregard, override or reverse the output of the high-risk AI system.",
+   "The provider shall provide the high-risk AI system to the deployer in such a way that natural persons to whom human oversight is assigned are enabled, as appropriate and proportionate, to intervene in the operation of the high-risk AI system or interrupt the system through a ‘stop’ button or a similar procedure that allows the system to come to a halt in a safe state."
+  ],
+  "best_scores_gold": [
+   0.9790157345692913,
+   0.9711499954376474,
+   0.9424558197517178,
+   0.9700084119128978,
+   0.973287555185742
+  ],
+  "best_scores_pred": [
+   0.9790157345692913,
+   0.9711499954376474,
+   0.9622541315114171,
+   0.9700084119128978,
+   0.973287555185742
+  ],
+  "matches": [
+   {
+    "gold": 0,
+    "pred": 0,
+    "score": 0.9790157345692913,
+    "actor_ok": true,
+    "actor_explicit_ok": true,
+    "modality_ok": true,
+    "quote_iou": 0.5598290598290598
+   },
+   {
+    "gold": 1,
+    "pred": 1,
+    "score": 0.9711499954376474,
+    "actor_ok": true,
+    "actor_explicit_ok": true,
+    "modality_ok": true,
+    "quote_iou": 0.5176056338028169
+   },
+   {
+    "gold": 3,
+    "pred": 3,
+    "score": 0.9700084119128978,
+    "actor_ok": true,
+    "actor_explicit_ok": true,
+    "modality_ok": true,
+    "quote_iou": 0.9695121951219512
+   },
+   {
+    "gold": 4,
+    "pred": 4,
+    "score": 0.973287555185742,
+    "actor_ok": true,
+    "actor_explicit_ok": true,
+    "modality_ok": true,
+    "quote_iou": 0.9735449735449735
+   }
+  ],
+  "quote_matches": [
+   {
+    "gold": 0,
+    "pred": 0,
+    "score": 0.5598290598290598,
+    "actor_ok": true,
+    "actor_explicit_ok": true,
+    "modality_ok": true,
+    "quote_iou": 0.5598290598290598
+   },
+   {
+    "gold": 1,
+    "pred": 1,
+    "score": 0.5176056338028169,
+    "actor_ok": true,
+    "actor_explicit_ok": true,
+    "modality_ok": true,
+    "quote_iou": 0.5176056338028169
+   },
+   {
+    "gold": 3,
+    "pred": 3,
+    "score": 0.9695121951219512,
+    "actor_ok": true,
+    "actor_explicit_ok": true,
+    "modality_ok": true,
+    "quote_iou": 0.9695121951219512
+   },
+   {
+    "gold": 4,
+    "pred": 4,
+    "score": 0.9735449735449735,
+    "actor_ok": true,
+    "actor_explicit_ok": true,
+    "modality_ok": true,
+    "quote_iou": 0.9735449735449735
+   }
+  ],
+  "n_pred_quotes_verbatim": 5,
+  "first_attempt_quotes": 5,
+  "first_attempt_verbatim": 1,
+  "attempts": 2,
+  "failed": false
+ },
+ {
+  "regulation": "mdr",
+  "canonical_id": "anx_I.sec_1",
+  "path": "Annex I §1",
+  "gold_statements": [
+   "The manufacturer shall ensure that the device achieves the performance intended by the manufacturer.",
+   "The manufacturer shall design and manufacture the device so that, during normal conditions of use, it is suitable for its intended purpose.",
+   "The manufacturer shall ensure that the device is safe and effective.",
+   "The device shall not compromise the clinical condition or safety of patients or the safety and health of users or other persons, provided that any associated risks are acceptable when weighed against the benefits to the patient."
+  ],
+  "pred_statements": [
+   "The manufacturer shall ensure that devices achieve the performance intended by their manufacturer.",
+   "The manufacturer shall ensure that devices are designed and manufactured so that, during normal conditions of use, they are suitable for their intended purpose.",
+   "The manufacturer shall ensure that devices are safe and effective.",
+   "The manufacturer shall ensure that devices do not compromise the clinical condition or safety of patients, or the safety and health of users or, where applicable, other persons, provided that any risks associated with their use constitute acceptable risks when weighed against the benefits to the patient and are compatible with a high level of protection of health and safety, taking into account the generally acknowledged state of the art."
+  ],
+  "best_scores_gold": [
+   0.992530100546604,
+   0.9855932271467447,
+   0.9942159073224845,
+   0.955397176779309
+  ],
+  "best_scores_pred": [
+   0.992530100546604,
+   0.9855932271467447,
+   0.9942159073224845,
+   0.955397176779309
+  ],
+  "matches": [
+   {
+    "gold": 0,
+    "pred": 0,
+    "score": 0.992530100546604,
+    "actor_ok": true,
+    "actor_explicit_ok": true,
+    "modality_ok": true,
+    "quote_iou": 1.0
+   },
+   {
+    "gold": 1,
+    "pred": 1,
+    "score": 0.9855932271467447,
+    "actor_ok": true,
+    "actor_explicit_ok": true,
+    "modality_ok": true,
+    "quote_iou": 0.9924812030075187
+   },
+   {
+    "gold": 2,
+    "pred": 2,
+    "score": 0.9942159073224845,
+    "actor_ok": true,
+    "actor_explicit_ok": true,
+    "modality_ok": true,
+    "quote_iou": 1.0
+   },
+   {
+    "gold": 3,
+    "pred": 3,
+    "score": 0.955397176779309,
+    "actor_ok": true,
+    "actor_explicit_ok": true,
+    "modality_ok": true,
+    "quote_iou": 0.3341288782816229
+   }
+  ],
+  "quote_matches": [
+   {
+    "gold": 0,
+    "pred": 0,
+    "score": 1.0,
+    "actor_ok": true,
+    "actor_explicit_ok": true,
+    "modality_ok": true,
+    "quote_iou": 1.0
+   },
+   {
+    "gold": 1,
+    "pred": 1,
+    "score": 0.9924812030075187,
+    "actor_ok": true,
+    "actor_explicit_ok": true,
+    "modality_ok": true,
+    "quote_iou": 0.9924812030075187
+   },
+   {
+    "gold": 2,
+    "pred": 2,
+    "score": 1.0,
+    "actor_ok": true,
+    "actor_explicit_ok": true,
+    "modality_ok": true,
+    "quote_iou": 1.0
+   }
+  ],
+  "n_pred_quotes_verbatim": 4,
+  "first_attempt_quotes": 4,
+  "first_attempt_verbatim": 4,
+  "attempts": 1,
+  "failed": false
+ },
+ {
+  "regulation": "mdr",
+  "canonical_id": "anx_I.sec_3",
+  "path": "Annex I §3",
+  "gold_statements": [
+   "The manufacturer shall establish, implement, document and maintain a risk management system.",
+   "The manufacturer shall carry out risk management as a continuous iterative process throughout the entire lifecycle of the device, with regular systematic updating.",
+   "The manufacturer shall establish and document a risk management plan for each device.",
+   "The manufacturer shall identify and analyse the known and foreseeable hazards associated with each device.",
+   "The manufacturer shall estimate and evaluate the risks associated with, and occurring during, the intended use and reasonably foreseeable misuse.",
+   "The manufacturer shall eliminate or control the estimated risks in accordance with the requirements of Section 4.",
+   "The manufacturer shall evaluate the impact of information from the production phase and from the post-market surveillance system on hazards, their frequency, risk estimates, the overall risk, the benefit-risk ratio and risk acceptability.",
+   "Based on that evaluation, the manufacturer shall, if necessary, amend control measures in line with the requirements of Section 4."
+  ],
+  "pred_statements": [
+   "The manufacturer shall establish, implement, document and maintain a risk management system.",
+   "The manufacturer shall ensure that risk management is a continuous iterative process throughout the entire lifecycle of a device, requiring regular systematic updating.",
+   "The manufacturer shall establish and document a risk management plan for each device.",
+   "The manufacturer shall identify and analyse the known and foreseeable hazards associated with each device.",
+   "The manufacturer shall estimate and evaluate the risks associated with, and occurring during, the intended use and during reasonably foreseeable misuse.",
+   "The manufacturer shall eliminate or control the risks referred to in point (c) in accordance with the requirements of Section 4.",
+   "The manufacturer shall evaluate the impact of information from the production phase and, in particular, from the post-market surveillance system, on hazards and the frequency of occurrence thereof, on estimates of their associated risks, as well as on the overall risk, benefit-risk ratio and risk acceptability.",
+   "The manufacturer shall, based on the evaluation of the impact of the information referred to in point (e), amend control measures in line with the requirements of Section 4 if necessary."
+  ],
+  "best_scores_gold": [
+   1.0000000000000002,
+   0.9892295361984902,
+   1.0000000000000002,
+   1.0000000000000002,
+   0.9991179851848436,
+   0.9788384705356743,
+   0.9950093552438827,
+   0.9734691077243671
+  ],
+  "best_scores_pred": [
+   1.0000000000000002,
+   0.9892295361984902,
+   1.0000000000000002,
+   1.0000000000000002,
+   0.9991179851848436,
+   0.9788384705356743,
+   0.9950093552438827,
+   0.9734691077243671
+  ],
+  "matches": [
+   {
+    "gold": 0,
+    "pred": 0,
+    "score": 1.0000000000000002,
+    "actor_ok": true,
+    "actor_explicit_ok": true,
+    "modality_ok": true,
+    "quote_iou": 0.9887640449438202
+   },
+   {
+    "gold": 1,
+    "pred": 1,
+    "score": 0.9892295361984902,
+    "actor_ok": true,
+    "actor_explicit_ok": true,
+    "modality_ok": true,
+    "quote_iou": 0.9934640522875817
+   },
+   {
+    "gold": 2,
+    "pred": 2,
+    "score": 1.0000000000000002,
+    "actor_ok": true,
+    "actor_explicit_ok": true,
+    "modality_ok": true,
+    "quote_iou": 0.9242424242424242
+   },
+   {
+    "gold": 3,
+    "pred": 3,
+    "score": 1.0000000000000002,
+    "actor_ok": true,
+    "actor_explicit_ok": true,
+    "modality_ok": true,
+    "quote_iou": 0.9425287356321839
+   },
+   {
+    "gold": 4,
+    "pred": 4,
+    "score": 0.9991179851848436,
+    "actor_ok": true,
+    "actor_explicit_ok": true,
+    "modality_ok": true,
+    "quote_iou": 0.9624060150375939
+   },
+   {
+    "gold": 5,
+    "pred": 5,
+    "score": 0.9788384705356743,
+    "actor_ok": true,
+    "actor_explicit_ok": true,
+    "modality_ok": true,
+    "quote_iou": 0.9541284403669725
+   },
+   {
+    "gold": 6,
+    "pred": 6,
+    "score": 0.9950093552438827,
+    "actor_ok": true,
+    "actor_explicit_ok": true,
+    "modality_ok": true,
+    "quote_iou": 0.4129692832764505
+   },
+   {
+    "gold": 7,
+    "pred": 7,
+    "score": 0.9734691077243671,
+    "actor_ok": true,
+    "actor_explicit_ok": true,
+    "modality_ok": true,
+    "quote_iou": 0.46987951807228917
+   }
+  ],
+  "quote_matches": [
+   {
+    "gold": 0,
+    "pred": 0,
+    "score": 0.9887640449438202,
+    "actor_ok": true,
+    "actor_explicit_ok": true,
+    "modality_ok": true,
+    "quote_iou": 0.9887640449438202
+   },
+   {
+    "gold": 1,
+    "pred": 1,
+    "score": 0.9934640522875817,
+    "actor_ok": true,
+    "actor_explicit_ok": true,
+    "modality_ok": true,
+    "quote_iou": 0.9934640522875817
+   },
+   {
+    "gold": 2,
+    "pred": 2,
+    "score": 0.9242424242424242,
+    "actor_ok": true,
+    "actor_explicit_ok": true,
+    "modality_ok": true,
+    "quote_iou": 0.9242424242424242
+   },
+   {
+    "gold": 3,
+    "pred": 3,
+    "score": 0.9425287356321839,
+    "actor_ok": true,
+    "actor_explicit_ok": true,
+    "modality_ok": true,
+    "quote_iou": 0.9425287356321839
+   },
+   {
+    "gold": 4,
+    "pred": 4,
+    "score": 0.9624060150375939,
+    "actor_ok": true,
+    "actor_explicit_ok": true,
+    "modality_ok": true,
+    "quote_iou": 0.9624060150375939
+   },
+   {
+    "gold": 5,
+    "pred": 5,
+    "score": 0.9541284403669725,
+    "actor_ok": true,
+    "actor_explicit_ok": true,
+    "modality_ok": true,
+    "quote_iou": 0.9541284403669725
+   }
+  ],
+  "n_pred_quotes_verbatim": 8,
+  "first_attempt_quotes": 8,
+  "first_attempt_verbatim": 8,
+  "attempts": 1,
+  "failed": false
+ },
+ {
+  "regulation": "mdr",
+  "canonical_id": "anx_I.sec_4",
+  "path": "Annex I §4",
+  "gold_statements": [
+   "The manufacturer's risk control measures for design and manufacture shall conform to safety principles, taking account of the generally acknowledged state of the art.",
+   "The manufacturer shall manage risks so that the residual risk of each hazard and the overall residual risk are judged acceptable.",
+   "As first priority when selecting risk control solutions, the manufacturer shall eliminate or reduce risks as far as possible through safe design and manufacture.",
+   "As second priority, the manufacturer shall, where appropriate, take adequate protection measures, including alarms if necessary, for risks that cannot be eliminated.",
+   "As third priority, the manufacturer shall provide information for safety (warnings, precautions, contra-indications) and, where appropriate, training to users.",
+   "The manufacturer shall inform users of any residual risks."
+  ],
+  "pred_statements": [
+   "The manufacturer shall ensure that risk control measures adopted for the design and manufacture of the devices conform to safety principles, taking account of the generally acknowledged state of the art.",
+   "The manufacturer shall manage risks so that the residual risk associated with each hazard as well as the overall residual risk is judged acceptable.",
+   "The manufacturer shall eliminate or reduce risks as far as possible through safe design and manufacture.",
+   "The manufacturer shall, where appropriate, take adequate protection measures, including alarms if necessary, in relation to risks that cannot be eliminated.",
+   "The manufacturer shall provide information for safety (warnings/precautions/contra-indications) and, where appropriate, training to users.",
+   "The manufacturer shall inform users of any residual risks."
+  ],
+  "best_scores_gold": [
+   0.9873654521254169,
+   0.998214262182277,
+   0.9534791152140142,
+   0.977703107678103,
+   0.9611313979977528,
+   1.0000000000000002
+  ],
+  "best_scores_pred": [
+   0.9873654521254169,
+   0.998214262182277,
+   0.9534791152140142,
+   0.977703107678103,
+   0.9611313979977528,
+   1.0000000000000002
+  ],
+  "matches": [
+   {
+    "gold": 0,
+    "pred": 0,
+    "score": 0.9873654521254169,
+    "actor_ok": true,
+    "actor_explicit_ok": false,
+    "modality_ok": true,
+    "quote_iou": 0.9947643979057592
+   },
+   {
+    "gold": 1,
+    "pred": 1,
+    "score": 0.998214262182277,
+    "actor_ok": true,
+    "actor_explicit_ok": true,
+    "modality_ok": true,
+    "quote_iou": 0.993103448275862
+   },
+   {
+    "gold": 2,
+    "pred": 2,
+    "score": 0.9534791152140142,
+    "actor_ok": true,
+    "actor_explicit_ok": true,
+    "modality_ok": true,
+    "quote_iou": 0.9411764705882353
+   },
+   {
+    "gold": 3,
+    "pred": 3,
+    "score": 0.977703107678103,
+    "actor_ok": true,
+    "actor_explicit_ok": true,
+    "modality_ok": true,
+    "quote_iou": 0.9632352941176471
+   },
+   {
+    "gold": 4,
+    "pred": 4,
+    "score": 0.9611313979977528,
+    "actor_ok": true,
+    "actor_explicit_ok": true,
+    "modality_ok": true,
+    "quote_iou": 0.957983193277311
+   },
+   {
+    "gold": 5,
+    "pred": 5,
+    "score": 1.0000000000000002,
+    "actor_ok": true,
+    "actor_explicit_ok": true,
+    "modality_ok": true,
+    "quote_iou": 0.9818181818181818
+   }
+  ],
+  "quote_matches": [
+   {
+    "gold": 0,
+    "pred": 0,
+    "score": 0.9947643979057592,
+    "actor_ok": true,
+    "actor_explicit_ok": false,
+    "modality_ok": true,
+    "quote_iou": 0.9947643979057592
+   },
+   {
+    "gold": 1,
+    "pred": 1,
+    "score": 0.993103448275862,
+    "actor_ok": true,
+    "actor_explicit_ok": true,
+    "modality_ok": true,
+    "quote_iou": 0.993103448275862
+   },
+   {
+    "gold": 2,
+    "pred": 2,
+    "score": 0.9411764705882353,
+    "actor_ok": true,
+    "actor_explicit_ok": true,
+    "modality_ok": true,
+    "quote_iou": 0.9411764705882353
+   },
+   {
+    "gold": 3,
+    "pred": 3,
+    "score": 0.9632352941176471,
+    "actor_ok": true,
+    "actor_explicit_ok": true,
+    "modality_ok": true,
+    "quote_iou": 0.9632352941176471
+   },
+   {
+    "gold": 4,
+    "pred": 4,
+    "score": 0.957983193277311,
+    "actor_ok": true,
+    "actor_explicit_ok": true,
+    "modality_ok": true,
+    "quote_iou": 0.957983193277311
+   },
+   {
+    "gold": 5,
+    "pred": 5,
+    "score": 0.9818181818181818,
+    "actor_ok": true,
+    "actor_explicit_ok": true,
+    "modality_ok": true,
+    "quote_iou": 0.9818181818181818
+   }
+  ],
+  "n_pred_quotes_verbatim": 6,
+  "first_attempt_quotes": 6,
+  "first_attempt_verbatim": 6,
+  "attempts": 1,
+  "failed": false
+ },
+ {
+  "regulation": "mdr",
+  "canonical_id": "anx_I.sec_17.2",
+  "path": "Annex I §17.2",
+  "gold_statements": [
+   "For devices that incorporate software or software that is a device in itself, the manufacturer shall develop and manufacture the software in accordance with the state of the art, taking into account the principles of development life cycle, risk management including information security, verification and validation."
+  ],
+  "pred_statements": [
+   "For devices that incorporate software or for software that are devices in themselves, the manufacturer shall develop and manufacture the software in accordance with the state of the art taking into account the principles of development life cycle, risk management, including information security, verification and validation."
+  ],
+  "best_scores_gold": [
+   0.9979476706134557
+  ],
+  "best_scores_pred": [
+   0.9979476706134557
+  ],
+  "matches": [
+   {
+    "gold": 0,
+    "pred": 0,
+    "score": 0.9979476706134557,
+    "actor_ok": true,
+    "actor_explicit_ok": true,
+    "modality_ok": true,
+    "quote_iou": 0.7229299363057324
+   }
+  ],
+  "quote_matches": [
+   {
+    "gold": 0,
+    "pred": 0,
+    "score": 0.7229299363057324,
+    "actor_ok": true,
+    "actor_explicit_ok": true,
+    "modality_ok": true,
+    "quote_iou": 0.7229299363057324
+   }
+  ],
+  "n_pred_quotes_verbatim": 1,
+  "first_attempt_quotes": 1,
+  "first_attempt_verbatim": 1,
+  "attempts": 1,
+  "failed": false
+ },
+ {
+  "regulation": "mdr",
+  "canonical_id": "anx_I.sec_17.4",
+  "path": "Annex I §17.4",
+  "gold_statements": [
+   "The manufacturer shall set out minimum requirements concerning hardware, IT network characteristics and IT security measures, including protection against unauthorised access, necessary to run the software as intended."
+  ],
+  "pred_statements": [
+   "The manufacturer shall set out minimum requirements concerning hardware, IT networks characteristics and IT security measures, including protection against unauthorised access, necessary to run the software as intended."
+  ],
+  "best_scores_gold": [
+   0.9998277546978013
+  ],
+  "best_scores_pred": [
+   0.9998277546978013
+  ],
+  "matches": [
+   {
+    "gold": 0,
+    "pred": 0,
+    "score": 0.9998277546978013,
+    "actor_ok": true,
+    "actor_explicit_ok": true,
+    "modality_ok": true,
+    "quote_iou": 0.9953703703703703
+   }
+  ],
+  "quote_matches": [
+   {
+    "gold": 0,
+    "pred": 0,
+    "score": 0.9953703703703703,
+    "actor_ok": true,
+    "actor_explicit_ok": true,
+    "modality_ok": true,
+    "quote_iou": 0.9953703703703703
+   }
+  ],
+  "n_pred_quotes_verbatim": 1,
+  "first_attempt_quotes": 1,
+  "first_attempt_verbatim": 1,
+  "attempts": 1,
+  "failed": false
+ },
+ {
+  "regulation": "mdr",
+  "canonical_id": "anx_II.sec_4",
+  "path": "Annex II §4",
+  "gold_statements": [
+   "The technical documentation shall contain information demonstrating conformity with the general safety and performance requirements of Annex I that apply to the device, taking into account its intended purpose.",
+   "The technical documentation shall include a justification, validation and verification of the solutions adopted to meet the applicable general safety and performance requirements.",
+   "The demonstration of conformity shall include the general safety and performance requirements that apply to the device and an explanation of why the others do not apply.",
+   "The demonstration of conformity shall include the method or methods used to demonstrate conformity with each applicable general safety and performance requirement.",
+   "The demonstration of conformity shall include the harmonised standards, common specifications or other solutions applied.",
+   "The demonstration of conformity shall include the precise identity of the controlled documents offering evidence of conformity with each harmonised standard, common specification or other method applied.",
+   "The information on controlled documents shall include a cross-reference to the location of the evidence within the full technical documentation and, if applicable, the summary technical documentation."
+  ],
+  "pred_statements": [
+   "The manufacturer shall ensure that the documentation contains information demonstrating conformity with the general safety and performance requirements set out in Annex I that apply to the device, taking into account its intended purpose.",
+   "The manufacturer shall ensure that the documentation includes a justification, validation and verification of the solutions adopted to meet the applicable general safety and performance requirements.",
+   "The manufacturer shall ensure that the demonstration of conformity identifies the general safety and performance requirements that apply to the device and explains why the others do not apply.",
+   "The manufacturer shall ensure that the demonstration of conformity specifies the method or methods used to demonstrate conformity with each applicable general safety and performance requirement.",
+   "The manufacturer shall ensure that the demonstration of conformity identifies the harmonised standards, CS or other solutions applied.",
+   "The manufacturer shall ensure that the demonstration of conformity gives the precise identity of the controlled documents offering evidence of conformity with each harmonised standard, CS or other method applied to demonstrate conformity with the general safety and performance requirements.",
+   "The manufacturer shall ensure that the information referred to under point (d) incorporates a cross-reference to the location of the evidence within the full technical documentation and, if applicable, the summary technical documentation."
+  ],
+  "best_scores_gold": [
+   0.9814094546058992,
+   0.9701157992936573,
+   0.9777203942415827,
+   0.9712604865122456,
+   0.9439706547843709,
+   0.9624714482387694,
+   0.9487517974734655
+  ],
+  "best_scores_pred": [
+   0.9814094546058992,
+   0.9701157992936573,
+   0.9777203942415827,
+   0.9712604865122456,
+   0.9439706547843709,
+   0.9624714482387694,
+   0.9487517974734655
+  ],
+  "matches": [
+   {
+    "gold": 0,
+    "pred": 0,
+    "score": 0.9814094546058992,
+    "actor_ok": true,
+    "actor_explicit_ok": true,
+    "modality_ok": true,
+    "quote_iou": 1.0
+   },
+   {
+    "gold": 1,
+    "pred": 1,
+    "score": 0.9701157992936573,
+    "actor_ok": true,
+    "actor_explicit_ok": true,
+    "modality_ok": true,
+    "quote_iou": 0.9565217391304348
+   },
+   {
+    "gold": 2,
+    "pred": 2,
+    "score": 0.9777203942415827,
+    "actor_ok": true,
+    "actor_explicit_ok": true,
+    "modality_ok": true,
+    "quote_iou": 0.9603174603174603
+   },
+   {
+    "gold": 3,
+    "pred": 3,
+    "score": 0.9712604865122456,
+    "actor_ok": true,
+    "actor_explicit_ok": true,
+    "modality_ok": true,
+    "quote_iou": 0.9586776859504132
+   },
+   {
+    "gold": 5,
+    "pred": 5,
+    "score": 0.9624714482387694,
+    "actor_ok": true,
+    "actor_explicit_ok": true,
+    "modality_ok": true,
+    "quote_iou": 0.6216216216216216
+   }
+  ],
+  "quote_matches": [
+   {
+    "gold": 0,
+    "pred": 0,
+    "score": 1.0,
+    "actor_ok": true,
+    "actor_explicit_ok": true,
+    "modality_ok": true,
+    "quote_iou": 1.0
+   },
+   {
+    "gold": 1,
+    "pred": 1,
+    "score": 0.9565217391304348,
+    "actor_ok": true,
+    "actor_explicit_ok": true,
+    "modality_ok": true,
+    "quote_iou": 0.9565217391304348
+   },
+   {
+    "gold": 2,
+    "pred": 2,
+    "score": 0.9603174603174603,
+    "actor_ok": true,
+    "actor_explicit_ok": true,
+    "modality_ok": true,
+    "quote_iou": 0.9603174603174603
+   },
+   {
+    "gold": 3,
+    "pred": 3,
+    "score": 0.9586776859504132,
+    "actor_ok": true,
+    "actor_explicit_ok": true,
+    "modality_ok": true,
+    "quote_iou": 0.9586776859504132
+   },
+   {
+    "gold": 4,
+    "pred": 4,
+    "score": 0.9166666666666666,
+    "actor_ok": true,
+    "actor_explicit_ok": true,
+    "modality_ok": true,
+    "quote_iou": 0.9166666666666666
+   },
+   {
+    "gold": 5,
+    "pred": 5,
+    "score": 0.6216216216216216,
+    "actor_ok": true,
+    "actor_explicit_ok": true,
+    "modality_ok": true,
+    "quote_iou": 0.6216216216216216
+   },
+   {
+    "gold": 6,
+    "pred": 6,
+    "score": 0.7285714285714285,
+    "actor_ok": true,
+    "actor_explicit_ok": true,
+    "modality_ok": true,
+    "quote_iou": 0.7285714285714285
+   }
+  ],
+  "n_pred_quotes_verbatim": 7,
+  "first_attempt_quotes": 7,
+  "first_attempt_verbatim": 4,
+  "attempts": 2,
+  "failed": false
+ }
+]
