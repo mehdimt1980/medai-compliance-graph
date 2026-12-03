@@ -311,7 +311,10 @@ def search() -> None:
                 if row["evidences"]:
                     st.markdown("**Proposed as evidence for**")
                     st.markdown(
-                        "\n".join(f"- {e['provision']} ({e['strength']})" for e in row["evidences"])
+                        "\n".join(
+                            f"- {e['provision']} ({e['strength']}) · `{e['id']}`"
+                            for e in row["evidences"]
+                        )
                     )
 
 
