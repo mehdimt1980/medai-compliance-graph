@@ -81,7 +81,7 @@ It must read as professional engineering: clean code, tests, small commits, hone
 
 Work one phase at a time; stop and report at the end of each phase.
 
-Status (2026-12-03): Phases 1-4 done.
+Status (2026-12-03): Phases 1-5 done.
 - Phase 1: 282 requirements extracted by Claude Code agents (claude-opus-5-5, replay
   provider) because the Anthropic API key had no credit; all still `proposed`. The extraction
   gold set was drafted by Claude, so that eval carries an independence caveat.
@@ -109,6 +109,13 @@ Status (2026-12-03): Phases 1-4 done.
   tools via the Responses API): extraction F1 0.89/0.86 (semantic/quote); agent eval 15, 16,
   14 of 17 (S05 answered from memory in 2 of 4 runs); planted gaps judged offline with
   --no-store: 4/5, 2/3, 15/20, 1/1. Run judges you only want to evaluate with --no-store.
+- Phase 5: Streamlit UI (src/compliance_graph/ui/, `cgraph ui`, localhost, light theme;
+  review buttons only with CGRAPH_UI_ALLOW_REVIEW=true); evals/REPORT.md (all evals);
+  README rewritten (Mermaid architecture, results, limitations; phase notes in docs/phases.md);
+  docs/demo.gif from built-in-browser screenshots; scripts/rebuild_offline.sh rebuilds the graph
+  without API keys by replaying data/agent answers. Clean-clone test: all evals identical except
+  HNSW effects (3/160 overlap candidates without recorded answer, two retrieval ranks shifted;
+  embeddings bit-identical).
 - Known weaknesses: an outdated requirement with a weak current "partial" link shows as
   partial, not outdated; retrieval misses (Art. 14(4)(d) evidence, P07 overlap pair); changed
   sections of superseded documents are only judged if retrieval surfaced them; conditional
@@ -138,6 +145,7 @@ src/compliance_graph/
   tools/           read-only tool catalog + Cypher guard (shared by agent and MCP)
   agent.py         tool-calling compliance agent with grounded final answers
   mcp_server.py    MCP server over the tool catalog
+  ui/              Streamlit app (app.py), read queries (data.py), pure views (views.py)
   cli.py           Typer CLI `cgraph`; cli_product.py `cgraph product ...`, cli_law.py
                    `cgraph law ...`, cli_agent.py `cgraph agent ...`; `cgraph mcp`
 data/raw/          raw Cellar downloads (git-ignored)
@@ -188,6 +196,8 @@ uv run cgraph agent ask "..." --provider anthropic   # or: agent tool NAME 'JSON
 uv run cgraph agent eval --provider anthropic        # or --answers FILE --answers-model M
 uv run cgraph agent eval-retrieval                   # semantic_search vs full text, no LLM
 uv run cgraph mcp                                    # MCP server (stdio)
+uv run cgraph ui                                     # Streamlit UI on localhost:8501
+./scripts/rebuild_offline.sh                         # whole graph from committed files, no keys
 uv run pytest -m "not integration"        # fast, offline
 uv run pytest -m integration              # needs Docker
 ```
