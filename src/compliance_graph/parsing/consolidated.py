@@ -31,11 +31,13 @@ from compliance_graph.parsing.model import (
     ProvisionKind,
     sha256_text,
 )
+from compliance_graph.parsing.oj_adapter import adapt_oj, is_oj
 from compliance_graph.parsing.text import drop_empty_parens, normalize
 from compliance_graph.sources.cellar import RawDocumentMeta
 from compliance_graph.sources.registry import RegulationSpec, ScopeItem
 
 PARSER_VERSION = "consolidated-xhtml/1"
+OJ_ADAPTER_VERSION = "oj-adapter/1"
 
 _PAREN_LABEL = re.compile(r"^\(([0-9]+[a-z]*|[a-z]+)\)$")
 _NUM_LABEL = re.compile(r"^([0-9]+[a-z]*(?:\.[0-9]+[a-z]*)*)\.?$")
@@ -414,7 +416,9 @@ def _block(el: etree._Element, node: _Node, root: _Node, ctx: _Ctx) -> _Node | N
         child = _new_child(node, _clean(_raw_inline(label_el)), root, ctx)
         for content in el:
             if content is not label_el and isinstance(content.tag, str):
-                _walk_as_block(content, child, root, ctx)
+                # Through _block, so a point table directly inside the paragraph (OJ layout)
+                # is recognised as a point instead of being walked into.
+                _block(content, child, root, ctx)
         return None
 
     if root.kind == "annex" and (inline := _inline_numbered_item(el)) is not None:
@@ -715,13 +719,17 @@ def parse_regulation(
     root = parse_document(content)
     provisions: list[ParsedProvision] = []
     issues: list[str] = []
+    parser_version = PARSER_VERSION
+    if is_oj(root):
+        issues.extend(adapt_oj(root))
+        parser_version = f"{PARSER_VERSION}+{OJ_ADAPTER_VERSION}"
     for item in spec.scope:
         provision, item_issues = parse_element(root, item, spec.celex_base)
         provisions.append(provision)
         issues.extend(item_issues)
 
     kind: Literal["oj", "consolidated"] = "consolidated" if meta.celex[0] == "0" else "oj"
-    version_date = None
+    version_date = meta.oj_publication_date
     if m := re.search(r"-(\d{4})(\d{2})(\d{2})$", meta.celex):
         version_date = f"{m.group(1)}-{m.group(2)}-{m.group(3)}"
     parsed = ParsedRegulationVersion(
@@ -736,7 +744,7 @@ def parse_regulation(
         cellar_url=meta.cellar_url,
         retrieved_at=meta.retrieved_at,
         raw_sha256=meta.sha256,
-        parser_version=PARSER_VERSION,
+        parser_version=parser_version,
         amending_acts=[a.model_dump() for a in meta.amending_acts],
         scope=[
             item.element_id + (f" (only {', '.join(item.include)})" if item.include else "")

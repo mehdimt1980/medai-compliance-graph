@@ -47,6 +47,9 @@ class RawDocumentMeta(BaseModel):
     retrieved_at: datetime
     sha256: str
     amending_acts: list[AmendingAct]
+    # Start of this text version: OJ publication date for an original act (from Cellar);
+    # consolidated versions carry it in their CELEX suffix instead.
+    oj_publication_date: str | None = None
 
 
 def validate_celex(celex: str) -> str:
@@ -140,6 +143,18 @@ def work_title(client: httpx.Client, celex: str) -> str | None:
     return rows[0]["title"] if rows else None
 
 
+def oj_publication_date(client: httpx.Client, celex: str) -> str | None:
+    validate_celex(celex)
+    query = f"""
+    PREFIX cdm: <http://publications.europa.eu/ontology/cdm#>
+    SELECT ?date WHERE {{
+      ?w cdm:resource_legal_id_celex "{celex}"^^<{_XSD_STRING}> ;
+         cdm:official-journal-act_date_publication ?date .
+    }} LIMIT 1"""
+    rows = _sparql(client, query)
+    return rows[0]["date"] if rows else None
+
+
 def raw_paths(raw_dir: Path, celex: str) -> tuple[Path, Path]:
     return raw_dir / f"{celex}.xhtml", raw_dir / f"{celex}.meta.json"
 
@@ -170,6 +185,7 @@ def download(client: httpx.Client, celex: str, celex_base: str, raw_dir: Path) -
         retrieved_at=datetime.now(UTC),
         sha256=hashlib.sha256(response.content).hexdigest(),
         amending_acts=amending_acts(client, celex_base),
+        oj_publication_date=oj_publication_date(client, celex) if celex[0] == "3" else None,
     )
     raw_dir.mkdir(parents=True, exist_ok=True)
     doc_path, meta_path = raw_paths(raw_dir, celex)
