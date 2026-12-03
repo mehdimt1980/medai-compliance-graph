@@ -100,6 +100,12 @@ def render(results: list[PairResult], models: list[str], git_rev: str) -> str:
         f"| Overlap pairs found (recall) | {tp}/{len(pos)} ({recall:.0%}) |",
         f"| Non-overlap pairs judged as overlap (false positives) | {fp}/{len(neg)} |",
         f"| Precision on gold pairs | {precision:.0%} |",
+        f"| Gold non-overlap pairs that reached the judge | "
+        f"{sum(r.retrieved for r in neg)}/{len(neg)} |",
+        "",
+        "A gold pair that was never retrieved counts as *no overlap*: for overlap pairs that is "
+        "a miss, for non-overlap pairs it is correct without the judge being tested. Only "
+        "retrieved pairs test the judgement.",
         "",
         "| Pair | Expected | Retrieved | Judged relations | Correct |",
         "|---|---|---|---|---|",
