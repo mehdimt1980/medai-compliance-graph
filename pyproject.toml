@@ -26,6 +26,9 @@ embeddings = [
     "sentence-transformers>=3.0",
     "torch>=2.4",
 ]
+ui = [
+    "streamlit>=1.40",
+]
 
 [project.scripts]
 cgraph = "compliance_graph.cli:app"

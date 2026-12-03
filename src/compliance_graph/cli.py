@@ -22,6 +22,26 @@ app.add_typer(law_app, name="law")
 app.add_typer(agent_app, name="agent")
 
 
+@app.command("ui")
+def ui_cmd(
+    port: int = typer.Option(8501, help="Port to serve on"),
+    headless: bool = typer.Option(True, help="Do not open a browser"),
+    address: str = typer.Option("localhost", help="Interface to bind (localhost only by default)"),
+) -> None:
+    """Start the Streamlit UI (needs `uv sync --extra ui --extra embeddings`)."""
+    import subprocess
+    import sys
+    from pathlib import Path
+
+    app_path = Path(__file__).parent / "ui" / "app.py"
+    cmd = [sys.executable, "-m", "streamlit", "run", str(app_path), "--server.port", str(port)]
+    cmd += ["--server.address", address, "--server.headless", str(headless).lower()]
+    # Light theme: the graph diagrams use dark text on light node colours.
+    cmd += ["--browser.gatherUsageStats", "false", "--theme.base", "light"]
+    cmd += ["--client.toolbarMode", "minimal"]
+    raise typer.Exit(subprocess.call(cmd))
+
+
 @app.command("mcp")
 def mcp_cmd() -> None:
     """Serve the read-only graph tools over MCP (stdio) for any MCP client."""

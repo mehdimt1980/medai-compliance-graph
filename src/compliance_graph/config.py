@@ -38,6 +38,8 @@ class Settings(BaseSettings):
     embedding_model: str = "intfloat/multilingual-e5-base"
     embedding_dim: int = 768
     reviewer: str | None = None
+    # The UI is read-only unless this is set: review buttons write ReviewEvents to the graph.
+    ui_allow_review: bool = False
 
     data_dir: Path = PROJECT_ROOT / "data"
     evals_dir: Path = PROJECT_ROOT / "evals"
