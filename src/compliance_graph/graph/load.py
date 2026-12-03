@@ -38,6 +38,7 @@ def _flatten(
                     "text_sha256": p.text_sha256,
                     "amendment_markers": [m.as_str() for m in p.amendment_markers],
                     "partial": p.partial,
+                    "division": p.division,
                     # Legal validity is not derived in Phase 1 (see CLAUDE.md, no legal facts
                     # from memory); it will come from ingested application provisions.
                     "valid_from": None,

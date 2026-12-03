@@ -54,6 +54,17 @@ def load_processed(processed_dir: Path, celex: str) -> ParsedRegulationVersion:
     return ParsedRegulationVersion.model_validate(json.loads(path.read_text(encoding="utf-8")))
 
 
+def all_processed(spec: RegulationSpec, processed_dir: Path) -> list[ParsedRegulationVersion]:
+    """Every processed text version of this regulation (OJ original and consolidated)."""
+    suffix = spec.celex_base[1:]
+    out = []
+    for path in sorted(processed_dir.glob("*.json")):
+        stem = path.stem
+        if stem == spec.celex_base or stem.startswith(f"0{suffix}-"):
+            out.append(load_processed(processed_dir, stem))
+    return out
+
+
 def latest_processed(spec: RegulationSpec, processed_dir: Path) -> str | None:
     prefix = "0" + spec.celex_base[1:] + "-"
     files = sorted(processed_dir.glob(f"{prefix}*.json"))

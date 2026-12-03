@@ -47,6 +47,9 @@ class ParsedProvision(BaseModel):
     text_sha256: str = ""
     amendment_markers: list[AmendmentMarker] = Field(default_factory=list)
     partial: bool = False  # True when some children were left out of scope
+    # Official structural unit enclosing an article, from the ELI ids of the source
+    # (e.g. "cpt_III.sct_2" = Chapter III, Section 2); None for annexes and sub-provisions.
+    division: str | None = None
     children: list[ParsedProvision] = Field(default_factory=list)
 
     def walk(self) -> Iterator[ParsedProvision]:

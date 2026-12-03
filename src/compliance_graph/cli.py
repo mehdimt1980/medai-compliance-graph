@@ -7,6 +7,7 @@ from typing import Annotated
 
 import typer
 
+from compliance_graph.cli_law import law_app
 from compliance_graph.cli_product import product_app
 
 app = typer.Typer(
@@ -16,6 +17,7 @@ app = typer.Typer(
 
 
 app.add_typer(product_app, name="product")
+app.add_typer(law_app, name="law")
 
 
 @app.callback()

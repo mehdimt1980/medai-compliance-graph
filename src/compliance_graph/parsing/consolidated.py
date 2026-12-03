@@ -105,6 +105,7 @@ class _Node:
     parts: list[str | _Node | _Deletion] = field(default_factory=list)
     markers: list[AmendmentMarker] = field(default_factory=list)
     partial: bool = False
+    division: str | None = None
     parent: _Node | None = field(default=None, repr=False)
 
     @property
@@ -151,6 +152,7 @@ class _Node:
             text_sha256=sha256_text(full_text),
             amendment_markers=self.markers,
             partial=self.partial,
+            division=self.division,
             children=children,
         )
 
@@ -638,6 +640,11 @@ def _preceding_marker(el: etree._Element, ctx: _Ctx) -> None:
 def _parse_article(el: etree._Element, element_id: str, ctx: _Ctx) -> _Node:
     number = element_id.removeprefix("art_")
     node = _Node(canonical_id=element_id, path=f"Art. {number}", kind="article")
+    division = next(
+        (a.get("id") for a in el.iterancestors() if (a.get("id") or "").startswith("cpt_")),
+        None,
+    )
+    node.division = division
     title = next((d for d in el.iter() if "title-article-norm" in _classes(d)), None)
     if title is None or _clean(_raw_inline(title)) != f"Article {number}":
         ctx.issues.append(f"{element_id}: title does not read 'Article {number}'")
