@@ -19,6 +19,21 @@ class ScopeItem:
 
     element_id: str
     include: tuple[str, ...] = ()
+    #: Whether requirements are extracted from this element. Definitions, application dates
+    #: and lists of legislation are ingested for citation but state no obligations.
+    extract: bool = True
+
+
+@dataclass(frozen=True)
+class ImplicitActor:
+    """The party obliged by requirements phrased on the product ("Devices shall ...").
+
+    ``basis`` is the canonical id of the ingested provision that makes this party responsible,
+    so the attribution traces to legal text instead of to memory.
+    """
+
+    actor: str
+    basis: str
 
 
 @dataclass(frozen=True)
@@ -27,6 +42,7 @@ class RegulationSpec:
     celex_base: str
     short_name: str
     scope: tuple[ScopeItem, ...] = field(default_factory=tuple)
+    implicit_actor: ImplicitActor | None = None
 
 
 REGULATIONS: dict[str, RegulationSpec] = {
@@ -35,24 +51,30 @@ REGULATIONS: dict[str, RegulationSpec] = {
         celex_base="32024R1689",
         short_name="AI Act",
         scope=(
-            ScopeItem("art_3"),  # definitions (provider, deployer, intended purpose, ...)
+            # definitions (provider, deployer, intended purpose, ...)
+            ScopeItem("art_3", extract=False),
             ScopeItem("art_6"),  # classification rules for high-risk AI systems
             *(ScopeItem(f"art_{n}") for n in range(9, 16)),  # Chapter III Section 2
+            ScopeItem("art_16"),  # obligations of providers of high-risk AI systems
             ScopeItem("art_17"),  # quality management system
-            ScopeItem("art_113"),  # entry into force and application
-            ScopeItem("anx_I"),  # Union harmonisation legislation (lists the MDR)
+            ScopeItem("art_113", extract=False),  # entry into force and application
+            # Union harmonisation legislation (lists the MDR)
+            ScopeItem("anx_I", extract=False),
             ScopeItem("anx_IV"),  # technical documentation
         ),
+        implicit_actor=ImplicitActor(actor="provider", basis="art_16.pt_a"),
     ),
     "mdr": RegulationSpec(
         key="mdr",
         celex_base="32017R0745",
         short_name="MDR",
         scope=(
+            ScopeItem("art_10"),  # general obligations of manufacturers
             # Annex I Chapter I (GSPR 1-9) and the software-related Section 17 of Chapter II.
             ScopeItem("anx_I", include=("anx_I.ch_I", "anx_I.sec_17")),
             ScopeItem("anx_II"),  # technical documentation
         ),
+        implicit_actor=ImplicitActor(actor="manufacturer", basis="art_10.par_1"),
     ),
 }
 

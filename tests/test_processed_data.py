@@ -60,6 +60,7 @@ def test_ai_act_scope_and_annexes(ai_act: ParsedRegulationVersion) -> None:
         "art_3",
         "art_6",
         *(f"art_{n}" for n in range(9, 16)),
+        "art_16",
         "art_17",
         "art_113",
         "anx_I",
@@ -68,6 +69,11 @@ def test_ai_act_scope_and_annexes(ai_act: ParsedRegulationVersion) -> None:
     assert labels(ai_act, "anx_I") == ["Section A", "Section B"]
     assert ai_act.find("anx_I.pt_11").text.startswith("Regulation (EU) 2017/745")
     assert labels(ai_act, "anx_IV")[:3] == ["1.", "2.", "3."]
+
+
+def test_implicit_actor_bases_exist(ai_act: ParsedRegulationVersion, mdr) -> None:
+    assert ai_act.find("art_16.pt_a").text.startswith("ensure that their high-risk AI systems")
+    assert "manufacturers shall ensure" in mdr.find("art_10.par_1").text
 
 
 def test_mdr_annex_i_scope(mdr: ParsedRegulationVersion) -> None:
