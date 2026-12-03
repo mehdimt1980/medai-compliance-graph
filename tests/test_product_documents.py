@@ -76,3 +76,18 @@ def test_committed_technical_file_is_consistent() -> None:
     rmf_old = next(d for d in docs if d.id == "DA-RMF-001@1.0")
     assert rmf_old.valid_to == date(2026, 9, 15)
     assert all(d.source_path.startswith("data/product/") for d in docs)
+
+
+def test_section_diff_matches_by_heading_so_renumbering_is_not_a_change(tmp_path) -> None:
+    from compliance_graph.product.diff import diff_sections
+
+    write(tmp_path, "a.md", FRONT, "## 1. Scope\nA\n## 2. Old part\nB\n## 3. Testing\nC")
+    newer = FRONT.replace("version: 1.0", "version: 1.1").replace("2026-01-01", "2026-06-01")
+    write(tmp_path, "b.md", newer + "\nsupersedes: 1.0", "## 1. Scope\nA changed\n## 2. Testing\nC")
+    old, new = sorted(load_technical_file(tmp_path), key=lambda d: d.version)
+    changes = {d.heading: (d.change, d.old, d.new) for d in diff_sections(old, new)}
+    assert changes == {
+        "Scope": ("changed", "D-1 v1.0 §1", "D-1 v1.1 §1"),
+        "Testing": ("unchanged", "D-1 v1.0 §3", "D-1 v1.1 §2"),
+        "Old part": ("removed", "D-1 v1.0 §2", None),
+    }

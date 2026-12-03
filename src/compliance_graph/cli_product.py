@@ -221,6 +221,53 @@ def link_evidence(
         )
 
 
+@product_app.command("diff-docs")
+def diff_docs(
+    doc_key: Annotated[str, typer.Argument(help="Document key, e.g. DA-RMF-001")],
+    old: Annotated[str | None, typer.Option("--from", help="Old version")] = None,
+    new: Annotated[str | None, typer.Option("--to", help="New version")] = None,
+) -> None:
+    """Compare two versions of a document: sections changed and evidence lost or gained."""
+    from compliance_graph.config import PROJECT_ROOT
+    from compliance_graph.graph.db import open_driver
+    from compliance_graph.product.diff import (
+        DocumentDiff,
+        diff_sections,
+        evidence_impact,
+        render_document_diff,
+    )
+    from compliance_graph.product.documents import load_technical_file
+
+    settings = _settings()
+    versions = sorted(
+        (
+            d
+            for d in load_technical_file(settings.product_dir, PROJECT_ROOT)
+            if d.doc_key == doc_key
+        ),
+        key=lambda d: d.valid_from,
+    )
+    if len(versions) < 2:
+        raise typer.BadParameter(f"{doc_key} has fewer than two versions.")
+    by_version = {d.version: d for d in versions}
+    a = by_version[old] if old else versions[-2]
+    b = by_version[new] if new else versions[-1]
+    with open_driver(settings) as driver:
+        impact = evidence_impact(driver, settings.neo4j_database, a.id, b.id)
+    diff = DocumentDiff(
+        doc_key=doc_key,
+        old_version=a.version,
+        new_version=b.version,
+        change_note=b.change_note,
+        sections=diff_sections(a, b),
+        impact=impact,
+    )
+    path = settings.data_dir.parent / "reports" / f"{doc_key}_{a.version}_to_{b.version}.md"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(render_document_diff(diff), encoding="utf-8")
+    typer.echo(render_document_diff(diff))
+
+
 @product_app.command("carry-evidence")
 def carry_evidence() -> None:
     """Copy evidence links to identical sections in other document versions (idempotent)."""
