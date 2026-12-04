@@ -42,7 +42,10 @@ derzeit auf Englisch.
   Umfang und Herkunft eines Datensatzes). Erscheint eine neuere Version, sind Nachweise aus
   diesen Abschnitten *veraltet* (stale): Die Anforderung wird *outdated*, mit Begründung, ohne
   dass jemand die Dokumente neu lesen muss. Abschnitte, die einen Prozess beschreiben
-  („Genauigkeit wird je Release gemessen“), bleiben gültig.
+  („Genauigkeit wird je Release gemessen“), bleiben gültig. Eine Trainingspipeline trägt jede
+  neue Version selbst ein, mit dem SHA-256 ihrer Gewichte oder Daten
+  (`product register-artifact`); ein geänderter Hash unter einer alten Versionsnummer wird
+  abgelehnt, damit kein Nachtraining unregistriert durchrutscht.
 - **Zu einem Stichtag, und „was wäre, wenn“.** Zeigt für jedes Datum das geltende Recht, die
   gültigen Dokumente und die Geltungsbeginne; die Daten sind gegen den gespeicherten
   Rechtstext geprüft. Die Einstufung des Produkts ist eine ausdrückliche, belegte *Bewertung*.
@@ -185,6 +188,8 @@ Danach zum Beispiel:
 ```bash
 uv run cgraph product gap-report                       # reports/doku-assistent_gaps.md
 uv run cgraph product export-matrix --as-of 2026-12-03 # Rückverfolgbarkeitsmatrix (.xlsx)
+uv run cgraph product register-artifact --kind model --key note-generator --version 1.2 \
+  --content path/to/weights --evaluated-on dataset:synthetic-encounters@2.0  # aus der Pipeline
 uv run cgraph law asof --date 2027-09-01               # Recht, Dokumente und Daten an einem Tag
 uv run cgraph product compare ASM-DA-001 ASM-DA-002    # andere Zweckbestimmung: was ändert sich
 uv run cgraph agent tool semantic_search '{"query": "switch the AI off"}'
@@ -282,9 +287,9 @@ Details je Phase: [`docs/phases.md`](docs/phases.md). MCP-Einrichtung und Sicher
 - **Statusregeln.** Eine Anforderung, deren vollständiger Nachweis entfernt oder veraltet ist
   und die noch einen schwachen aktuellen *partial*-Nachweis hat, erscheint als *partial*, nicht
   als *outdated*. Bei den GPT-Bewertungen trifft das einen der Datensatz-Fälle.
-- **Versionsbezüge werden erklärt, nicht erkannt.** Welche Abschnitte Ergebnisse für welche
-  Modell- oder Datensatzversion angeben, trägt ein Mensch im Register ein; nichts liest
-  Modellversionen aus den Dokumenten heraus.
+- **Versionsbezüge werden erklärt, nicht erkannt.** Neue Versionen kann eine Pipeline
+  eintragen, aber welche Abschnitte Ergebnisse für welche Version angeben, trägt ein Mensch im
+  Register ein; nichts liest Modellversionen aus den Dokumenten heraus.
 - **Suchlücken.** Der Nachweis für Art. 14 Abs. 4 Buchst. d und ein Überschneidungspaar
   wurden nie gefunden. Geänderte Abschnitte abgelöster Dokumente werden nur geprüft, wenn die
   Suche sie liefert.

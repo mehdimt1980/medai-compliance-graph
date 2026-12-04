@@ -37,7 +37,10 @@ project, with planted gaps, outdated evidence and one contradiction to test the 
   sections that report results for an exact version (measured accuracy, dataset size and
   origin). When a newer version is released, evidence from those sections is *stale*: the
   requirement becomes *outdated*, with the reason, without anyone rereading the documents.
-  Sections that describe a process ("accuracy is measured per release") stay valid.
+  Sections that describe a process ("accuracy is measured per release") stay valid. A training
+  pipeline registers each new version itself with the SHA-256 of its weights or data
+  (`product register-artifact`); a changed hash under an old version number is refused, so a
+  retrain cannot slip through unregistered.
 - **As of a date, and what if.** Shows the law in force, the documents valid, and the
   application dates on any date; the dates are verified against the stored legal text. The
   product classification is an explicit, cited *assessment*. Changing its assumption (the
@@ -174,6 +177,8 @@ Then, for example:
 ```bash
 uv run cgraph product gap-report                       # reports/doku-assistent_gaps.md
 uv run cgraph product export-matrix --as-of 2026-12-03 # traceability matrix (.xlsx)
+uv run cgraph product register-artifact --kind model --key note-generator --version 1.2 \
+  --content path/to/weights --evaluated-on dataset:synthetic-encounters@2.0  # from a pipeline
 uv run cgraph law asof --date 2027-09-01               # law, documents and dates on a day
 uv run cgraph product compare ASM-DA-001 ASM-DA-002    # what if the intended purpose changes
 uv run cgraph agent tool semantic_search '{"query": "switch the AI off"}'
@@ -259,9 +264,9 @@ More detail per phase: [`docs/phases.md`](docs/phases.md). MCP setup and securit
 - **Status rules.** A requirement with removed or stale full evidence and a weak current
   *partial* link shows as *partial*, not *outdated*. GPT's judgements hit this on one of the
   dataset-release cases.
-- **Version links are declared, not detected.** Which sections report results for which model
-  or dataset version is written in the registry by a person; nothing reads model versions out
-  of the documents.
+- **Version links are declared, not detected.** A pipeline can register new versions, but
+  which sections report results for which version is written in the registry by a person;
+  nothing reads model versions out of the documents.
 - **Retrieval misses.** Evidence for Art. 14(4)(d) and one overlap pair were never retrieved.
   Changed sections of superseded documents are judged only if retrieval surfaces them.
 - **Modelling gaps.** Conditional obligations ("SMEs that opt … shall") are not modelled. MDR

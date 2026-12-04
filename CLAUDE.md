@@ -128,7 +128,11 @@ Status (2026-12-03): Phases 1-5 done.
   from a section describing a superseded version is stale (EvidenceRef.stale, .valid) ->
   outdated, as of a date. Synthetic scenario: note-generator v1.1 (2026-11-01), test set v2.0
   (2026-11-15). Answer key v2 (changelog in the file): C05 -> O4, new O5. Planted eval v2:
-  Claude 5/5, 5/5, 16/19, 1/1; GPT 4/5, 3/5, 14/19, 1/1.
+  Claude 5/5, 5/5, 16/19, 1/1; GPT 4/5, 3/5, 14/19, 1/1. `product register-artifact`
+  (register_version) lets a pipeline add a version with the SHA-256 of its weights/data
+  (directory = manifest hash); idempotent, refuses a new hash under an old version and an old
+  hash under a new one, infers supersedes from the latest version, atomic write keeping the
+  file layout. Same-day supersede allowed.
 - Known weaknesses: an outdated requirement with a weak current "partial" link shows as
   partial, not outdated; retrieval misses (Art. 14(4)(d) evidence, P07 overlap pair); changed
   sections of superseded documents are only judged if retrieval surfaced them; conditional
@@ -203,6 +207,7 @@ uv run cgraph product link-evidence --provider anthropic   # or --export / --ans
 uv run cgraph product find-contradictions --provider anthropic
 uv run cgraph product gap-report && uv run cgraph product eval
 uv run cgraph product export-matrix --as-of 2026-12-03   # Excel traceability matrix
+uv run cgraph product register-artifact --kind model --key K --version V --content WEIGHTS
 uv run cgraph product import FILE --product P --doc-key K --version V --valid-from D
 uv run cgraph product eval-import                        # Word/PDF round trip (LibreOffice)
 uv run cgraph law versions -r ai_act && uv run cgraph law rules
