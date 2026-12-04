@@ -10,6 +10,11 @@ the requirement it supported becomes *outdated*, without anyone rereading the do
 Sections that describe a process ("accuracy is measured per release") are not linked: they stay
 valid across releases.
 
+A training or data pipeline registers each new version itself (``register_version``, CLI
+``cgraph product register-artifact``), with the SHA-256 of the weights or dataset files, so a
+retrain cannot be forgotten: the same version with another hash is refused, and so is a new
+version with an unchanged hash.
+
 Format::
 
     {
@@ -30,6 +35,7 @@ Format::
 
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 from datetime import date
@@ -117,26 +123,7 @@ def load_registry(
         raise ArtifactError(f"{path.name}: product {registry.product!r} has no documents here")
 
     by_ref = {a.ref: a for a in registry.artifacts}
-    if len(by_ref) != len(registry.artifacts):
-        raise ArtifactError(f"{path.name}: duplicate artifact version")
-    names: dict[tuple[str, str], str] = {}
-    superseded_on: dict[str, date] = {}
-    for a in sorted(registry.artifacts, key=lambda a: a.released):
-        names.setdefault((a.kind, a.key), a.name or a.key)
-        if a.supersedes is None:
-            continue
-        old = by_ref.get(f"{a.kind}:{a.key}@{a.supersedes}")
-        if old is None:
-            raise ArtifactError(f"{a.ref} supersedes unknown version {a.supersedes}")
-        if old.released >= a.released:
-            raise ArtifactError(f"{a.ref} must be released after {old.ref}")
-        if old.ref in superseded_on:
-            raise ArtifactError(f"{old.ref} is superseded twice")
-        superseded_on[old.ref] = a.released
-    for a in registry.artifacts:
-        for ref in a.evaluated_on:
-            if not ref.startswith("dataset:") or ref not in by_ref:
-                raise ArtifactError(f"{a.ref}: evaluated_on {ref!r} is not a registered dataset")
+    names, superseded_on = _check_versions(registry, path.name)
 
     sections = {s.id: (d, s) for d in docs for s in d.sections}
     described: dict[str, dict[str, str | None]] = {ref: {} for ref in by_ref}
@@ -172,3 +159,174 @@ def load_registry(
         )
         for a in sorted(registry.artifacts, key=lambda a: (a.kind, a.key, a.released))
     ]
+
+
+def _check_versions(
+    registry: ArtifactRegistry, where: str
+) -> tuple[dict[tuple[str, str], str], dict[str, date]]:
+    """Version chains, release order, content hashes and evaluation datasets. Returns the name
+    of each (kind, key) and the date each superseded version was replaced."""
+    by_ref = {a.ref: a for a in registry.artifacts}
+    if len(by_ref) != len(registry.artifacts):
+        raise ArtifactError(f"{where}: duplicate artifact version")
+    names: dict[tuple[str, str], str] = {}
+    superseded_on: dict[str, date] = {}
+    for a in sorted(registry.artifacts, key=lambda a: a.released):
+        names.setdefault((a.kind, a.key), a.name or a.key)
+        if a.supersedes is None:
+            continue
+        old = by_ref.get(f"{a.kind}:{a.key}@{a.supersedes}")
+        if old is None:
+            raise ArtifactError(f"{a.ref} supersedes unknown version {a.supersedes}")
+        if old.released > a.released:  # a same-day retrain is allowed
+            raise ArtifactError(f"{a.ref} must be released on or after {old.ref}")
+        if old.ref in superseded_on:
+            raise ArtifactError(f"{old.ref} is superseded twice")
+        superseded_on[old.ref] = a.released
+    hashes: dict[tuple[str, str, str], str] = {}
+    for a in registry.artifacts:
+        for ref in a.evaluated_on:
+            if not ref.startswith("dataset:") or ref not in by_ref:
+                raise ArtifactError(f"{a.ref}: evaluated_on {ref!r} is not a registered dataset")
+        if a.sha256 is not None:
+            seen = hashes.setdefault((a.kind, a.key, a.sha256), a.ref)
+            if seen != a.ref:
+                raise ArtifactError(f"{a.ref} has the same content hash as {seen}")
+    return names, superseded_on
+
+
+# --- registration (called by a training or data pipeline) -------------------------------------
+
+
+def content_sha256(path: Path) -> str:
+    """SHA-256 of a weights file, or of a directory's manifest: one ``<sha256>  <relative
+    path>`` line per file, sorted by path, so renaming or changing any file changes the hash."""
+    if path.is_file():
+        return _file_sha256(path)
+    if not path.is_dir():
+        raise ArtifactError(f"{path}: no such file or directory")
+    files = sorted(
+        (p for p in path.rglob("*") if p.is_file()), key=lambda p: p.relative_to(path).as_posix()
+    )
+    if not files:
+        raise ArtifactError(f"{path}: empty directory")
+    manifest = "".join(f"{_file_sha256(p)}  {p.relative_to(path).as_posix()}\n" for p in files)
+    return hashlib.sha256(manifest.encode("utf-8")).hexdigest()
+
+
+def _file_sha256(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as fh:
+        for chunk in iter(lambda: fh.read(1 << 20), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+class Registration(BaseModel):
+    status: Literal["added", "unchanged"]
+    ref: str
+    supersedes: str | None  # ref of the version this one replaces
+    sha256: str | None
+
+
+def register_version(
+    path: Path,
+    version: ArtifactVersion,
+    *,
+    product: str | None = None,
+    synthetic: bool = False,
+    allow_real: bool = False,
+    infer_supersedes: bool = True,
+) -> Registration:
+    """Add one model or dataset version to the registry at ``path`` (created if missing, which
+    needs ``product``). Idempotent: registering the same version with the same content hash
+    again changes nothing. A different hash under an existing version, or the same hash under a
+    new version, is refused: a retrain is a new version, and an unchanged model is not.
+
+    Without an explicit ``supersedes``, the new version replaces the latest version of the same
+    kind and key (the one no other version supersedes)."""
+    if path.exists():
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+            registry = ArtifactRegistry.model_validate(data)
+        except (ValueError, json.JSONDecodeError) as exc:
+            raise ArtifactError(f"{path.name}: {exc}") from exc
+        if product is not None and product != registry.product:
+            raise ArtifactError(f"{path.name} is the registry of {registry.product!r}")
+        existing = registry.artifacts
+    else:
+        if product is None:
+            raise ArtifactError(f"{path}: no registry yet; give the product to create one")
+        data = {"synthetic": synthetic, "product": product, "artifacts": [], "described_by": []}
+        existing = []
+    if not data["synthetic"] and not allow_real:
+        raise ArtifactError(
+            f"{path}: a real product's registry; keep it in data/private/ or a folder outside "
+            "the repository"
+        )
+
+    for a in existing:
+        if a.ref == version.ref:
+            if a.sha256 == version.sha256:
+                return Registration(
+                    status="unchanged", ref=a.ref, supersedes=a.supersedes, sha256=a.sha256
+                )
+            raise ArtifactError(
+                f"{version.ref} is already registered with a different content hash; register "
+                "the retrained model or changed dataset as a new version"
+            )
+
+    if version.supersedes is None and infer_supersedes:
+        same = [a for a in existing if (a.kind, a.key) == (version.kind, version.key)]
+        replaced = {a.supersedes for a in same if a.supersedes}
+        heads = [a for a in same if a.version not in replaced]
+        if len(heads) > 1:
+            raise ArtifactError(
+                f"{version.kind}:{version.key} has several latest versions "
+                f"({', '.join(a.version for a in heads)}); say which one this replaces"
+            )
+        if heads:
+            version = version.model_copy(update={"supersedes": heads[0].version})
+
+    entry = version.model_dump(mode="json", exclude_none=True)
+    if not entry.get("evaluated_on"):
+        entry.pop("evaluated_on", None)
+    order = [*_ENTRY_ORDER, *(k for k in entry if k not in _ENTRY_ORDER)]
+    data["artifacts"].append({k: entry[k] for k in order if k in entry})
+    try:
+        _check_versions(ArtifactRegistry.model_validate(data), path.name)
+    except ValueError as exc:  # ArtifactError and pydantic's ValidationError
+        raise ArtifactError(str(exc)) from exc
+
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(f".{path.name}.tmp")
+    tmp.write_text(dump_registry(data), encoding="utf-8")
+    tmp.replace(path)  # atomic: a crashed pipeline never leaves half a registry
+    return Registration(
+        status="added",
+        ref=version.ref,
+        supersedes=f"{version.kind}:{version.key}@{version.supersedes}"
+        if version.supersedes
+        else None,
+        sha256=version.sha256,
+    )
+
+
+_ENTRY_ORDER = (
+    "kind",
+    "key",
+    "name",
+    "version",
+    "released",
+    "supersedes",
+    "change_note",
+    "sha256",
+    "evaluated_on",
+)
+_STRING_LIST = re.compile(r'\[\n\s*((?:"(?:[^"\\]|\\.)*",\n\s*)*"(?:[^"\\]|\\.)*")\n\s*\]')
+
+
+def dump_registry(data: dict) -> str:
+    """Two-space JSON with short string lists on one line (the hand-written layout)."""
+    text = json.dumps(data, indent=2, ensure_ascii=False) + "\n"
+    return _STRING_LIST.sub(lambda m: "[" + re.sub(r",\n\s*", ", ", m.group(1)) + "]", text)

@@ -127,7 +127,7 @@ def test_registry_resolves_versions_and_carries_descriptions_to_identical_text(t
                     },
                 ]
             },
-            "released after",
+            "released on or after",
         ),
         (
             {

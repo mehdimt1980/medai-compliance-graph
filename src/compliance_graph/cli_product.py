@@ -600,6 +600,91 @@ def import_document(
     )
 
 
+@product_app.command("register-artifact")
+def register_artifact(
+    kind: Annotated[str, typer.Option(help="model or dataset")],
+    key: Annotated[str, typer.Option(help="Stable key, e.g. note-generator")],
+    version: Annotated[str, typer.Option(help="New version, e.g. 1.2")],
+    content: Annotated[
+        Path | None,
+        typer.Option(help="Weights file or directory (dataset files) to hash", exists=True),
+    ] = None,
+    sha256: Annotated[str | None, typer.Option(help="Precomputed SHA-256 instead")] = None,
+    released: Annotated[str | None, typer.Option(help="ISO date (default: today)")] = None,
+    name: Annotated[str | None, typer.Option(help="Defaults to the earlier version's")] = None,
+    supersedes: Annotated[
+        str | None, typer.Option(help="Version replaced (default: the latest of this key)")
+    ] = None,
+    evaluated_on: Annotated[
+        list[str] | None,
+        typer.Option(help="Dataset version a model was evaluated on, dataset:<key>@<version>"),
+    ] = None,
+    change_note: Annotated[str | None, typer.Option(help="What changed")] = None,
+    registry: Annotated[
+        Path | None, typer.Option(help="Default: <CGRAPH_PRODUCT_DIR>/artifacts.json")
+    ] = None,
+    product: Annotated[
+        str | None, typer.Option(help="Product name; needed to create a new registry")
+    ] = None,
+    synthetic: Annotated[
+        bool, typer.Option(help="Mark a new registry as synthetic (default: real product)")
+    ] = False,
+) -> None:
+    """Register a model or dataset version, e.g. as the last step of a training run. Evidence
+    from sections that describe the version it replaces becomes outdated after `product load`."""
+    from datetime import date
+
+    from compliance_graph.config import PROJECT_ROOT
+    from compliance_graph.product.artifacts import (
+        ArtifactError,
+        ArtifactVersion,
+        content_sha256,
+        register_version,
+    )
+    from compliance_graph.product.documents import real_documents_allowed
+
+    settings = _settings()
+    path = registry or settings.product_dir / "artifacts.json"
+    if content is not None and sha256 is not None:
+        raise typer.BadParameter("Give --content or --sha256, not both.")
+    try:
+        digest = content_sha256(content) if content is not None else sha256
+        entry = ArtifactVersion.model_validate(
+            {
+                "kind": kind,
+                "key": key,
+                "version": version,
+                "released": released or date.today().isoformat(),
+                "name": name,
+                "supersedes": supersedes,
+                "change_note": change_note,
+                "sha256": digest.lower() if digest else None,
+                "evaluated_on": evaluated_on or [],
+            }
+        )
+        result = register_version(
+            path,
+            entry,
+            product=product,
+            synthetic=synthetic,
+            allow_real=real_documents_allowed(path.parent, PROJECT_ROOT),
+        )
+    except (ArtifactError, ValueError) as exc:
+        typer.echo(f"Not registered: {exc}", err=True)
+        raise typer.Exit(1) from exc
+    if result.status == "unchanged":
+        typer.echo(f"{result.ref} is already registered with this content; nothing changed.")
+        return
+    replaced = f", replaces {result.supersedes}" if result.supersedes else ""
+    typer.echo(f"Registered {result.ref}{replaced} -> {path}")
+    if result.sha256 is None:
+        typer.echo("Warning: no content hash; pass --content so a retrain cannot reuse it.")
+    typer.echo(
+        "Evidence from sections describing the replaced version turns outdated once the graph "
+        "is reloaded: uv run cgraph product load"
+    )
+
+
 @product_app.command("eval-import")
 def eval_import(
     keep: Annotated[Path | None, typer.Option(help="Keep the rendered .docx/.pdf here")] = None,
